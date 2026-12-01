@@ -1,0 +1,23 @@
+name: Pruebas
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Pruebas de lógica y seguridad
+        run: npm test
+      - run: npx playwright install --with-deps chromium
+      - name: Pruebas de la app en el navegador
+        run: npm run test:e2e
