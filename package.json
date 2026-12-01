@@ -1,0 +1,18 @@
+{
+  "name": "fidget-study",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Estudia en bucles cortitos: app de estudio para personas con TDAH",
+  "scripts": {
+    "start": "node tests/servidor.js",
+    "preparar": "node scripts/lista-offline.js",
+    "test": "node --test tests/unitarios.test.js tests/seguridad.test.js tests/lenguaje.test.js tests/arquitectura.test.js",
+    "test:e2e": "playwright test",
+    "test:todo": "npm test && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.0",
+    "@playwright/test": "1.65.1"
+  },
+  "type": "module"
+}
