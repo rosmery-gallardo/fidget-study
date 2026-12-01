@@ -1,0 +1,18 @@
+import { fidget } from '../dibujos.js';
+import { T } from '../textos.js';
+import { ajustes } from './ajustes.js';
+import { escuchar } from './escuchar.js';
+import { fin } from './fin.js';
+import { inicio } from './inicio.js';
+import { leccion } from './leccion.js';
+import { subir } from './subir.js';
+
+export const pantallas = {
+  cargando: () => `<div class="pantalla celebracion">${fidget(120, 'dormida')}<p>${T.cargando}</p></div>`,
+  inicio,
+  leccion,
+  fin,
+  subir,
+  ajustes,
+  escuchar,
+};

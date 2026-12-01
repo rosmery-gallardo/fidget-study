@@ -1,0 +1,55 @@
+import { CONFIG } from '../config.js';
+import { ctx } from '../estado.js';
+import { icono } from '../dibujos.js';
+import { leccionesDe } from '../temas.js';
+import { T } from '../textos.js';
+import { esc } from '../utilidades.js';
+import { cabecera, espacioFinal, nav } from './componentes.js';
+
+function resultado(p) {
+  if (p?.errores) {
+    return `<div class="errores-lista" role="alert"><strong>${T.subir.noLeido}</strong><ul>${p.errores.slice(0, 8).map((e) => `<li>${esc(e)}</li>`).join('')}</ul>
+      ${p.errores.length > 8 ? `<p>${T.subir.masErrores(p.errores.length - 8)}</p>` : ''}</div>`;
+  }
+  if (!p?.unidad) return '';
+  return `<div class="tarjeta" style="margin-top:12px">
+      <p class="nota" style="margin:0;font-weight:800">${T.subir.detectado}</p>
+      <p class="dato" style="margin:6px 0 0">${esc(p.archivo)}</p>
+      <p class="nota" style="margin-top:2px">${T.subir.encontradas(p.unidad.preguntas.length)}</p>
+      <div class="pildoras">${leccionesDe(p.unidad).map((g, i) => `<span class="pildora">${T.subir.leccion(i + 1, g.length)}</span>`).join('')}</div>
+      <p class="nota">${T.subir.seDivide}</p>
+    </div>
+    <label class="campo" for="nombre-unidad">${T.subir.nombreUnidad}</label>
+    <input class="texto" id="nombre-unidad" value="${esc(p.unidad.meta.nombre)}">
+    <button class="boton" data-accion="crear-unidad">${T.subir.crear}</button>`;
+}
+
+export function cuerpoSubir() {
+  const { vista, estado } = ctx;
+  const propias = estado.importadas;
+  return `
+    <label class="zona-archivo" for="archivo">
+      <span class="circulo-icono">${icono('subir', 28)}</span>
+      <strong>${T.subir.elegir}</strong><small>${T.subir.formatos}</small>
+    </label>
+    <input type="file" id="archivo" accept=".json,.csv,.txt,application/json,text/csv" class="oculto-visual" data-cambio="archivo">
+    ${resultado(vista.importacion)}
+    <div class="consejo">${T.subir.consejo}</div>
+    <a class="boton boton-secundario" href="preguntas/constitucion.json" download="ejemplo-fidget-study.json">${T.subir.ejemplo}</a>
+
+    ${propias.length ? `<h2 class="seccion">${T.subir.tusTemas}</h2><div class="lista-unidades">${propias.map((u) => `
+      <div class="fila-unidad"><span>${esc(u.meta.nombre)} · ${T.subir.preguntas(u.preguntas.length)}</span>
+      <button data-accion="quitar-unidad" data-valor="${esc(u.id)}">${vista.confirmarQuitar === u.id ? T.subir.confirmarQuitar : T.subir.quitar}</button></div>`).join('')}</div>` : ''}
+
+    <h2 class="seccion">${T.subir.copia}</h2>
+    <p class="nota">${T.subir.copiaNota}</p>
+    <div class="fila-botones">
+      <button class="boton boton-secundario" data-accion="exportar">${T.subir.descargar}</button>
+      <label class="boton boton-secundario" for="restaurar">${T.subir.restaurar}</label>
+    </div>
+    <input type="file" id="restaurar" accept=".json,application/json" class="oculto-visual" data-cambio="restaurar">
+    ${vista.mensaje ? `<p class="nota" role="status" style="font-weight:800">${esc(vista.mensaje)}</p>` : ''}
+    ${espacioFinal}`;
+}
+
+export const subir = () => `<div class="pantalla">${cabecera(T.subir.titulo)}${cuerpoSubir()}</div>${nav('subir')}`;
