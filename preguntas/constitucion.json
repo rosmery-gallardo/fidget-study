@@ -1,0 +1,341 @@
+{
+  "meta": {
+    "nombre": "Constitución Española",
+    "bloque": "I",
+    "tema": 1,
+    "descripcion": "Estructura, Título preliminar, derechos, Corona, Cortes, Gobierno, TC y reforma",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-01"
+  },
+  "preguntas": [
+    {
+      "id": "ce-001",
+      "tipo": "test",
+      "pregunta": "¿En qué fecha se aprobó en referéndum la Constitución Española?",
+      "opciones": [
+        "6 de diciembre de 1978",
+        "27 de diciembre de 1978",
+        "29 de diciembre de 1978",
+        "31 de octubre de 1978"
+      ],
+      "correcta": "A",
+      "explicacion": "El referéndum fue el 6 de diciembre de 1978. El Rey la sancionó el 27 de diciembre y se publicó en el BOE el 29, día en que entró en vigor.",
+      "truco": "El 6 de diciembre es festivo: el Día de la Constitución."
+    },
+    {
+      "id": "ce-002",
+      "tipo": "test",
+      "pregunta": "¿Cuántos artículos tiene la Constitución Española?",
+      "opciones": [
+        "159",
+        "169",
+        "179",
+        "196"
+      ],
+      "correcta": "B",
+      "explicacion": "La Constitución tiene 169 artículos, además de las disposiciones adicionales, transitorias, derogatoria y final.",
+      "truco": "1-6-9: el 6 de diciembre, y el 9 que gira el 6."
+    },
+    {
+      "id": "ce-003",
+      "tipo": "tarjeta",
+      "pregunta": "¿Cuántas disposiciones de cada tipo tiene la Constitución?",
+      "respuesta": "4 adicionales, 9 transitorias, 1 derogatoria y 1 final.",
+      "truco": "4-9-1-1: suena a número de teléfono."
+    },
+    {
+      "id": "ce-004",
+      "tipo": "test",
+      "pregunta": "Además del Título preliminar, ¿cuántos títulos tiene la Constitución?",
+      "opciones": [
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "correcta": "C",
+      "explicacion": "Tiene un Título preliminar y diez títulos numerados del I al X.",
+      "truco": "Preliminar + 10, como los dedos de las manos."
+    },
+    {
+      "id": "ce-005",
+      "tipo": "test",
+      "pregunta": "Según el artículo 1.3, ¿cuál es la forma política del Estado español?",
+      "opciones": [
+        "República parlamentaria",
+        "Monarquía constitucional",
+        "Monarquía parlamentaria",
+        "Estado federal"
+      ],
+      "correcta": "C",
+      "explicacion": "El artículo 1.3 dice: «La forma política del Estado español es la Monarquía parlamentaria».",
+      "truco": "Monarquía PARLAMENTARIA: el Rey reina, pero el Parlamento manda."
+    },
+    {
+      "id": "ce-006",
+      "tipo": "test",
+      "pregunta": "¿Cuál de estos NO es un valor superior del ordenamiento jurídico según el artículo 1.1?",
+      "opciones": [
+        "La libertad",
+        "La justicia",
+        "La seguridad jurídica",
+        "El pluralismo político"
+      ],
+      "correcta": "C",
+      "explicacion": "Los valores superiores son cuatro: libertad, justicia, igualdad y pluralismo político. La seguridad jurídica es un principio del artículo 9.3.",
+      "truco": "Los 4 valores: «LIJUIPLU» (LIbertad, JUsticia, Igualdad, PLUralismo)."
+    },
+    {
+      "id": "ce-007",
+      "tipo": "test",
+      "pregunta": "Según el artículo 1.2, ¿en quién reside la soberanía nacional?",
+      "opciones": [
+        "En las Cortes Generales",
+        "En el pueblo español",
+        "En el Rey",
+        "En el Gobierno"
+      ],
+      "correcta": "B",
+      "explicacion": "«La soberanía nacional reside en el pueblo español, del que emanan los poderes del Estado.»",
+      "truco": "El poder viene de abajo: del pueblo."
+    },
+    {
+      "id": "ce-008",
+      "tipo": "test",
+      "pregunta": "Según el artículo 4, ¿cómo es la bandera de España?",
+      "opciones": [
+        "Tres franjas verticales roja, amarilla y roja",
+        "Tres franjas horizontales iguales roja, amarilla y roja",
+        "Tres franjas horizontales roja, amarilla y roja, con la amarilla de doble anchura que cada roja",
+        "Dos franjas horizontales roja y amarilla"
+      ],
+      "correcta": "C",
+      "explicacion": "La franja amarilla es de doble anchura que cada una de las rojas.",
+      "truco": "La amarilla es la «gordita» del medio."
+    },
+    {
+      "id": "ce-009",
+      "tipo": "test",
+      "pregunta": "¿A qué edad son mayores de edad los españoles según el artículo 12?",
+      "opciones": [
+        "16 años",
+        "18 años",
+        "20 años",
+        "21 años"
+      ],
+      "correcta": "B",
+      "explicacion": "El artículo 12 fija la mayoría de edad en los 18 años.",
+      "truco": "A los 18 ya puedes votar."
+    },
+    {
+      "id": "ce-010",
+      "tipo": "test",
+      "pregunta": "¿Cuánto tiempo puede durar como máximo la detención preventiva según el artículo 17.2?",
+      "opciones": [
+        "24 horas",
+        "48 horas",
+        "72 horas",
+        "96 horas"
+      ],
+      "correcta": "C",
+      "explicacion": "La detención preventiva no puede durar más del tiempo estrictamente necesario y, como máximo, 72 horas. Después, la persona debe quedar en libertad o a disposición judicial.",
+      "truco": "72 horas = 3 días."
+    },
+    {
+      "id": "ce-011",
+      "tipo": "test",
+      "pregunta": "¿Qué artículo dice que la ley limitará el uso de la informática para garantizar el honor y la intimidad?",
+      "opciones": [
+        "Artículo 18.1",
+        "Artículo 18.4",
+        "Artículo 20.4",
+        "Artículo 105 b)"
+      ],
+      "correcta": "B",
+      "explicacion": "El artículo 18.4 dice: «La ley limitará el uso de la informática para garantizar el honor y la intimidad personal y familiar de los ciudadanos y el pleno ejercicio de sus derechos». Es clave para GSI.",
+      "truco": "18.4: el «4» de las 4 letras de «byte»."
+    },
+    {
+      "id": "ce-012",
+      "tipo": "test",
+      "pregunta": "¿Dónde están los derechos fundamentales y libertades públicas en la Constitución?",
+      "opciones": [
+        "Título I, Capítulo I",
+        "Título I, Capítulo II, Sección 1.ª (artículos 15 a 29)",
+        "Título I, Capítulo III",
+        "Título preliminar"
+      ],
+      "correcta": "B",
+      "explicacion": "La Sección 1.ª del Capítulo II del Título I (artículos 15 a 29) recoge los derechos fundamentales y las libertades públicas.",
+      "truco": "Del 15 al 29: de la vida (15) a la petición (29)."
+    },
+    {
+      "id": "ce-013",
+      "tipo": "tarjeta",
+      "pregunta": "¿Qué derechos se pueden proteger con el recurso de amparo ante el Tribunal Constitucional?",
+      "respuesta": "La igualdad del artículo 14, los derechos de la Sección 1.ª del Capítulo II (artículos 15 a 29) y la objeción de conciencia del artículo 30.2.",
+      "truco": "Amparo = 14 + del 15 al 29 + 30.2."
+    },
+    {
+      "id": "ce-014",
+      "tipo": "test",
+      "pregunta": "¿Cómo se llama el Título II de la Constitución?",
+      "opciones": [
+        "De las Cortes Generales",
+        "De la Corona",
+        "Del Gobierno y de la Administración",
+        "Del Poder Judicial"
+      ],
+      "correcta": "B",
+      "explicacion": "El Título II se llama «De la Corona» (artículos 56 a 65).",
+      "truco": "II = 2 = el Rey y la Reina."
+    },
+    {
+      "id": "ce-015",
+      "tipo": "test",
+      "pregunta": "Según el artículo 56, ¿qué es el Rey?",
+      "opciones": [
+        "El Presidente del Estado",
+        "El Jefe del Estado",
+        "El Jefe del Gobierno",
+        "El Presidente de las Cortes"
+      ],
+      "correcta": "B",
+      "explicacion": "«El Rey es el Jefe del Estado, símbolo de su unidad y permanencia.»",
+      "truco": "El Rey: Jefe del ESTADO. El Presidente: jefe del GOBIERNO."
+    },
+    {
+      "id": "ce-016",
+      "tipo": "test",
+      "pregunta": "¿Cómo se llama el Título III de la Constitución?",
+      "opciones": [
+        "De las Cortes Generales",
+        "De la Corona",
+        "Del Tribunal Constitucional",
+        "De la Organización Territorial del Estado"
+      ],
+      "correcta": "A",
+      "explicacion": "El Título III se llama «De las Cortes Generales» (artículos 66 a 96).",
+      "truco": "Orden de arriba abajo: Corona (II), Cortes (III), Gobierno (IV)."
+    },
+    {
+      "id": "ce-017",
+      "tipo": "test",
+      "pregunta": "Según el artículo 66, ¿qué cámaras forman las Cortes Generales?",
+      "opciones": [
+        "El Congreso y el Gobierno",
+        "El Congreso de los Diputados y el Senado",
+        "El Senado y el Consejo de Estado",
+        "El Congreso, el Senado y el Tribunal Constitucional"
+      ],
+      "correcta": "B",
+      "explicacion": "Las Cortes Generales representan al pueblo español y están formadas por el Congreso de los Diputados y el Senado.",
+      "truco": "Cortes = 2 cámaras."
+    },
+    {
+      "id": "ce-018",
+      "tipo": "test",
+      "pregunta": "Según el artículo 68, ¿cuántos Diputados puede tener el Congreso?",
+      "opciones": [
+        "Entre 250 y 350",
+        "Entre 300 y 400",
+        "Exactamente 350",
+        "Entre 350 y 450"
+      ],
+      "correcta": "B",
+      "explicacion": "La Constitución fija un mínimo de 300 y un máximo de 400 Diputados. La ley electoral concreta el número en 350.",
+      "truco": "La Constitución dice 300-400; la ley elige el punto medio: 350."
+    },
+    {
+      "id": "ce-019",
+      "tipo": "test",
+      "pregunta": "¿Cómo se llama el Título IV de la Constitución?",
+      "opciones": [
+        "Del Poder Judicial",
+        "De las relaciones entre el Gobierno y las Cortes Generales",
+        "Del Gobierno y de la Administración",
+        "Economía y Hacienda"
+      ],
+      "correcta": "C",
+      "explicacion": "El Título IV se llama «Del Gobierno y de la Administración» (artículos 97 a 107).",
+      "truco": "IV: el Gobierno va justo después de las Cortes que lo eligen."
+    },
+    {
+      "id": "ce-020",
+      "tipo": "test",
+      "pregunta": "Según el artículo 103.1, ¿cuál de estos NO es un principio con el que actúa la Administración Pública?",
+      "opciones": [
+        "Eficacia",
+        "Jerarquía",
+        "Descentralización",
+        "Rentabilidad"
+      ],
+      "correcta": "D",
+      "explicacion": "La Administración actúa según los principios de eficacia, jerarquía, descentralización, desconcentración y coordinación, con sometimiento pleno a la ley y al Derecho.",
+      "truco": "Los 5 principios: «E-J-D-D-C» (Eficacia, Jerarquía, Descentralización, Desconcentración, Coordinación)."
+    },
+    {
+      "id": "ce-021",
+      "tipo": "test",
+      "pregunta": "¿Cuántos miembros tiene el Tribunal Constitucional según el artículo 159?",
+      "opciones": [
+        "9",
+        "10",
+        "12",
+        "15"
+      ],
+      "correcta": "C",
+      "explicacion": "El Tribunal Constitucional tiene 12 miembros nombrados por el Rey, con un mandato de 9 años, y se renueva por terceras partes cada 3 años.",
+      "truco": "12 miembros, 9 años, se renuevan de 4 en 4 cada 3 años."
+    },
+    {
+      "id": "ce-022",
+      "tipo": "test",
+      "pregunta": "¿Qué mayoría exige la reforma ordinaria de la Constitución del artículo 167?",
+      "opciones": [
+        "Mayoría simple de cada Cámara",
+        "Mayoría absoluta de cada Cámara",
+        "Tres quintos de cada Cámara",
+        "Dos tercios de cada Cámara"
+      ],
+      "correcta": "C",
+      "explicacion": "La reforma ordinaria (artículo 167) exige tres quintos de cada Cámara. La reforma agravada (artículo 168) exige dos tercios, disolución de las Cortes y referéndum.",
+      "truco": "167 → 3/5; 168 (uno más) → más difícil: 2/3."
+    },
+    {
+      "id": "ce-023",
+      "tipo": "tarjeta",
+      "pregunta": "¿Cuántas veces se ha reformado la Constitución y qué artículos se cambiaron?",
+      "respuesta": "Tres veces: en 1992 (artículo 13.2), en 2011 (artículo 135) y en 2024 (artículo 49).",
+      "truco": "13.2 → 135 → 49: ciudadanos de la UE como candidatos municipales, estabilidad presupuestaria y personas con discapacidad."
+    },
+    {
+      "id": "ce-024",
+      "tipo": "test",
+      "pregunta": "¿Cómo se llama el Título VIII de la Constitución?",
+      "opciones": [
+        "Del Poder Judicial",
+        "Del Tribunal Constitucional",
+        "De la Organización Territorial del Estado",
+        "De la reforma constitucional"
+      ],
+      "correcta": "C",
+      "explicacion": "El Título VIII se llama «De la Organización Territorial del Estado»: municipios, provincias y comunidades autónomas.",
+      "truco": "II Corona, III Cortes, IV Gobierno, VI Poder Judicial, VIII Territorio, IX Tribunal Constitucional, X Reforma."
+    },
+    {
+      "id": "ce-025",
+      "tipo": "test",
+      "pregunta": "Según el artículo 54, ¿qué es el Defensor del Pueblo?",
+      "opciones": [
+        "Un órgano del Poder Judicial",
+        "El alto comisionado de las Cortes Generales para defender los derechos del Título I",
+        "Un ministerio del Gobierno",
+        "Un miembro del Tribunal Constitucional"
+      ],
+      "correcta": "B",
+      "explicacion": "El Defensor del Pueblo es el alto comisionado de las Cortes Generales, designado por ellas, para defender los derechos del Título I. Puede supervisar la actividad de la Administración.",
+      "truco": "Lo eligen las Cortes para vigilar a la Administración."
+    }
+  ]
+}
