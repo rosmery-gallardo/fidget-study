@@ -1,0 +1,36 @@
+import { CONFIG } from './config.js';
+import { ctx } from './estado.js';
+import { CIRCUNFERENCIA } from './dibujos.js';
+import { T } from './textos.js';
+
+let reloj = null;
+let vueltas = 0;
+
+export function iniciarTemporizador() {
+  pararTemporizador();
+  reloj = setInterval(actualizarAnillo, 1000);
+}
+
+export function pararTemporizador() {
+  if (reloj) clearInterval(reloj);
+  reloj = null;
+}
+
+export function actualizarAnillo() {
+  const anillo = document.getElementById('anillo');
+  if (!ctx.sesion || !anillo) return;
+  const frac = Math.min(1, (Date.now() - ctx.sesion.inicio) / (CONFIG.minutosSesion * 60 * 1000));
+  anillo.setAttribute('stroke-dashoffset', (CIRCUNFERENCIA * (1 - frac)).toFixed(1));
+  if (frac >= 1 && !ctx.sesion.avisado) {
+    ctx.sesion.avisado = true;
+    const aviso = document.getElementById('aviso-tiempo');
+    if (aviso) aviso.innerHTML = `<div class="aviso-tiempo" role="status">${T.leccion.avisoTiempo}</div>`;
+  }
+}
+
+export function girarEspiral() {
+  vueltas += 2;
+  const g = document.getElementById('giro');
+  if (g) g.style.transform = `rotate(${vueltas * 360}deg)`;
+  navigator.vibrate?.(15);
+}
