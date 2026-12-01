@@ -1,0 +1,172 @@
+import { expect, test } from '@playwright/test';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+
+const ORIGEN = 'http://localhost:4173';
+
+function vigilar(page) {
+  const errores = [];
+  const externas = [];
+  page.on('pageerror', (e) => errores.push(e.message));
+  page.on('console', (m) => { if (m.type() === 'error') errores.push(m.text()); });
+  page.on('request', (r) => { if (!r.url().startsWith(ORIGEN) && !r.url().startsWith('data:') && !r.url().startsWith('blob:')) externas.push(r.url()); });
+  return { errores, externas };
+}
+
+async function responderLeccion(page) {
+  while (await page.locator('.pregunta').count()) {
+    const q = await page.evaluate(() => __fidget.ctx.sesion.cola[__fidget.ctx.sesion.indice].q);
+    if (q.tipo === 'test') await page.click(`[data-accion=responder][data-valor="${q.correcta}"]`);
+    else { await page.click('[data-accion=revelar]'); await page.click('[data-accion=autoevaluar][data-valor="1"]'); }
+    await page.click('[data-accion=siguiente]');
+  }
+}
+
+test.describe('Funciona de principio a fin', () => {
+  test('carga el inicio sin errores', async ({ page }) => {
+    const v = vigilar(page);
+    await page.goto('/');
+    await expect(page.locator('h1')).toContainText('Hola');
+    await expect(page.locator('.unidad')).toContainText('Constitución Española');
+    expect(v.errores).toEqual([]);
+  });
+
+  test('una lección completa suma XP, racha y marca la lección como hecha', async ({ page }) => {
+    const v = vigilar(page);
+    await page.goto('/');
+    await page.click('[data-accion=leccion][data-valor="0"]');
+    await responderLeccion(page);
+    await expect(page.locator('.celebracion h1')).toHaveText('¡Lección completada!');
+    await expect(page.locator('.estadistica').first()).toContainText('+110');
+    await page.click('[data-accion=ir][data-valor=inicio]');
+    await expect(page.locator('.chip-racha')).toContainText('1 día');
+    await expect(page.locator('.nodo-hecho')).toHaveCount(1);
+    expect(v.errores).toEqual([]);
+  });
+
+  test('una respuesta fallada aparece en "Practicar errores"', async ({ page }) => {
+    await page.goto('/');
+    await page.click('[data-accion=leccion][data-valor="0"]');
+    const q = await page.evaluate(() => __fidget.ctx.sesion.cola[0].q);
+    await page.click(`[data-accion=responder][data-valor="${(q.correcta + 1) % q.opciones.length}"]`);
+    await expect(page.locator('.panel-mal')).toBeVisible();
+    await page.click('[data-accion=salir]');
+    await expect(page.locator('.accion-errores')).toContainText('1 pregunta que fallaste');
+  });
+
+  test('el progreso sigue ahí al recargar', async ({ page }) => {
+    await page.goto('/');
+    await page.click('[data-accion=una]');
+    const q = await page.evaluate(() => __fidget.ctx.sesion.cola[0].q);
+    if (q.tipo === 'test') await page.click(`[data-accion=responder][data-valor="${q.correcta}"]`);
+    else { await page.click('[data-accion=revelar]'); await page.click('[data-accion=autoevaluar][data-valor="1"]'); }
+    await page.reload();
+    await expect(page.locator('.chip-xp')).toHaveText('10 XP');
+  });
+
+  test('la espiral se llena con el tiempo y gira al tocarla', async ({ page }) => {
+    await page.goto('/');
+    await page.click('[data-accion=leccion][data-valor="0"]');
+    await page.evaluate(() => { __fidget.ctx.sesion.inicio = Date.now() - 5 * 60 * 1000; });
+    await page.waitForTimeout(1200);
+    await expect(page.locator('#anillo')).toHaveAttribute('stroke-dashoffset', '0.0');
+    await expect(page.locator('.aviso-tiempo')).toBeVisible();
+    await page.click('[data-accion=girar]');
+    await expect(page.locator('#giro')).toHaveAttribute('style', /rotate\(720deg\)/);
+  });
+});
+
+test.describe('Subir contenido', () => {
+  const temporal = (nombre, texto) => { const f = path.join(os.tmpdir(), nombre); fs.writeFileSync(f, texto); return f; };
+
+  test('un JSON con una coma de más muestra un error claro', async ({ page }) => {
+    await page.goto('/');
+    await page.click('nav [data-valor=subir]');
+    await page.setInputFiles('#archivo', temporal('malo.json', '{"meta":{"nombre":"x"},"preguntas":[1,]}'));
+    await expect(page.locator('.errores-lista')).toContainText('coma de más');
+  });
+
+  test('un CSV correcto crea un tema nuevo', async ({ page }) => {
+    await page.goto('/');
+    await page.click('nav [data-valor=subir]');
+    await page.setInputFiles('#archivo', temporal('mates.csv', 'pregunta;A;B;C;D;correcta;explicacion;truco\n¿2+2?;3;4;5;6;B;Suma;\n'));
+    await page.click('[data-accion=crear-unidad]');
+    await expect(page.locator('.unidad')).toContainText('mates');
+  });
+});
+
+test.describe('Seguridad y privacidad', () => {
+  test('no hace ninguna petición a otras webs', async ({ page }) => {
+    const v = vigilar(page);
+    await page.goto('/');
+    await page.click('[data-accion=leccion][data-valor="0"]');
+    await responderLeccion(page);
+    await page.click('[data-accion=ir][data-valor=inicio]');
+    await page.click('nav [data-valor=subir]');
+    await page.click('nav [data-valor=escuchar]');
+    expect(v.externas).toEqual([]);
+  });
+
+  test('una pregunta con código malicioso no se ejecuta', async ({ page }) => {
+    await page.goto('/');
+    await page.evaluate(() => { window.__atacado = false; });
+    const ataque = '<img src=x onerror="window.__atacado=true">';
+    const archivo = path.join(os.tmpdir(), 'ataque.json');
+    fs.writeFileSync(archivo, JSON.stringify({ meta: { nombre: ataque }, preguntas: [{ tipo: 'test', pregunta: ataque, opciones: [ataque, 'b'], correcta: 'A', explicacion: ataque }] }));
+    await page.click('nav [data-valor=subir]');
+    await page.setInputFiles('#archivo', archivo);
+    await page.click('[data-accion=crear-unidad]');
+    await page.click('[data-accion=leccion][data-valor="0"]');
+    await page.click('[data-accion=responder][data-valor="0"]');
+    await page.waitForTimeout(300);
+    expect(await page.evaluate(() => window.__atacado)).toBe(false);
+    await expect(page.locator('.pregunta p')).toHaveText(ataque);
+  });
+
+  test('funciona sin internet después de la primera visita', async ({ page, context }) => {
+    await page.goto('/');
+    await page.evaluate(() => navigator.serviceWorker.ready);
+    await page.reload();
+    await context.setOffline(true);
+    await page.reload();
+    await expect(page.locator('h1')).toContainText('Hola');
+    await context.setOffline(false);
+  });
+});
+
+test.describe('Responsive', () => {
+  for (const [ancho, alto, nombre] of [[320, 568, 'móvil pequeño'], [390, 844, 'móvil'], [768, 1024, 'tablet'], [1280, 800, 'ordenador']]) {
+    test(`${nombre} (${ancho} px): nada se sale de la pantalla y Continuar se ve`, async ({ page }) => {
+      await page.setViewportSize({ width: ancho, height: alto });
+      await page.goto('/');
+      const desborde = () => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      expect(await desborde()).toBeLessThanOrEqual(0);
+      await page.click('[data-accion=leccion][data-valor="0"]');
+      const q = await page.evaluate(() => __fidget.ctx.sesion.cola[0].q);
+      await page.click(`[data-accion=responder][data-valor="${q.correcta}"]`);
+      expect(await desborde()).toBeLessThanOrEqual(0);
+      await expect(page.locator('[data-accion=siguiente]')).toBeInViewport();
+    });
+  }
+
+  test('en ordenador el inicio usa dos columnas', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/');
+    const estado = await page.locator('.zona-estado').boundingBox();
+    const camino = await page.locator('.zona-camino').boundingBox();
+    expect(camino.x).toBeGreaterThan(estado.x + estado.width - 1);
+  });
+});
+
+test.describe('Accesibilidad básica', () => {
+  test('todos los botones tienen un nombre que se puede leer', async ({ page }) => {
+    await page.goto('/');
+    for (const pantalla of ['inicio', 'leccion']) {
+      if (pantalla === 'leccion') await page.click('[data-accion=leccion][data-valor="0"]');
+      const sinNombre = await page.evaluate(() => [...document.querySelectorAll('button')]
+        .filter((b) => !(b.textContent.trim() || b.getAttribute('aria-label'))).length);
+      expect(sinNombre).toBe(0);
+    }
+  });
+});
