@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "nombre": "III.13 · Calidad del software",
+    "grupo": "temario",
+    "bloque": "III",
+    "tema": 13,
+    "prioridad": 313,
+    "descripcion": "Refuerzo del Bloque III, tema 13: preguntas escritas para Fidget Study.",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "biiit13-01",
+      "tipo": "test",
+      "pregunta": "¿Qué familia de normas ISO/IEC se conoce como SQuaRE y trata la calidad del producto software?",
+      "opciones": [
+        "ISO 14000",
+        "ISO/IEC 20000",
+        "ISO/IEC 27000",
+        "ISO/IEC 25000"
+      ],
+      "correcta": "D",
+      "explicacion": "Dentro de SQuaRE, ISO/IEC 25010 define el modelo de calidad del producto.",
+      "truco": "25000 = calidad del producto (SQuaRE)."
+    },
+    {
+      "id": "biiit13-02",
+      "tipo": "test",
+      "pregunta": "¿Cuál de estas es una característica del modelo de calidad del producto de ISO/IEC 25010?",
+      "opciones": [
+        "Antigüedad",
+        "Popularidad",
+        "Rentabilidad",
+        "Mantenibilidad"
+      ],
+      "correcta": "D",
+      "explicacion": "Incluye, entre otras, adecuación funcional, eficiencia de desempeño, compatibilidad, fiabilidad, seguridad, mantenibilidad y portabilidad.",
+      "truco": ""
+    },
+    {
+      "id": "biiit13-03",
+      "tipo": "test",
+      "pregunta": "¿Cuántos niveles de madurez tiene CMMI en su representación por etapas?",
+      "opciones": [
+        "4",
+        "3",
+        "7",
+        "5"
+      ],
+      "correcta": "D",
+      "explicacion": "1 Inicial, 2 Gestionado, 3 Definido, 4 Gestionado cuantitativamente y 5 En optimización.",
+      "truco": ""
+    },
+    {
+      "id": "biiit13-04",
+      "tipo": "test",
+      "pregunta": "¿Qué norma internacional se usa para evaluar procesos y sustituye a ISO/IEC 15504 (SPICE)?",
+      "opciones": [
+        "ISO 9241",
+        "ISO 22301",
+        "ISO/IEC 33000",
+        "ISO/IEC 12207"
+      ],
+      "correcta": "C",
+      "explicacion": "La familia ISO/IEC 33000 define cómo evaluar la capacidad de los procesos y sustituyó a la ISO/IEC 15504 (SPICE).",
+      "truco": ""
+    },
+    {
+      "id": "biiit13-05",
+      "tipo": "test",
+      "pregunta": "¿Qué indica una cohesión alta y un acoplamiento bajo en un diseño?",
+      "opciones": [
+        "Que hay mucho código repetido",
+        "Módulos centrados en una tarea y poco dependientes entre sí, más fáciles de mantener",
+        "Un diseño difícil de mantener",
+        "Que faltan pruebas"
+      ],
+      "correcta": "B",
+      "explicacion": "Es uno de los objetivos clásicos del buen diseño.",
+      "truco": "Cohesión alta, acoplamiento bajo."
+    },
+    {
+      "id": "biiit13-06",
+      "tipo": "test",
+      "pregunta": "¿Qué herramienta se usa para el análisis estático de la calidad del código?",
+      "opciones": [
+        "Postfix",
+        "Nmap",
+        "Wireshark",
+        "SonarQube"
+      ],
+      "correcta": "D",
+      "explicacion": "SonarQube detecta errores, vulnerabilidades, código duplicado y deuda técnica.",
+      "truco": ""
+    },
+    {
+      "id": "biiit13-07",
+      "tipo": "test",
+      "pregunta": "¿Qué es la deuda técnica?",
+      "opciones": [
+        "El coste futuro de rehacer trabajo por haber elegido soluciones rápidas pero peores",
+        "El presupuesto de licencias",
+        "Lo que se debe a la empresa proveedora",
+        "Las horas extra del equipo"
+      ],
+      "correcta": "A",
+      "explicacion": "Como una deuda económica, genera «intereses»: cuanto más se retrasa corregirla, más cuesta mantener el software.",
+      "truco": ""
+    },
+    {
+      "id": "biiit13-08",
+      "tipo": "test",
+      "pregunta": "¿Qué es una inspección de Fagan?",
+      "opciones": [
+        "Una prueba de carga",
+        "Un tipo de copia de seguridad",
+        "Una revisión formal y estructurada de documentos o código con roles definidos",
+        "Una auditoría económica"
+      ],
+      "correcta": "C",
+      "explicacion": "Michael Fagan propuso en IBM inspecciones con roles (moderación, autoría, lectura, registro) y fases definidas para encontrar defectos pronto.",
+      "truco": ""
+    },
+    {
+      "id": "biiit13-09",
+      "tipo": "tarjeta",
+      "pregunta": "¿Qué es el MTBF?",
+      "respuesta": "El tiempo medio entre fallos (Mean Time Between Failures), una medida de fiabilidad.",
+      "truco": ""
+    },
+    {
+      "id": "biiit13-10",
+      "tipo": "tarjeta",
+      "pregunta": "¿Qué norma trata los sistemas de gestión de la calidad de una organización?",
+      "respuesta": "ISO 9001.",
+      "truco": ""
+    }
+  ]
+}

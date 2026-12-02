@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "nombre": "III.2 · Gestión y planificación del desarrollo",
+    "grupo": "temario",
+    "bloque": "III",
+    "tema": 2,
+    "prioridad": 302,
+    "descripcion": "Refuerzo del Bloque III, tema 2: preguntas escritas para Fidget Study.",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "biiit02-01",
+      "tipo": "test",
+      "pregunta": "En una red de actividades, ¿qué es el camino crítico?",
+      "opciones": [
+        "La secuencia de tareas con holgura cero que fija la duración mínima del proyecto",
+        "La secuencia de tareas más cara",
+        "Las tareas que se pueden hacer en paralelo",
+        "Las tareas con más recursos asignados"
+      ],
+      "correcta": "A",
+      "explicacion": "Si cualquier tarea del camino crítico se retrasa, se retrasa todo el proyecto, porque no tienen holgura.",
+      "truco": "Crítico = sin holgura."
+    },
+    {
+      "id": "biiit02-02",
+      "tipo": "test",
+      "pregunta": "Según PERT, ¿cómo se calcula la duración esperada de una tarea?",
+      "opciones": [
+        "Más probable × 1,5",
+        "(Optimista + 4·Más probable + Pesimista) / 6",
+        "(Optimista + Más probable + Pesimista) / 3",
+        "(Optimista + Pesimista) / 2"
+      ],
+      "correcta": "B",
+      "explicacion": "PERT usa una distribución beta: te = (O + 4M + P) / 6.",
+      "truco": "El más probable pesa 4 veces."
+    },
+    {
+      "id": "biiit02-03",
+      "tipo": "test",
+      "pregunta": "¿Cuál de estos NO es un rol definido en la Guía de Scrum?",
+      "opciones": [
+        "Jefe de proyecto",
+        "Developers",
+        "Product Owner",
+        "Scrum Master"
+      ],
+      "correcta": "A",
+      "explicacion": "La Guía de Scrum define tres responsabilidades: Product Owner, Scrum Master y Developers. No existe la figura del jefe de proyecto.",
+      "truco": ""
+    },
+    {
+      "id": "biiit02-04",
+      "tipo": "test",
+      "pregunta": "Según la Guía de Scrum, ¿cuál es la duración máxima de un sprint?",
+      "opciones": [
+        "Tres meses",
+        "Una semana",
+        "Un mes",
+        "No tiene límite"
+      ],
+      "correcta": "C",
+      "explicacion": "Los sprints duran un mes o menos para mantener ciclos cortos de inspección y adaptación.",
+      "truco": ""
+    },
+    {
+      "id": "biiit02-05",
+      "tipo": "test",
+      "pregunta": "¿Qué práctica es característica de Kanban?",
+      "opciones": [
+        "Sprints de duración fija",
+        "Limitar el trabajo en curso (WIP) en cada columna",
+        "Tener un único documento de requisitos cerrado",
+        "Estimar siempre en puntos función"
+      ],
+      "correcta": "B",
+      "explicacion": "Kanban visualiza el flujo de trabajo en un tablero y limita el trabajo en curso para detectar cuellos de botella.",
+      "truco": "Kanban: menos cosas a la vez, más terminadas."
+    },
+    {
+      "id": "biiit02-06",
+      "tipo": "test",
+      "pregunta": "¿Qué mide el análisis de puntos función de Albrecht?",
+      "opciones": [
+        "Las líneas de código",
+        "El rendimiento del servidor",
+        "La satisfacción de las personas usuarias",
+        "El tamaño funcional del software, independiente de la tecnología"
+      ],
+      "correcta": "D",
+      "explicacion": "Los puntos función cuentan entradas, salidas, consultas, ficheros lógicos internos e interfaces externas.",
+      "truco": ""
+    },
+    {
+      "id": "biiit02-07",
+      "tipo": "test",
+      "pregunta": "¿En qué se basa principalmente el modelo de estimación COCOMO?",
+      "opciones": [
+        "En el tamaño estimado del software en miles de líneas de código",
+        "En el número de personas usuarias",
+        "En el número de pantallas",
+        "En el presupuesto disponible"
+      ],
+      "correcta": "A",
+      "explicacion": "COCOMO (Boehm) calcula esfuerzo y plazo a partir del tamaño en KLOC y de factores de ajuste.",
+      "truco": "COCOMO = COstes a partir de líneas de código."
+    },
+    {
+      "id": "biiit02-08",
+      "tipo": "test",
+      "pregunta": "En la gestión del valor ganado, un índice de rendimiento del coste CPI = EV/AC menor que 1 indica…",
+      "opciones": [
+        "Que el alcance ha aumentado",
+        "Que el proyecto va retrasado",
+        "Que el proyecto va adelantado",
+        "Que se está gastando más de lo previsto para el trabajo realizado"
+      ],
+      "correcta": "D",
+      "explicacion": "CPI < 1: el valor ganado es menor que el coste real, hay sobrecoste. SPI < 1 indica retraso.",
+      "truco": "CPI habla de dinero, SPI de plazo."
+    },
+    {
+      "id": "biiit02-09",
+      "tipo": "tarjeta",
+      "pregunta": "¿Qué es la holgura total de una tarea?",
+      "respuesta": "El tiempo que puede retrasarse una tarea sin retrasar la fecha de fin del proyecto.",
+      "truco": ""
+    },
+    {
+      "id": "biiit02-10",
+      "tipo": "tarjeta",
+      "pregunta": "¿Cuánto dura como máximo la Daily Scrum?",
+      "respuesta": "15 minutos.",
+      "truco": "Un cuarto de hora para sincronizarse."
+    }
+  ]
+}

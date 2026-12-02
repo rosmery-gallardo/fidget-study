@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "nombre": "III.15 · Minería de datos, big data y NoSQL",
+    "grupo": "temario",
+    "bloque": "III",
+    "tema": 15,
+    "prioridad": 315,
+    "descripcion": "Refuerzo del Bloque III, tema 15: preguntas escritas para Fidget Study.",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "biiit15-01",
+      "tipo": "test",
+      "pregunta": "¿Qué diferencia hay entre clasificación y agrupamiento (clustering) en minería de datos?",
+      "opciones": [
+        "Ninguna",
+        "La clasificación es supervisada (con clases conocidas); el clustering es no supervisado (descubre grupos)",
+        "La clasificación no usa datos",
+        "El clustering necesita etiquetas"
+      ],
+      "correcta": "B",
+      "explicacion": "Clasificar es asignar a clases conocidas aprendiendo de ejemplos etiquetados; el clustering descubre grupos sin etiquetas previas.",
+      "truco": ""
+    },
+    {
+      "id": "biiit15-02",
+      "tipo": "test",
+      "pregunta": "En las reglas de asociación, ¿qué mide la confianza de A → B?",
+      "opciones": [
+        "La velocidad del algoritmo",
+        "El número total de transacciones",
+        "La proporción de transacciones con A que también contienen B",
+        "El tamaño de la base de datos"
+      ],
+      "correcta": "C",
+      "explicacion": "El soporte mide con qué frecuencia aparecen A y B juntos. Apriori es el algoritmo clásico.",
+      "truco": ""
+    },
+    {
+      "id": "biiit15-03",
+      "tipo": "test",
+      "pregunta": "¿Qué algoritmo agrupa los datos en k grupos según su distancia a k centroides?",
+      "opciones": [
+        "Apriori",
+        "Dijkstra",
+        "k-means",
+        "Quicksort"
+      ],
+      "correcta": "C",
+      "explicacion": "k-means asigna cada punto al centroide más cercano y recalcula los centroides hasta que se estabilizan.",
+      "truco": ""
+    },
+    {
+      "id": "biiit15-04",
+      "tipo": "test",
+      "pregunta": "¿Cuál de estas NO es una fase de la metodología CRISP-DM?",
+      "opciones": [
+        "Modelado",
+        "Preparación de los datos",
+        "Comprensión del negocio",
+        "Codificación en COBOL"
+      ],
+      "correcta": "D",
+      "explicacion": "CRISP-DM: comprensión del negocio, comprensión de los datos, preparación, modelado, evaluación y despliegue.",
+      "truco": ""
+    },
+    {
+      "id": "biiit15-05",
+      "tipo": "test",
+      "pregunta": "¿Qué base de datos NoSQL es de tipo documental?",
+      "opciones": [
+        "MongoDB",
+        "Redis",
+        "Neo4j",
+        "Cassandra"
+      ],
+      "correcta": "A",
+      "explicacion": "Redis es clave-valor, Neo4j de grafos y Cassandra de columnas anchas.",
+      "truco": ""
+    },
+    {
+      "id": "biiit15-06",
+      "tipo": "test",
+      "pregunta": "¿Qué dice el teorema CAP?",
+      "opciones": [
+        "Que las bases relacionales son siempre más rápidas",
+        "Que todo dato debe cifrarse",
+        "Que un sistema distribuido no puede garantizar a la vez consistencia, disponibilidad y tolerancia a particiones",
+        "Que Hadoop no escala"
+      ],
+      "correcta": "C",
+      "explicacion": "Ante una partición de red hay que elegir entre consistencia y disponibilidad.",
+      "truco": ""
+    },
+    {
+      "id": "biiit15-07",
+      "tipo": "test",
+      "pregunta": "¿Qué componente de Hadoop es su sistema de ficheros distribuido?",
+      "opciones": [
+        "Kafka",
+        "YARN",
+        "Hive",
+        "HDFS"
+      ],
+      "correcta": "D",
+      "explicacion": "YARN gestiona los recursos, Hive ofrece consultas tipo SQL y Kafka es mensajería de eventos.",
+      "truco": ""
+    },
+    {
+      "id": "biiit15-08",
+      "tipo": "test",
+      "pregunta": "¿Qué ventaja principal tiene Apache Spark frente a MapReduce?",
+      "opciones": [
+        "Procesa en memoria, por lo que es mucho más rápido en tareas iterativas",
+        "Es una base de datos relacional",
+        "Solo funciona en Windows",
+        "No necesita datos"
+      ],
+      "correcta": "A",
+      "explicacion": "MapReduce escribe en disco entre etapas; Spark mantiene los datos en memoria (RDD), lo que acelera los algoritmos iterativos.",
+      "truco": ""
+    },
+    {
+      "id": "biiit15-09",
+      "tipo": "tarjeta",
+      "pregunta": "¿Qué significa BASE en bases de datos NoSQL, frente a ACID?",
+      "respuesta": "Basically Available, Soft state, Eventual consistency: se prioriza la disponibilidad y se acepta la consistencia eventual.",
+      "truco": ""
+    },
+    {
+      "id": "biiit15-10",
+      "tipo": "tarjeta",
+      "pregunta": "¿Cuáles son las «V» clásicas del big data?",
+      "respuesta": "Volumen, velocidad y variedad; a menudo se añaden veracidad y valor.",
+      "truco": ""
+    }
+  ]
+}

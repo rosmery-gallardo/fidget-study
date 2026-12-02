@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "nombre": "IV.15 · Comunicaciones móviles y gestión de dispositivos",
+    "grupo": "temario",
+    "bloque": "IV",
+    "tema": 15,
+    "prioridad": 215,
+    "descripcion": "Refuerzo del Bloque IV, tema 15: preguntas escritas para Fidget Study.",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "bivt15-01",
+      "tipo": "test",
+      "pregunta": "¿Con qué tecnología se asocia la cuarta generación (4G) de telefonía móvil?",
+      "opciones": [
+        "GPRS",
+        "GSM",
+        "LTE",
+        "UMTS"
+      ],
+      "correcta": "C",
+      "explicacion": "2G: GSM (y GPRS/EDGE para datos); 3G: UMTS; 4G: LTE; 5G: NR.",
+      "truco": ""
+    },
+    {
+      "id": "bivt15-02",
+      "tipo": "test",
+      "pregunta": "¿Qué escenario de uso del 5G se centra en comunicaciones muy fiables y de latencia muy baja?",
+      "opciones": [
+        "eMBB",
+        "URLLC",
+        "mMTC",
+        "SMS"
+      ],
+      "correcta": "B",
+      "explicacion": "eMBB: banda ancha móvil mejorada; mMTC: comunicaciones masivas entre máquinas (IoT).",
+      "truco": ""
+    },
+    {
+      "id": "bivt15-03",
+      "tipo": "test",
+      "pregunta": "¿Qué es la gestión de dispositivos móviles (MDM)?",
+      "opciones": [
+        "Un tipo de antena",
+        "Un plan de tarifas",
+        "Herramientas para inventariar, configurar, proteger y borrar a distancia los móviles de una organización",
+        "Una red wifi"
+      ],
+      "correcta": "C",
+      "explicacion": "MDM = Mobile Device Management. Permite aplicar políticas como el bloqueo obligatorio, el cifrado o qué apps se pueden instalar.",
+      "truco": ""
+    },
+    {
+      "id": "bivt15-04",
+      "tipo": "test",
+      "pregunta": "¿Qué significa BYOD?",
+      "opciones": [
+        "Un tipo de cifrado",
+        "Que el personal use sus propios dispositivos para trabajar",
+        "Comprar dispositivos al por mayor",
+        "Prohibir los móviles"
+      ],
+      "correcta": "B",
+      "explicacion": "Bring Your Own Device. Requiere separar datos personales y corporativos.",
+      "truco": ""
+    },
+    {
+      "id": "bivt15-05",
+      "tipo": "test",
+      "pregunta": "¿Qué es una eSIM?",
+      "opciones": [
+        "Un cargador inalámbrico",
+        "Un tipo de red wifi",
+        "Una SIM de prepago",
+        "Una SIM integrada en el dispositivo que se configura de forma remota"
+      ],
+      "correcta": "D",
+      "explicacion": "La eSIM evita la tarjeta física y permite cambiar de operador o de perfil sin tocar el dispositivo.",
+      "truco": ""
+    },
+    {
+      "id": "bivt15-06",
+      "tipo": "test",
+      "pregunta": "¿Qué técnica de 5G permite crear redes lógicas independientes sobre la misma infraestructura física?",
+      "opciones": [
+        "NAT",
+        "Network slicing (troceado de red)",
+        "RAID",
+        "STP"
+      ],
+      "correcta": "B",
+      "explicacion": "Cada «trozo» de red puede tener sus propias garantías de velocidad, latencia y seguridad.",
+      "truco": ""
+    },
+    {
+      "id": "bivt15-07",
+      "tipo": "test",
+      "pregunta": "¿Qué permite la contenerización de aplicaciones en un móvil gestionado?",
+      "opciones": [
+        "Acelerar la batería",
+        "Aumentar la cobertura",
+        "Instalar juegos",
+        "Separar las aplicaciones y datos corporativos de los personales"
+      ],
+      "correcta": "D",
+      "explicacion": "Así se pueden borrar o proteger los datos de trabajo sin tocar los personales, algo clave en BYOD.",
+      "truco": ""
+    },
+    {
+      "id": "bivt15-08",
+      "tipo": "test",
+      "pregunta": "¿Qué organismo define los estándares de las redes móviles 3G, 4G y 5G?",
+      "opciones": [
+        "La IETF",
+        "El W3C",
+        "El 3GPP",
+        "La ISO"
+      ],
+      "correcta": "C",
+      "explicacion": "El 3GPP (3rd Generation Partnership Project) agrupa a organismos de normalización de todo el mundo.",
+      "truco": ""
+    },
+    {
+      "id": "bivt15-09",
+      "tipo": "tarjeta",
+      "pregunta": "¿Qué es el borrado remoto (remote wipe)?",
+      "respuesta": "Eliminar a distancia los datos de un dispositivo perdido o robado, de forma completa o solo los corporativos.",
+      "truco": ""
+    },
+    {
+      "id": "bivt15-10",
+      "tipo": "tarjeta",
+      "pregunta": "¿Qué es el handover en telefonía móvil?",
+      "respuesta": "El traspaso de una comunicación de una celda a otra sin cortarla mientras el dispositivo se mueve.",
+      "truco": ""
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "nombre": "IV.5 · Almacenamiento y virtualización",
+    "grupo": "temario",
+    "bloque": "IV",
+    "tema": 5,
+    "prioridad": 205,
+    "descripcion": "Refuerzo del Bloque IV, tema 5: preguntas escritas para Fidget Study.",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "bivt05-01",
+      "tipo": "test",
+      "pregunta": "¿Qué nivel RAID reparte los datos en bandas sin paridad ni redundancia?",
+      "opciones": [
+        "RAID 0",
+        "RAID 6",
+        "RAID 1",
+        "RAID 5"
+      ],
+      "correcta": "A",
+      "explicacion": "RAID 0 mejora el rendimiento, pero si falla un disco se pierden todos los datos.",
+      "truco": "RAID 0: cero protección."
+    },
+    {
+      "id": "bivt05-02",
+      "tipo": "test",
+      "pregunta": "¿Cuántos discos pueden fallar a la vez en un RAID 6 sin perder datos?",
+      "opciones": [
+        "Uno",
+        "Dos",
+        "Ninguno",
+        "Todos menos uno"
+      ],
+      "correcta": "B",
+      "explicacion": "RAID 6 usa doble paridad distribuida; RAID 5 tolera un único disco.",
+      "truco": ""
+    },
+    {
+      "id": "bivt05-03",
+      "tipo": "test",
+      "pregunta": "¿Qué nivel RAID hace un espejo de los datos en dos discos?",
+      "opciones": [
+        "RAID 0",
+        "RAID 10",
+        "RAID 1",
+        "RAID 5"
+      ],
+      "correcta": "C",
+      "explicacion": "RAID 10 combina espejos (1) y bandas (0).",
+      "truco": ""
+    },
+    {
+      "id": "bivt05-04",
+      "tipo": "test",
+      "pregunta": "¿Qué diferencia hay entre NAS y SAN?",
+      "opciones": [
+        "NAS ofrece ficheros por la red (NFS, SMB); SAN ofrece bloques en una red dedicada (Fibre Channel, iSCSI)",
+        "La SAN solo usa wifi",
+        "El NAS es siempre más rápido",
+        "Son lo mismo"
+      ],
+      "correcta": "A",
+      "explicacion": "Un NAS comparte carpetas y ficheros; una SAN presenta discos (LUN) a los servidores como si fueran locales.",
+      "truco": "NAS = ficheros; SAN = bloques."
+    },
+    {
+      "id": "bivt05-05",
+      "tipo": "test",
+      "pregunta": "¿Qué protocolo transporta comandos SCSI de almacenamiento por bloques sobre redes IP?",
+      "opciones": [
+        "iSCSI",
+        "FTP",
+        "SMB",
+        "NFS"
+      ],
+      "correcta": "A",
+      "explicacion": "iSCSI permite montar una SAN sobre la red Ethernet existente, sin la infraestructura específica de Fibre Channel.",
+      "truco": ""
+    },
+    {
+      "id": "bivt05-06",
+      "tipo": "test",
+      "pregunta": "¿Qué es la deduplicación?",
+      "opciones": [
+        "Guardar una sola vez los bloques de datos repetidos para ahorrar espacio",
+        "Duplicar los datos para tener copia",
+        "Cifrar el almacenamiento",
+        "Borrar ficheros antiguos"
+      ],
+      "correcta": "B",
+      "explicacion": "Es muy eficaz en copias de seguridad y en entornos virtualizados.",
+      "truco": ""
+    },
+    {
+      "id": "bivt05-07",
+      "tipo": "test",
+      "pregunta": "¿Qué es el aprovisionamiento ligero (thin provisioning)?",
+      "opciones": [
+        "Reducir las copias",
+        "Usar discos más pequeños",
+        "Asignar el espacio físico a medida que se usa, aunque el volumen tenga un tamaño lógico mayor",
+        "Comprimir siempre los datos"
+      ],
+      "correcta": "C",
+      "explicacion": "Hay que vigilar el uso real para no quedarse sin espacio físico.",
+      "truco": ""
+    },
+    {
+      "id": "bivt05-08",
+      "tipo": "test",
+      "pregunta": "¿Qué diferencia hay entre un hipervisor de tipo 1 y uno de tipo 2?",
+      "opciones": [
+        "El tipo 1 solo sirve para móviles",
+        "El tipo 2 es más eficiente",
+        "Ninguna",
+        "El tipo 1 se ejecuta directamente sobre el hardware; el tipo 2 se ejecuta sobre un sistema operativo anfitrión"
+      ],
+      "correcta": "D",
+      "explicacion": "Tipo 1: VMware ESXi, Hyper-V, KVM. Tipo 2: VirtualBox, VMware Workstation.",
+      "truco": ""
+    },
+    {
+      "id": "bivt05-09",
+      "tipo": "tarjeta",
+      "pregunta": "¿Qué diferencia hay entre una máquina virtual y un contenedor?",
+      "respuesta": "La máquina virtual incluye su propio sistema operativo completo; el contenedor comparte el núcleo del anfitrión y solo empaqueta la aplicación y sus dependencias.",
+      "truco": ""
+    },
+    {
+      "id": "bivt05-10",
+      "tipo": "tarjeta",
+      "pregunta": "¿Qué es la regla de copias 3-2-1?",
+      "respuesta": "Tres copias de los datos, en dos soportes distintos y una de ellas fuera de las instalaciones (o fuera de línea).",
+      "truco": ""
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "nombre": "III.3 · Determinación de requisitos",
+    "grupo": "temario",
+    "bloque": "III",
+    "tema": 3,
+    "prioridad": 303,
+    "descripcion": "Refuerzo del Bloque III, tema 3: preguntas escritas para Fidget Study.",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "biiit03-01",
+      "tipo": "test",
+      "pregunta": "¿Qué técnica reúne en sesiones de trabajo conjuntas a personas usuarias y al equipo de desarrollo para definir requisitos?",
+      "opciones": [
+        "JAD (Joint Application Design)",
+        "Pruebas de caja negra",
+        "Análisis de puntos función",
+        "Diagrama de Gantt"
+      ],
+      "correcta": "A",
+      "explicacion": "JAD organiza talleres guiados por una persona facilitadora con usuarias y equipo técnico para acordar requisitos rápido.",
+      "truco": "Joint = juntos."
+    },
+    {
+      "id": "biiit03-02",
+      "tipo": "test",
+      "pregunta": "¿Cuál de estos es un requisito NO funcional?",
+      "opciones": [
+        "El sistema permitirá consultar el estado del expediente",
+        "El sistema responderá en menos de 2 segundos al 95 % de las peticiones",
+        "El sistema permitirá presentar una solicitud",
+        "El sistema enviará un justificante por correo"
+      ],
+      "correcta": "B",
+      "explicacion": "Los requisitos no funcionales describen cómo debe comportarse el sistema: rendimiento, seguridad, disponibilidad, usabilidad...",
+      "truco": ""
+    },
+    {
+      "id": "biiit03-03",
+      "tipo": "test",
+      "pregunta": "¿Qué norma describe actualmente la especificación de requisitos y sustituye a la IEEE 830?",
+      "opciones": [
+        "ISO/IEC 27002",
+        "IEEE 802.3",
+        "ISO/IEC/IEEE 29148",
+        "ISO 9001"
+      ],
+      "correcta": "C",
+      "explicacion": "ISO/IEC/IEEE 29148 trata la ingeniería de requisitos y el contenido de la especificación de requisitos.",
+      "truco": ""
+    },
+    {
+      "id": "biiit03-04",
+      "tipo": "test",
+      "pregunta": "En la priorización MoSCoW, ¿qué significa la «W»?",
+      "opciones": [
+        "Workflow: requisitos de flujo",
+        "Won't (this time): lo que no se hará en esta entrega",
+        "Weak: requisitos poco claros",
+        "Want: lo que se desea"
+      ],
+      "correcta": "B",
+      "explicacion": "MoSCoW: Must have, Should have, Could have y Won't have (this time).",
+      "truco": ""
+    },
+    {
+      "id": "biiit03-05",
+      "tipo": "test",
+      "pregunta": "¿Qué significa la «T» del acrónimo INVEST para historias de usuario?",
+      "opciones": [
+        "Testeable",
+        "Trazable",
+        "Temporal",
+        "Técnica"
+      ],
+      "correcta": "A",
+      "explicacion": "INVEST: Independiente, Negociable, Valiosa, Estimable, pequeña (Small) y Testeable.",
+      "truco": ""
+    },
+    {
+      "id": "biiit03-06",
+      "tipo": "test",
+      "pregunta": "¿Para qué sirve una matriz de trazabilidad de requisitos?",
+      "opciones": [
+        "Para relacionar cada requisito con su diseño, código y pruebas",
+        "Para calcular el presupuesto",
+        "Para medir la latencia de red",
+        "Para asignar vacaciones al equipo"
+      ],
+      "correcta": "A",
+      "explicacion": "La trazabilidad permite saber qué se ve afectado si cambia un requisito y comprobar que todos están probados.",
+      "truco": ""
+    },
+    {
+      "id": "biiit03-07",
+      "tipo": "test",
+      "pregunta": "En un diagrama de casos de uso, ¿qué diferencia hay entre «include» y «extend»?",
+      "opciones": [
+        "«include» solo se usa con actores humanos",
+        "«extend» siempre se ejecuta; «include» es opcional",
+        "«include» siempre se ejecuta; «extend» añade comportamiento opcional o condicional",
+        "Son sinónimos"
+      ],
+      "correcta": "C",
+      "explicacion": "Un caso de uso incluido forma parte obligatoria del base; el que extiende solo actúa en ciertas condiciones.",
+      "truco": "Include = incluido siempre."
+    },
+    {
+      "id": "biiit03-08",
+      "tipo": "test",
+      "pregunta": "¿Cuál de estas NO es una característica deseable de una especificación de requisitos?",
+      "opciones": [
+        "No ambigua",
+        "Consistente",
+        "Redactada con código fuente",
+        "Verificable"
+      ],
+      "correcta": "C",
+      "explicacion": "Una buena especificación es correcta, no ambigua, completa, consistente, verificable, modificable y trazable.",
+      "truco": ""
+    },
+    {
+      "id": "biiit03-09",
+      "tipo": "tarjeta",
+      "pregunta": "¿Qué es un actor en un caso de uso?",
+      "respuesta": "Un rol externo (persona u otro sistema) que interactúa con el sistema.",
+      "truco": ""
+    },
+    {
+      "id": "biiit03-10",
+      "tipo": "tarjeta",
+      "pregunta": "¿Qué es la elicitación de requisitos?",
+      "respuesta": "Descubrir y obtener los requisitos junto a las partes interesadas mediante técnicas como entrevistas, talleres, observación o prototipos.",
+      "truco": ""
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "nombre": "III.7 · Pruebas",
+    "grupo": "temario",
+    "bloque": "III",
+    "tema": 7,
+    "prioridad": 307,
+    "descripcion": "Refuerzo del Bloque III, tema 7: preguntas escritas para Fidget Study.",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "biiit07-01",
+      "tipo": "test",
+      "pregunta": "¿Qué diferencia hay entre pruebas de caja blanca y de caja negra?",
+      "opciones": [
+        "Caja blanca se basa en la estructura interna del código; caja negra en las entradas y salidas según la especificación",
+        "Caja negra solo se hace en producción",
+        "Caja blanca solo la hacen las personas usuarias",
+        "Ninguna"
+      ],
+      "correcta": "A",
+      "explicacion": "Caja blanca: cobertura de sentencias, decisiones o caminos. Caja negra: particiones de equivalencia, valores límite...",
+      "truco": ""
+    },
+    {
+      "id": "biiit07-02",
+      "tipo": "test",
+      "pregunta": "¿Qué técnica de caja negra prueba los valores en los extremos de cada rango válido?",
+      "opciones": [
+        "Cobertura de caminos",
+        "Complejidad ciclomática",
+        "Prueba de mutación",
+        "Análisis de valores límite"
+      ],
+      "correcta": "D",
+      "explicacion": "Muchos errores aparecen en los bordes: si el rango es 1-100, se prueban 0, 1, 100 y 101.",
+      "truco": ""
+    },
+    {
+      "id": "biiit07-03",
+      "tipo": "test",
+      "pregunta": "¿Cómo se calcula la complejidad ciclomática de McCabe de un grafo de flujo?",
+      "opciones": [
+        "Número de funciones × 2",
+        "Número de líneas / 10",
+        "Aristas − nodos + 2 (para un único componente)",
+        "Nodos + aristas"
+      ],
+      "correcta": "C",
+      "explicacion": "V(G) = E − N + 2P. Indica el número de caminos independientes y, por tanto, el mínimo de casos para cubrirlos.",
+      "truco": ""
+    },
+    {
+      "id": "biiit07-04",
+      "tipo": "test",
+      "pregunta": "¿Qué pruebas comprueban que un cambio no ha estropeado lo que ya funcionaba?",
+      "opciones": [
+        "De aceptación",
+        "De estrés",
+        "Alfa",
+        "De regresión"
+      ],
+      "correcta": "D",
+      "explicacion": "Las pruebas de regresión repiten casos ya superados tras cada cambio; por eso conviene automatizarlas.",
+      "truco": ""
+    },
+    {
+      "id": "biiit07-05",
+      "tipo": "test",
+      "pregunta": "¿Qué diferencia hay entre una prueba de carga y una de estrés?",
+      "opciones": [
+        "La de carga mide el comportamiento con la demanda esperada; la de estrés lleva el sistema más allá de su límite",
+        "La de estrés solo mide la seguridad",
+        "La de carga se hace sin datos",
+        "Son lo mismo"
+      ],
+      "correcta": "A",
+      "explicacion": "La carga valida que se cumplen los requisitos de rendimiento; el estrés busca el punto de rotura y cómo se recupera.",
+      "truco": ""
+    },
+    {
+      "id": "biiit07-06",
+      "tipo": "test",
+      "pregunta": "En la integración ascendente, ¿qué componentes auxiliares se necesitan?",
+      "opciones": [
+        "Conductores (drivers)",
+        "Resguardos (stubs)",
+        "Mocks de base de datos obligatoriamente",
+        "Ninguno"
+      ],
+      "correcta": "A",
+      "explicacion": "Ascendente: se prueban primero los módulos de abajo y se necesitan conductores que los llamen. Descendente: se necesitan resguardos que simulen los de abajo.",
+      "truco": "Ascendente = drivers; descendente = stubs."
+    },
+    {
+      "id": "biiit07-07",
+      "tipo": "test",
+      "pregunta": "¿Cuál es el ciclo del desarrollo guiado por pruebas (TDD)?",
+      "opciones": [
+        "Codificar, desplegar, probar",
+        "Rojo (prueba que falla), verde (código mínimo que pasa) y refactorizar",
+        "Analizar, diseñar, codificar",
+        "Probar solo al final"
+      ],
+      "correcta": "B",
+      "explicacion": "En TDD la prueba se escribe antes que el código.",
+      "truco": "Rojo, verde, refactor."
+    },
+    {
+      "id": "biiit07-08",
+      "tipo": "test",
+      "pregunta": "¿Qué norma internacional trata las pruebas de software?",
+      "opciones": [
+        "ISO 14001",
+        "ISO/IEC/IEEE 29119",
+        "IEEE 802.11",
+        "ISO/IEC 27001"
+      ],
+      "correcta": "B",
+      "explicacion": "ISO/IEC/IEEE 29119 cubre conceptos, procesos, documentación y técnicas de prueba.",
+      "truco": ""
+    },
+    {
+      "id": "biiit07-09",
+      "tipo": "tarjeta",
+      "pregunta": "¿Cuáles son los niveles de prueba habituales?",
+      "respuesta": "Unitarias, de integración, de sistema y de aceptación.",
+      "truco": ""
+    },
+    {
+      "id": "biiit07-10",
+      "tipo": "tarjeta",
+      "pregunta": "¿Qué diferencia hay entre cobertura de sentencias y de decisiones?",
+      "respuesta": "La de sentencias exige ejecutar cada instrucción al menos una vez; la de decisiones, que cada condición tome los valores verdadero y falso.",
+      "truco": ""
+    }
+  ]
+}

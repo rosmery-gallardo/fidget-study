@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "nombre": "III.11 · Plataforma .NET",
+    "grupo": "temario",
+    "bloque": "III",
+    "tema": 11,
+    "prioridad": 311,
+    "descripcion": "Refuerzo del Bloque III, tema 11: preguntas escritas para Fidget Study.",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "biiit11-01",
+      "tipo": "test",
+      "pregunta": "¿Qué componente de .NET ejecuta el código y gestiona la memoria?",
+      "opciones": [
+        "NuGet",
+        "Visual Studio",
+        "El CLR (Common Language Runtime)",
+        "IIS"
+      ],
+      "correcta": "C",
+      "explicacion": "El CLR compila el código intermedio con JIT, gestiona la memoria con el recolector de basura y aplica la seguridad de tipos.",
+      "truco": ""
+    },
+    {
+      "id": "biiit11-02",
+      "tipo": "test",
+      "pregunta": "¿A qué se compila el código C# antes de ejecutarse?",
+      "opciones": [
+        "A JavaScript",
+        "A bytecode de Java",
+        "Directamente a código máquina siempre",
+        "A un lenguaje intermedio (CIL/IL) que el CLR compila después"
+      ],
+      "correcta": "D",
+      "explicacion": "El IL es común a todos los lenguajes .NET y se traduce a código nativo con el compilador JIT (o de forma anticipada con AOT).",
+      "truco": ""
+    },
+    {
+      "id": "biiit11-03",
+      "tipo": "test",
+      "pregunta": "¿Qué caracteriza a .NET (antes .NET Core) frente a .NET Framework?",
+      "opciones": [
+        "No permite aplicaciones web",
+        "Solo funciona en Windows",
+        "No admite C#",
+        "Es multiplataforma y de código abierto"
+      ],
+      "correcta": "D",
+      "explicacion": ".NET Framework solo funciona en Windows; .NET funciona en Windows, Linux y macOS.",
+      "truco": ""
+    },
+    {
+      "id": "biiit11-04",
+      "tipo": "test",
+      "pregunta": "¿Qué es Entity Framework?",
+      "opciones": [
+        "Un lenguaje de programación",
+        "Un ORM para acceder a bases de datos con objetos .NET",
+        "Un antivirus",
+        "Un servidor web"
+      ],
+      "correcta": "B",
+      "explicacion": "Entity Framework Core mapea clases a tablas y permite consultar con LINQ.",
+      "truco": ""
+    },
+    {
+      "id": "biiit11-05",
+      "tipo": "test",
+      "pregunta": "¿Qué es NuGet?",
+      "opciones": [
+        "El sistema operativo de Microsoft",
+        "Un protocolo de red",
+        "El gestor de paquetes de .NET",
+        "Un tipo de base de datos"
+      ],
+      "correcta": "C",
+      "explicacion": "Desde NuGet se descargan e instalan bibliotecas en los proyectos .NET, como npm en JavaScript o Maven en Java.",
+      "truco": ""
+    },
+    {
+      "id": "biiit11-06",
+      "tipo": "test",
+      "pregunta": "¿Qué permite LINQ?",
+      "opciones": [
+        "Compilar a Java",
+        "Cifrar ficheros",
+        "Escribir consultas integradas en el lenguaje sobre colecciones, bases de datos o XML",
+        "Crear interfaces gráficas"
+      ],
+      "correcta": "C",
+      "explicacion": "LINQ = Language Integrated Query.",
+      "truco": ""
+    },
+    {
+      "id": "biiit11-07",
+      "tipo": "test",
+      "pregunta": "¿Qué framework de .NET se usa para aplicaciones y API web?",
+      "opciones": [
+        "ASP.NET Core",
+        "Xamarin.Forms",
+        "WPF",
+        "WinForms"
+      ],
+      "correcta": "A",
+      "explicacion": "WinForms y WPF son para escritorio.",
+      "truco": ""
+    },
+    {
+      "id": "biiit11-08",
+      "tipo": "test",
+      "pregunta": "¿Qué es Blazor?",
+      "opciones": [
+        "Un sistema de copias de seguridad",
+        "Un lenguaje de marcas",
+        "Un motor de base de datos",
+        "Un framework para crear interfaces web interactivas con C# en lugar de JavaScript"
+      ],
+      "correcta": "D",
+      "explicacion": "Blazor puede ejecutarse en el servidor o en el navegador con WebAssembly.",
+      "truco": ""
+    },
+    {
+      "id": "biiit11-09",
+      "tipo": "tarjeta",
+      "pregunta": "Cita tres lenguajes de la plataforma .NET.",
+      "respuesta": "C#, F# y Visual Basic .NET.",
+      "truco": ""
+    },
+    {
+      "id": "biiit11-10",
+      "tipo": "tarjeta",
+      "pregunta": "¿Qué hace el recolector de basura (garbage collector)?",
+      "respuesta": "Libera automáticamente la memoria de los objetos que ya no se usan.",
+      "truco": ""
+    }
+  ]
+}

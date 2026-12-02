@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "nombre": "III.8 · Instalación, cambio y mantenimiento",
+    "grupo": "temario",
+    "bloque": "III",
+    "tema": 8,
+    "prioridad": 308,
+    "descripcion": "Refuerzo del Bloque III, tema 8: preguntas escritas para Fidget Study.",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "biiit08-01",
+      "tipo": "test",
+      "pregunta": "¿Qué estrategia de implantación mantiene funcionando a la vez el sistema antiguo y el nuevo durante un tiempo?",
+      "opciones": [
+        "Por fases",
+        "En paralelo",
+        "Directa (big bang)",
+        "Piloto"
+      ],
+      "correcta": "B",
+      "explicacion": "La implantación en paralelo reduce el riesgo porque permite comparar resultados, pero es la más costosa.",
+      "truco": ""
+    },
+    {
+      "id": "biiit08-02",
+      "tipo": "test",
+      "pregunta": "¿Qué estrategia implanta el sistema primero en una unidad o sede y luego en el resto?",
+      "opciones": [
+        "Piloto",
+        "Inversa",
+        "Directa",
+        "Paralela"
+      ],
+      "correcta": "A",
+      "explicacion": "La prueba piloto limita el impacto de los problemas a un grupo reducido.",
+      "truco": ""
+    },
+    {
+      "id": "biiit08-03",
+      "tipo": "test",
+      "pregunta": "En Métrica v3, cambiar una aplicación para que funcione con un nuevo sistema operativo es mantenimiento…",
+      "opciones": [
+        "Correctivo",
+        "Perfectivo",
+        "Evolutivo",
+        "Adaptativo"
+      ],
+      "correcta": "D",
+      "explicacion": "El adaptativo responde a cambios en el entorno técnico (sistema operativo, base de datos, hardware).",
+      "truco": ""
+    },
+    {
+      "id": "biiit08-04",
+      "tipo": "test",
+      "pregunta": "En Métrica v3, añadir una funcionalidad nueva pedida por las personas usuarias es mantenimiento…",
+      "opciones": [
+        "Evolutivo",
+        "Preventivo",
+        "Correctivo",
+        "Adaptativo"
+      ],
+      "correcta": "A",
+      "explicacion": "Métrica v3 distingue correctivo (errores), evolutivo (necesidades nuevas), adaptativo (entorno) y perfectivo (calidad interna).",
+      "truco": ""
+    },
+    {
+      "id": "biiit08-05",
+      "tipo": "test",
+      "pregunta": "¿Qué es la ingeniería inversa?",
+      "opciones": [
+        "Programar en orden inverso",
+        "Desarrollar empezando por las pruebas",
+        "Eliminar código sin uso",
+        "Analizar un sistema existente para obtener representaciones de más alto nivel, como el diseño o el modelo de datos"
+      ],
+      "correcta": "D",
+      "explicacion": "Es habitual en sistemas heredados con poca documentación, antes de una reingeniería o migración.",
+      "truco": ""
+    },
+    {
+      "id": "biiit08-06",
+      "tipo": "test",
+      "pregunta": "¿Qué es un despliegue blue-green?",
+      "opciones": [
+        "Desplegar solo de noche",
+        "Tener dos entornos de producción idénticos y cambiar el tráfico del antiguo al nuevo, pudiendo volver atrás al instante",
+        "Desplegar por colores de prioridad",
+        "Desplegar sin pruebas"
+      ],
+      "correcta": "B",
+      "explicacion": "Permite cambios sin cortes y una vuelta atrás rápida.",
+      "truco": ""
+    },
+    {
+      "id": "biiit08-07",
+      "tipo": "test",
+      "pregunta": "¿Qué se hace en la evaluación post-implementación?",
+      "opciones": [
+        "Escribir el pliego del contrato",
+        "Instalar los servidores",
+        "Diseñar la base de datos",
+        "Comprobar, tras un tiempo en producción, si el sistema cumple sus objetivos y qué se puede mejorar"
+      ],
+      "correcta": "D",
+      "explicacion": "Es la revisión final: objetivos, costes, satisfacción y lecciones aprendidas.",
+      "truco": ""
+    },
+    {
+      "id": "biiit08-08",
+      "tipo": "test",
+      "pregunta": "¿Qué documento es imprescindible antes de un cambio importante en producción?",
+      "opciones": [
+        "Ninguno",
+        "Un manual de marketing",
+        "Un diagrama de Gantt de cinco años",
+        "Un plan de vuelta atrás (rollback)"
+      ],
+      "correcta": "D",
+      "explicacion": "Si el cambio falla, hay que poder restaurar el estado anterior de forma controlada.",
+      "truco": ""
+    },
+    {
+      "id": "biiit08-09",
+      "tipo": "tarjeta",
+      "pregunta": "¿Qué norma internacional trata el mantenimiento del software?",
+      "respuesta": "ISO/IEC/IEEE 14764.",
+      "truco": ""
+    },
+    {
+      "id": "biiit08-10",
+      "tipo": "tarjeta",
+      "pregunta": "¿Qué es la recepción de un sistema?",
+      "respuesta": "La aceptación formal por la organización, normalmente tras superar las pruebas de aceptación con las personas usuarias.",
+      "truco": ""
+    }
+  ]
+}

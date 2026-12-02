@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "nombre": "III.10 · Arquitectura Java EE / Jakarta EE",
+    "grupo": "temario",
+    "bloque": "III",
+    "tema": 10,
+    "prioridad": 310,
+    "descripcion": "Refuerzo del Bloque III, tema 10: preguntas escritas para Fidget Study.",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "biiit10-01",
+      "tipo": "test",
+      "pregunta": "¿Qué organización gestiona actualmente la plataforma Jakarta EE?",
+      "opciones": [
+        "W3C",
+        "Oracle",
+        "Microsoft",
+        "Eclipse Foundation"
+      ],
+      "correcta": "D",
+      "explicacion": "Oracle cedió Java EE a la Eclipse Foundation, que la renombró como Jakarta EE.",
+      "truco": ""
+    },
+    {
+      "id": "biiit10-02",
+      "tipo": "test",
+      "pregunta": "¿Qué cambio importante introdujo Jakarta EE 9?",
+      "opciones": [
+        "Pasó a usar .NET",
+        "Eliminó JPA",
+        "Eliminó los servlets",
+        "Cambió el espacio de nombres de los paquetes de javax.* a jakarta.*"
+      ],
+      "correcta": "D",
+      "explicacion": "Por eso las aplicaciones antiguas necesitan migrar los imports al actualizar.",
+      "truco": ""
+    },
+    {
+      "id": "biiit10-03",
+      "tipo": "test",
+      "pregunta": "¿Qué especificación de Jakarta EE se encarga de la persistencia objeto-relacional?",
+      "opciones": [
+        "JPA (Jakarta Persistence)",
+        "JMS",
+        "JAX-RS",
+        "JSF"
+      ],
+      "correcta": "A",
+      "explicacion": "JPA mapea clases Java a tablas. Hibernate y EclipseLink son implementaciones conocidas.",
+      "truco": ""
+    },
+    {
+      "id": "biiit10-04",
+      "tipo": "test",
+      "pregunta": "¿Qué especificación se usa para crear servicios web REST?",
+      "opciones": [
+        "JAX-RS (Jakarta RESTful Web Services)",
+        "JNDI",
+        "JDBC",
+        "JAX-WS"
+      ],
+      "correcta": "A",
+      "explicacion": "JAX-RS es para REST; JAX-WS, para servicios SOAP.",
+      "truco": "RS = REST."
+    },
+    {
+      "id": "biiit10-05",
+      "tipo": "test",
+      "pregunta": "¿Qué es un servlet?",
+      "opciones": [
+        "Una clase Java que se ejecuta en el servidor y procesa peticiones y respuestas HTTP",
+        "Un tipo de base de datos",
+        "Un servidor de correo",
+        "Un componente del cliente que dibuja la interfaz"
+      ],
+      "correcta": "A",
+      "explicacion": "Los servlets se ejecutan dentro de un contenedor web como Tomcat.",
+      "truco": ""
+    },
+    {
+      "id": "biiit10-06",
+      "tipo": "test",
+      "pregunta": "¿Cuál de estos es un contenedor de servlets, pero no un servidor de aplicaciones Jakarta EE completo?",
+      "opciones": [
+        "Payara",
+        "Apache Tomcat",
+        "WildFly",
+        "GlassFish"
+      ],
+      "correcta": "B",
+      "explicacion": "Tomcat implementa servlets, JSP y algunas especificaciones web, pero no la plataforma completa.",
+      "truco": ""
+    },
+    {
+      "id": "biiit10-07",
+      "tipo": "test",
+      "pregunta": "¿Qué especificación proporciona inyección de dependencias en Jakarta EE?",
+      "opciones": [
+        "CDI (Contexts and Dependency Injection)",
+        "JAXB",
+        "JSON-B",
+        "JTA"
+      ],
+      "correcta": "A",
+      "explicacion": "CDI gestiona el ciclo de vida de los beans y la inyección con anotaciones como @Inject.",
+      "truco": ""
+    },
+    {
+      "id": "biiit10-08",
+      "tipo": "test",
+      "pregunta": "¿Qué diferencia hay entre un archivo WAR y uno EAR?",
+      "opciones": [
+        "Son iguales",
+        "El EAR solo contiene imágenes",
+        "El WAR solo se usa en móviles",
+        "El WAR empaqueta una aplicación web; el EAR agrupa varios módulos (WAR, EJB...) de una aplicación empresarial"
+      ],
+      "correcta": "D",
+      "explicacion": "Un WAR (Web ARchive) contiene servlets, páginas y recursos web; un EAR (Enterprise ARchive) puede agrupar varios WAR y módulos EJB.",
+      "truco": "WAR = Web; EAR = Enterprise."
+    },
+    {
+      "id": "biiit10-09",
+      "tipo": "tarjeta",
+      "pregunta": "¿Para qué sirven los EJB (Enterprise JavaBeans)?",
+      "respuesta": "Para encapsular la lógica de negocio en el servidor, con servicios del contenedor como transacciones, seguridad y concurrencia.",
+      "truco": ""
+    },
+    {
+      "id": "biiit10-10",
+      "tipo": "tarjeta",
+      "pregunta": "¿Qué es JSF (Jakarta Faces)?",
+      "respuesta": "Un framework de interfaz web basado en componentes del lado del servidor.",
+      "truco": ""
+    }
+  ]
+}

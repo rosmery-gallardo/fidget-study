@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "nombre": "III.6 · Construcción, integración continua y DevOps",
+    "grupo": "temario",
+    "bloque": "III",
+    "tema": 6,
+    "prioridad": 306,
+    "descripcion": "Refuerzo del Bloque III, tema 6: preguntas escritas para Fidget Study.",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "biiit06-01",
+      "tipo": "test",
+      "pregunta": "¿Qué es la integración continua?",
+      "opciones": [
+        "Integrar el código una vez al final del proyecto",
+        "Integrar los cambios con frecuencia en el repositorio común y construir y probar automáticamente cada integración",
+        "Integrar sistemas de distintas administraciones",
+        "Desplegar en producción cada noche sin pruebas"
+      ],
+      "correcta": "B",
+      "explicacion": "Integrar a menudo y con pruebas automáticas detecta los fallos pronto, cuando son más baratos de corregir.",
+      "truco": ""
+    },
+    {
+      "id": "biiit06-02",
+      "tipo": "test",
+      "pregunta": "¿Qué diferencia hay entre entrega continua y despliegue continuo?",
+      "opciones": [
+        "Ninguna",
+        "La entrega continua no tiene pruebas",
+        "El despliegue continuo solo se usa en móviles",
+        "En la entrega continua el paso a producción requiere una aprobación manual; en el despliegue continuo es automático"
+      ],
+      "correcta": "D",
+      "explicacion": "Las dos automatizan el camino hasta producción; la diferencia está en si el último paso es manual o automático.",
+      "truco": ""
+    },
+    {
+      "id": "biiit06-03",
+      "tipo": "test",
+      "pregunta": "¿Cuál de estas herramientas NO es de integración continua?",
+      "opciones": [
+        "GitHub Actions",
+        "Wireshark",
+        "GitLab CI",
+        "Jenkins"
+      ],
+      "correcta": "B",
+      "explicacion": "Wireshark es un analizador de tráfico de red.",
+      "truco": ""
+    },
+    {
+      "id": "biiit06-04",
+      "tipo": "test",
+      "pregunta": "¿Qué es la infraestructura como código?",
+      "opciones": [
+        "Documentar la infraestructura en un PDF",
+        "Programar el firmware de los routers",
+        "Definir y aprovisionar servidores, redes y servicios mediante archivos versionados y automatizados",
+        "Usar solo servidores físicos"
+      ],
+      "correcta": "C",
+      "explicacion": "Herramientas como Terraform o Ansible permiten crear entornos repetibles y revisarlos como el resto del código.",
+      "truco": ""
+    },
+    {
+      "id": "biiit06-05",
+      "tipo": "test",
+      "pregunta": "¿Qué herramienta se usa para construir y gestionar dependencias en proyectos Java?",
+      "opciones": [
+        "Maven",
+        "NuGet",
+        "npm",
+        "pip"
+      ],
+      "correcta": "A",
+      "explicacion": "Maven y Gradle son las más usadas en Java. npm es de JavaScript, pip de Python y NuGet de .NET.",
+      "truco": ""
+    },
+    {
+      "id": "biiit06-06",
+      "tipo": "test",
+      "pregunta": "¿Qué busca el enfoque DevOps?",
+      "opciones": [
+        "Unir desarrollo y operaciones con colaboración, automatización y medición para entregar valor de forma frecuente y fiable",
+        "Eliminar las pruebas",
+        "Separar más los equipos de desarrollo y operaciones",
+        "Sustituir la gestión de proyectos"
+      ],
+      "correcta": "A",
+      "explicacion": "DevOps es sobre todo cultura y prácticas: automatización, integración y entrega continuas, monitorización y mejora constante.",
+      "truco": ""
+    },
+    {
+      "id": "biiit06-07",
+      "tipo": "test",
+      "pregunta": "¿Qué sistema de control de versiones es distribuido?",
+      "opciones": [
+        "Subversion (SVN)",
+        "CVS",
+        "Git",
+        "Ninguno de los anteriores"
+      ],
+      "correcta": "C",
+      "explicacion": "En Git cada copia del repositorio tiene toda la historia. CVS y Subversion son centralizados.",
+      "truco": ""
+    },
+    {
+      "id": "biiit06-08",
+      "tipo": "test",
+      "pregunta": "¿Qué es el desarrollo basado en tronco (trunk-based development)?",
+      "opciones": [
+        "Trabajar en ramas largas durante meses",
+        "Usar una rama por cada persona usuaria",
+        "Desarrollar sin control de versiones",
+        "Integrar cambios pequeños con frecuencia en una rama principal, con ramas de vida muy corta"
+      ],
+      "correcta": "D",
+      "explicacion": "Reduce los conflictos de integración y encaja con la integración continua.",
+      "truco": ""
+    },
+    {
+      "id": "biiit06-09",
+      "tipo": "tarjeta",
+      "pregunta": "¿Qué es un artefacto en un proceso de construcción?",
+      "respuesta": "El resultado versionado de la construcción (paquete, binario o imagen de contenedor) que se prueba y se despliega.",
+      "truco": ""
+    },
+    {
+      "id": "biiit06-10",
+      "tipo": "tarjeta",
+      "pregunta": "¿Qué etapas típicas tiene un pipeline de CI/CD?",
+      "respuesta": "Obtener el código, compilar o construir, ejecutar pruebas y análisis, empaquetar el artefacto y desplegar en los entornos.",
+      "truco": ""
+    }
+  ]
+}

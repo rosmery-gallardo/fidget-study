@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "nombre": "III.14 · Accesibilidad, diseño universal y usabilidad",
+    "grupo": "temario",
+    "bloque": "III",
+    "tema": 14,
+    "prioridad": 314,
+    "descripcion": "Refuerzo del Bloque III, tema 14: preguntas escritas para Fidget Study.",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "biiit14-01",
+      "tipo": "test",
+      "pregunta": "¿Qué norma española regula la accesibilidad de los sitios web y aplicaciones móviles del sector público?",
+      "opciones": [
+        "Real Decreto 311/2022",
+        "Real Decreto 1112/2018",
+        "Ley 19/2013",
+        "Real Decreto 4/2010"
+      ],
+      "correcta": "B",
+      "explicacion": "Transpone la Directiva (UE) 2016/2102. El RD 311/2022 es el ENS y el RD 4/2010, el ENI.",
+      "truco": "1112: accesibilidad web."
+    },
+    {
+      "id": "biiit14-02",
+      "tipo": "test",
+      "pregunta": "¿Qué norma técnica se usa para cumplir los requisitos de accesibilidad, y qué nivel de WCAG incorpora?",
+      "opciones": [
+        "ISO 27001, con WCAG nivel A",
+        "UNE-EN 301 549, que incorpora WCAG 2.1 nivel AA",
+        "ISO 9001, con WCAG 2.2 AAA",
+        "UNE 139803:2004, con WCAG 1.0 AAA"
+      ],
+      "correcta": "B",
+      "explicacion": "El RD 1112/2018 remite a la norma UNE-EN 301 549, que incorpora los criterios de WCAG 2.1 de nivel A y AA.",
+      "truco": ""
+    },
+    {
+      "id": "biiit14-03",
+      "tipo": "test",
+      "pregunta": "¿Cuáles son los cuatro principios de las WCAG?",
+      "opciones": [
+        "Perceptible, operable, comprensible y robusto",
+        "Claro, oscuro, grande y pequeño",
+        "Visible, audible, táctil y legible",
+        "Bonito, rápido, barato y seguro"
+      ],
+      "correcta": "A",
+      "explicacion": "Todas las pautas y criterios de WCAG se organizan bajo esos cuatro principios.",
+      "truco": "POUR en inglés: Perceivable, Operable, Understandable, Robust."
+    },
+    {
+      "id": "biiit14-04",
+      "tipo": "test",
+      "pregunta": "¿Qué contraste mínimo exige WCAG en el nivel AA para el texto de tamaño normal?",
+      "opciones": [
+        "3:1",
+        "7:1",
+        "4,5:1",
+        "2:1"
+      ],
+      "correcta": "C",
+      "explicacion": "El texto grande necesita 3:1 y el nivel AAA pide 7:1 para el texto normal.",
+      "truco": ""
+    },
+    {
+      "id": "biiit14-05",
+      "tipo": "test",
+      "pregunta": "Según el RD 1112/2018, ¿qué deben publicar los organismos sobre la accesibilidad de sus sitios web?",
+      "opciones": [
+        "Una declaración de accesibilidad",
+        "Las estadísticas de visitas",
+        "El código fuente",
+        "Un plan de marketing"
+      ],
+      "correcta": "A",
+      "explicacion": "La declaración indica el nivel de cumplimiento, el contenido no accesible y cómo presentar comunicaciones y reclamaciones.",
+      "truco": ""
+    },
+    {
+      "id": "biiit14-06",
+      "tipo": "test",
+      "pregunta": "¿Cómo define ISO 9241-11 la usabilidad?",
+      "opciones": [
+        "Por la velocidad del servidor",
+        "Por la belleza y el color",
+        "Por la eficacia, la eficiencia y la satisfacción con que se logran objetivos en un contexto de uso",
+        "Por el número de funciones"
+      ],
+      "correcta": "C",
+      "explicacion": "ISO 9241-11 define la usabilidad como el grado en que un producto permite lograr objetivos con eficacia, eficiencia y satisfacción en un contexto de uso.",
+      "truco": ""
+    },
+    {
+      "id": "biiit14-07",
+      "tipo": "test",
+      "pregunta": "¿Para qué sirven los atributos WAI-ARIA?",
+      "opciones": [
+        "Para comprimir páginas",
+        "Para dar información semántica a las tecnologías de apoyo cuando HTML no basta",
+        "Para cambiar colores",
+        "Para posicionar en buscadores"
+      ],
+      "correcta": "B",
+      "explicacion": "Primera regla de ARIA: si existe un elemento HTML nativo adecuado, úsalo en lugar de ARIA.",
+      "truco": ""
+    },
+    {
+      "id": "biiit14-08",
+      "tipo": "test",
+      "pregunta": "¿Qué técnica de evaluación de la usabilidad aplica una persona experta revisando la interfaz con una lista de principios, como los de Nielsen?",
+      "opciones": [
+        "Evaluación heurística",
+        "Prueba de carga",
+        "Auditoría de seguridad",
+        "Análisis de valores límite"
+      ],
+      "correcta": "A",
+      "explicacion": "Nielsen propuso 10 heurísticas, como la visibilidad del estado del sistema o la prevención de errores.",
+      "truco": ""
+    },
+    {
+      "id": "biiit14-09",
+      "tipo": "tarjeta",
+      "pregunta": "¿Qué es el diseño universal?",
+      "respuesta": "Diseñar productos y entornos para que todas las personas puedan usarlos en la mayor medida posible, sin necesidad de adaptaciones.",
+      "truco": ""
+    },
+    {
+      "id": "biiit14-10",
+      "tipo": "tarjeta",
+      "pregunta": "¿Qué organismo hace el seguimiento de la accesibilidad web del sector público en España?",
+      "respuesta": "El Observatorio de Accesibilidad Web, dentro de la Administración General del Estado.",
+      "truco": ""
+    }
+  ]
+}

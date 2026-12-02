@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "nombre": "III.9 · Orientación a objetos, UML y patrones",
+    "grupo": "temario",
+    "bloque": "III",
+    "tema": 9,
+    "prioridad": 309,
+    "descripcion": "Refuerzo del Bloque III, tema 9: preguntas escritas para Fidget Study.",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "biiit09-01",
+      "tipo": "test",
+      "pregunta": "¿Qué principio de la orientación a objetos oculta los detalles internos y expone solo una interfaz?",
+      "opciones": [
+        "Encapsulación",
+        "Recursividad",
+        "Polimorfismo",
+        "Herencia"
+      ],
+      "correcta": "A",
+      "explicacion": "La encapsulación protege el estado interno del objeto y solo permite cambiarlo a través de sus métodos.",
+      "truco": ""
+    },
+    {
+      "id": "biiit09-02",
+      "tipo": "test",
+      "pregunta": "En UML, ¿qué diferencia hay entre agregación y composición?",
+      "opciones": [
+        "La agregación es más fuerte que la composición",
+        "Solo la agregación se dibuja con rombo",
+        "En la composición, las partes no existen sin el todo; en la agregación sí pueden existir por separado",
+        "Ninguna"
+      ],
+      "correcta": "C",
+      "explicacion": "Composición: rombo relleno (una factura y sus líneas). Agregación: rombo vacío (un equipo y sus personas).",
+      "truco": "Composición: si se rompe el todo, se rompen las partes."
+    },
+    {
+      "id": "biiit09-03",
+      "tipo": "test",
+      "pregunta": "¿Cuál de estos diagramas UML es de comportamiento (interacción)?",
+      "opciones": [
+        "Diagrama de clases",
+        "Diagrama de componentes",
+        "Diagrama de secuencia",
+        "Diagrama de despliegue"
+      ],
+      "correcta": "C",
+      "explicacion": "Los diagramas de clases, componentes y despliegue son estructurales; el de secuencia muestra los mensajes en el tiempo.",
+      "truco": ""
+    },
+    {
+      "id": "biiit09-04",
+      "tipo": "test",
+      "pregunta": "¿Qué patrón garantiza que una clase tenga una única instancia con un punto de acceso global?",
+      "opciones": [
+        "Strategy",
+        "Observer",
+        "Adapter",
+        "Singleton"
+      ],
+      "correcta": "D",
+      "explicacion": "Singleton es un patrón creacional del catálogo GoF.",
+      "truco": ""
+    },
+    {
+      "id": "biiit09-05",
+      "tipo": "test",
+      "pregunta": "¿Qué patrón notifica automáticamente a varios objetos cuando otro cambia de estado?",
+      "opciones": [
+        "Observer",
+        "Proxy",
+        "Facade",
+        "Builder"
+      ],
+      "correcta": "A",
+      "explicacion": "Observer (comportamiento) define una relación uno a muchos entre un sujeto y sus observadores.",
+      "truco": ""
+    },
+    {
+      "id": "biiit09-06",
+      "tipo": "test",
+      "pregunta": "¿Qué patrón convierte la interfaz de una clase en otra que espera el cliente?",
+      "opciones": [
+        "Singleton",
+        "Iterator",
+        "Factory Method",
+        "Adapter"
+      ],
+      "correcta": "D",
+      "explicacion": "Adapter es estructural: permite que trabajen juntas clases con interfaces incompatibles.",
+      "truco": "Como un adaptador de enchufe."
+    },
+    {
+      "id": "biiit09-07",
+      "tipo": "test",
+      "pregunta": "¿En qué tres grupos clasifica GoF los patrones de diseño?",
+      "opciones": [
+        "Web, móvil y escritorio",
+        "Creacionales, estructurales y de comportamiento",
+        "Simples, compuestos y complejos",
+        "De datos, de red y de seguridad"
+      ],
+      "correcta": "B",
+      "explicacion": "El libro de Gamma, Helm, Johnson y Vlissides recoge 23 patrones en esas tres categorías.",
+      "truco": ""
+    },
+    {
+      "id": "biiit09-08",
+      "tipo": "test",
+      "pregunta": "¿Qué dice el principio de sustitución de Liskov (la L de SOLID)?",
+      "opciones": [
+        "Los objetos de una subclase deben poder sustituir a los de su superclase sin alterar el comportamiento correcto",
+        "Una clase debe tener una sola responsabilidad",
+        "Hay que depender de abstracciones",
+        "Las interfaces deben ser pequeñas"
+      ],
+      "correcta": "A",
+      "explicacion": "SOLID: responsabilidad única, abierto/cerrado, sustitución de Liskov, segregación de interfaces e inversión de dependencias.",
+      "truco": ""
+    },
+    {
+      "id": "biiit09-09",
+      "tipo": "tarjeta",
+      "pregunta": "¿Qué separa el patrón Modelo-Vista-Controlador (MVC)?",
+      "respuesta": "Los datos y la lógica (modelo), la presentación (vista) y la gestión de las acciones de la persona usuaria (controlador).",
+      "truco": ""
+    },
+    {
+      "id": "biiit09-10",
+      "tipo": "tarjeta",
+      "pregunta": "¿Qué es el polimorfismo?",
+      "respuesta": "La capacidad de que objetos de distintas clases respondan al mismo mensaje cada uno a su manera.",
+      "truco": ""
+    }
+  ]
+}

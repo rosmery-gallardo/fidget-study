@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "nombre": "IV.13 · Internet e IoT",
+    "grupo": "temario",
+    "bloque": "IV",
+    "tema": 13,
+    "prioridad": 213,
+    "descripcion": "Refuerzo del Bloque IV, tema 13: preguntas escritas para Fidget Study.",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "bivt13-01",
+      "tipo": "test",
+      "pregunta": "¿Cuántos bits tiene una dirección IPv6?",
+      "opciones": [
+        "64",
+        "256",
+        "128",
+        "32"
+      ],
+      "correcta": "C",
+      "explicacion": "IPv4 tiene 32 bits.",
+      "truco": ""
+    },
+    {
+      "id": "bivt13-02",
+      "tipo": "test",
+      "pregunta": "¿Qué diferencia principal hay entre TCP y UDP?",
+      "opciones": [
+        "UDP es más fiable",
+        "Son lo mismo",
+        "TCP no usa puertos",
+        "TCP está orientado a conexión y garantiza la entrega ordenada; UDP no establece conexión ni garantiza la entrega"
+      ],
+      "correcta": "D",
+      "explicacion": "UDP se usa cuando importa más la rapidez que la fiabilidad: voz, vídeo, DNS.",
+      "truco": ""
+    },
+    {
+      "id": "bivt13-03",
+      "tipo": "test",
+      "pregunta": "¿Qué puerto usa por defecto HTTPS?",
+      "opciones": [
+        "25",
+        "80",
+        "53",
+        "443"
+      ],
+      "correcta": "D",
+      "explicacion": "HTTP usa el 80, DNS el 53 y SMTP el 25.",
+      "truco": ""
+    },
+    {
+      "id": "bivt13-04",
+      "tipo": "test",
+      "pregunta": "¿Sobre qué protocolo de transporte funciona HTTP/3?",
+      "opciones": [
+        "ICMP",
+        "SCTP",
+        "QUIC, sobre UDP",
+        "TCP"
+      ],
+      "correcta": "C",
+      "explicacion": "QUIC integra el cifrado TLS 1.3 y reduce el tiempo de establecimiento de las conexiones.",
+      "truco": ""
+    },
+    {
+      "id": "bivt13-05",
+      "tipo": "test",
+      "pregunta": "¿Qué protocolo ligero de publicación y suscripción es muy usado en IoT?",
+      "opciones": [
+        "SNMP",
+        "POP3",
+        "MQTT",
+        "FTP"
+      ],
+      "correcta": "C",
+      "explicacion": "Funciona con un intermediario (broker) que reparte los mensajes por temas.",
+      "truco": ""
+    },
+    {
+      "id": "bivt13-06",
+      "tipo": "test",
+      "pregunta": "¿Qué organización asigna las direcciones IP en Europa?",
+      "opciones": [
+        "ARIN",
+        "APNIC",
+        "LACNIC",
+        "RIPE NCC"
+      ],
+      "correcta": "D",
+      "explicacion": "Es el registro regional de Internet de Europa, Oriente Medio y parte de Asia central.",
+      "truco": ""
+    },
+    {
+      "id": "bivt13-07",
+      "tipo": "test",
+      "pregunta": "¿Qué es un registro DNS de tipo MX?",
+      "opciones": [
+        "El que indica los servidores de correo de un dominio",
+        "Un alias de otro nombre",
+        "La firma del dominio",
+        "El que traduce un nombre a una dirección IPv6"
+      ],
+      "correcta": "A",
+      "explicacion": "A es para IPv4, AAAA para IPv6 y CNAME para alias.",
+      "truco": ""
+    },
+    {
+      "id": "bivt13-08",
+      "tipo": "test",
+      "pregunta": "¿Qué protocolo de IoT está pensado para dispositivos con pocos recursos y funciona sobre UDP con un modelo parecido a REST?",
+      "opciones": [
+        "SSH",
+        "CoAP",
+        "SMTP",
+        "HTTP/1.1"
+      ],
+      "correcta": "B",
+      "explicacion": "CoAP (Constrained Application Protocol) usa métodos parecidos a HTTP (GET, POST...) pero es mucho más ligero.",
+      "truco": ""
+    },
+    {
+      "id": "bivt13-09",
+      "tipo": "tarjeta",
+      "pregunta": "¿Qué es el edge computing?",
+      "respuesta": "Procesar los datos cerca de donde se generan, por ejemplo en los dispositivos o pasarelas IoT, en lugar de enviarlo todo a la nube.",
+      "truco": ""
+    },
+    {
+      "id": "bivt13-10",
+      "tipo": "tarjeta",
+      "pregunta": "¿Qué organización coordina los nombres de dominio y las direcciones IP a nivel mundial?",
+      "respuesta": "La ICANN.",
+      "truco": ""
+    }
+  ]
+}

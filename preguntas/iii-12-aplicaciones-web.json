@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "nombre": "III.12 · Aplicaciones web",
+    "grupo": "temario",
+    "bloque": "III",
+    "tema": 12,
+    "prioridad": 312,
+    "descripcion": "Refuerzo del Bloque III, tema 12: preguntas escritas para Fidget Study.",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "biiit12-01",
+      "tipo": "test",
+      "pregunta": "¿Qué técnica CSS permite adaptar el diseño al tamaño de la pantalla?",
+      "opciones": [
+        "Media queries",
+        "Cookies",
+        "Web workers",
+        "Iframes"
+      ],
+      "correcta": "A",
+      "explicacion": "El diseño adaptable (responsive) combina rejillas flexibles, imágenes adaptables y media queries.",
+      "truco": ""
+    },
+    {
+      "id": "biiit12-02",
+      "tipo": "test",
+      "pregunta": "¿Cuál de estos métodos HTTP NO es idempotente?",
+      "opciones": [
+        "POST",
+        "DELETE",
+        "PUT",
+        "GET"
+      ],
+      "correcta": "A",
+      "explicacion": "Repetir un PUT o un DELETE deja el mismo estado; repetir un POST puede crear varios recursos.",
+      "truco": ""
+    },
+    {
+      "id": "biiit12-03",
+      "tipo": "test",
+      "pregunta": "¿Qué código de estado HTTP indica que se ha creado un recurso?",
+      "opciones": [
+        "200",
+        "301",
+        "201",
+        "404"
+      ],
+      "correcta": "C",
+      "explicacion": "201 Created. 200 es OK, 301 es redirección permanente y 404 es no encontrado.",
+      "truco": ""
+    },
+    {
+      "id": "biiit12-04",
+      "tipo": "test",
+      "pregunta": "¿Qué diferencia hay entre los códigos HTTP 401 y 403?",
+      "opciones": [
+        "Ninguna",
+        "401 es un error del servidor",
+        "403 indica que el recurso no existe",
+        "401: falta autenticarse o la autenticación no es válida; 403: autenticada pero sin permiso"
+      ],
+      "correcta": "D",
+      "explicacion": "401 Unauthorized pide identificarse; 403 Forbidden indica que, aun identificada, la persona no tiene permiso.",
+      "truco": "401: ¿quién eres? 403: sé quién eres, pero no puedes."
+    },
+    {
+      "id": "biiit12-05",
+      "tipo": "test",
+      "pregunta": "¿Qué dos elementos necesita una aplicación web progresiva (PWA) para poder instalarse y funcionar sin conexión?",
+      "opciones": [
+        "Un servidor FTP",
+        "Un manifiesto web y un service worker",
+        "Un applet y una cookie",
+        "Flash y JavaScript"
+      ],
+      "correcta": "B",
+      "explicacion": "Fidget Study es una PWA: tiene manifest.json y sw.js.",
+      "truco": "Tu propia app es el ejemplo."
+    },
+    {
+      "id": "biiit12-06",
+      "tipo": "test",
+      "pregunta": "¿Para qué sirve CORS?",
+      "opciones": [
+        "Para cifrar contraseñas",
+        "Para posicionar en buscadores",
+        "Para que un servidor indique qué otros orígenes pueden acceder a sus recursos desde el navegador",
+        "Para comprimir imágenes"
+      ],
+      "correcta": "C",
+      "explicacion": "Por defecto el navegador aplica la política del mismo origen; CORS permite relajarla de forma controlada con cabeceras.",
+      "truco": ""
+    },
+    {
+      "id": "biiit12-07",
+      "tipo": "test",
+      "pregunta": "¿Qué describe el lenguaje WSDL?",
+      "opciones": [
+        "La interfaz de un servicio web SOAP: operaciones, mensajes y dirección",
+        "El estilo de una página",
+        "Una base de datos NoSQL",
+        "Las rutas de una SPA"
+      ],
+      "correcta": "A",
+      "explicacion": "WSDL (Web Services Description Language) es un XML que describe qué operaciones ofrece un servicio SOAP y cómo llamarlas.",
+      "truco": ""
+    },
+    {
+      "id": "biiit12-08",
+      "tipo": "test",
+      "pregunta": "¿Qué tipo de ataque inyecta código JavaScript en una página que ven otras personas?",
+      "opciones": [
+        "Phishing por SMS",
+        "Denegación de servicio",
+        "Inyección SQL",
+        "Cross-site scripting (XSS)"
+      ],
+      "correcta": "D",
+      "explicacion": "Se previene escapando lo que se muestra y con políticas de seguridad de contenido (CSP). Fidget Study escapa todo con esc().",
+      "truco": ""
+    },
+    {
+      "id": "biiit12-09",
+      "tipo": "tarjeta",
+      "pregunta": "¿Qué es una SPA (aplicación de una sola página)?",
+      "respuesta": "Una aplicación web que carga una vez y actualiza el contenido en el navegador sin recargar la página entera.",
+      "truco": ""
+    },
+    {
+      "id": "biiit12-10",
+      "tipo": "tarjeta",
+      "pregunta": "¿Qué es OWASP Top 10?",
+      "respuesta": "La lista de los diez riesgos de seguridad más críticos en aplicaciones web, publicada por la fundación OWASP.",
+      "truco": ""
+    }
+  ]
+}

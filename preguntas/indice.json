@@ -1,1 +1,37 @@
-{"unidades":["constitucion.json","supuestos.json"]}
+{
+  "unidades": [
+    "constitucion.json",
+    "iv-01-administracion-del-sistema-operativo-y-s.json",
+    "iv-02-administracion-de-sistemas-de-gestion-de.json",
+    "iv-03-mantenimiento-de-equipos-e-incidencias.json",
+    "iv-04-gestion-de-la-configuracion-cambios-moni.json",
+    "iv-05-almacenamiento-y-virtualizacion.json",
+    "iv-06-centros-de-proceso-de-datos-y-continuida.json",
+    "iv-07-medios-de-transmision-y-cableado-estruct.json",
+    "iv-08-redes-locales.json",
+    "iv-09-administracion-de-redes-locales-y-snmp.json",
+    "iv-10-redes-de-area-extensa-y-encaminamiento.json",
+    "iv-11-redes-inalambricas.json",
+    "iv-12-seguridad-en-redes.json",
+    "iv-13-internet-e-iot.json",
+    "iv-14-redes-de-nueva-generacion-y-voip.json",
+    "iv-15-comunicaciones-moviles-y-gestion-de-disp.json",
+    "iv-16-sistemas-de-videoconferencia.json",
+    "iii-01-ciclo-de-vida-de-los-sistemas.json",
+    "iii-02-gestion-y-planificacion-del-desarrollo.json",
+    "iii-03-determinacion-de-requisitos.json",
+    "iii-04-modelado-de-datos-y-diseno-de-bases-de-d.json",
+    "iii-05-tipos-abstractos-de-datos-estructuras-y.json",
+    "iii-06-construccion-integracion-continua-y-devo.json",
+    "iii-07-pruebas.json",
+    "iii-08-instalacion-cambio-y-mantenimiento.json",
+    "iii-09-orientacion-a-objetos-uml-y-patrones.json",
+    "iii-10-arquitectura-java-ee-jakarta-ee.json",
+    "iii-11-plataforma-net.json",
+    "iii-12-aplicaciones-web.json",
+    "iii-13-calidad-del-software.json",
+    "iii-14-accesibilidad-diseno-universal-y-usabili.json",
+    "iii-15-mineria-de-datos-big-data-y-nosql.json",
+    "supuestos.json"
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "nombre": "III.5 · Tipos abstractos de datos, estructuras y ficheros",
+    "grupo": "temario",
+    "bloque": "III",
+    "tema": 5,
+    "prioridad": 305,
+    "descripcion": "Refuerzo del Bloque III, tema 5: preguntas escritas para Fidget Study.",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "biiit05-01",
+      "tipo": "test",
+      "pregunta": "¿Qué disciplina de acceso sigue una pila?",
+      "opciones": [
+        "LIFO: el último en entrar es el primero en salir",
+        "FIFO: el primero en entrar es el primero en salir",
+        "Por prioridad",
+        "Acceso aleatorio por clave"
+      ],
+      "correcta": "A",
+      "explicacion": "La pila (stack) inserta y extrae por el mismo extremo; la cola (queue) es FIFO.",
+      "truco": "Pila de platos: coges el de arriba."
+    },
+    {
+      "id": "biiit05-02",
+      "tipo": "test",
+      "pregunta": "¿Cuál es el coste de buscar en un árbol binario de búsqueda equilibrado de n elementos?",
+      "opciones": [
+        "O(log n)",
+        "O(n²)",
+        "O(n)",
+        "O(1)"
+      ],
+      "correcta": "A",
+      "explicacion": "Si el árbol está equilibrado, cada comparación descarta la mitad. Si degenera en lista, el peor caso es O(n).",
+      "truco": ""
+    },
+    {
+      "id": "biiit05-03",
+      "tipo": "test",
+      "pregunta": "¿Qué estructura usan habitualmente los sistemas gestores de bases de datos para sus índices?",
+      "opciones": [
+        "Listas simples",
+        "Colas circulares",
+        "Árboles B y B+",
+        "Pilas"
+      ],
+      "correcta": "C",
+      "explicacion": "Los árboles B/B+ son equilibrados y tienen nodos con muchas claves, lo que reduce los accesos a disco.",
+      "truco": ""
+    },
+    {
+      "id": "biiit05-04",
+      "tipo": "test",
+      "pregunta": "¿Qué coste medio tiene buscar en una tabla hash bien dimensionada?",
+      "opciones": [
+        "O(n)",
+        "O(log n)",
+        "O(1)",
+        "O(n log n)"
+      ],
+      "correcta": "C",
+      "explicacion": "Una función hash calcula directamente la posición. Las colisiones se resuelven por encadenamiento o direccionamiento abierto.",
+      "truco": ""
+    },
+    {
+      "id": "biiit05-05",
+      "tipo": "test",
+      "pregunta": "¿Qué requisito tiene la búsqueda binaria?",
+      "opciones": [
+        "Que haya menos de 1.000 elementos",
+        "Que los datos estén ordenados",
+        "Que no haya duplicados",
+        "Que los datos estén en una pila"
+      ],
+      "correcta": "B",
+      "explicacion": "La búsqueda binaria compara con el elemento central y descarta la mitad en cada paso: O(log n).",
+      "truco": ""
+    },
+    {
+      "id": "biiit05-06",
+      "tipo": "test",
+      "pregunta": "¿Cuál es el coste en el peor caso del algoritmo Quicksort?",
+      "opciones": [
+        "O(n log n)",
+        "O(n²)",
+        "O(n)",
+        "O(log n)"
+      ],
+      "correcta": "B",
+      "explicacion": "Quicksort es O(n log n) de media, pero O(n²) si el pivote se elige mal, por ejemplo con datos ya ordenados.",
+      "truco": ""
+    },
+    {
+      "id": "biiit05-07",
+      "tipo": "test",
+      "pregunta": "¿Qué estructura auxiliar usa el recorrido en anchura (BFS) de un grafo?",
+      "opciones": [
+        "Una cola",
+        "Un árbol B",
+        "Una pila",
+        "Una tabla hash obligatoriamente"
+      ],
+      "correcta": "A",
+      "explicacion": "BFS visita por niveles usando una cola; el recorrido en profundidad (DFS) usa una pila o recursividad.",
+      "truco": "Anchura = cola; profundidad = pila."
+    },
+    {
+      "id": "biiit05-08",
+      "tipo": "test",
+      "pregunta": "En una organización de ficheros directa (o aleatoria), ¿cómo se localiza un registro?",
+      "opciones": [
+        "Leyendo todos los registros anteriores",
+        "Siempre por un índice externo",
+        "Calculando su dirección a partir de la clave",
+        "Por orden de llegada"
+      ],
+      "correcta": "C",
+      "explicacion": "La organización directa transforma la clave en una dirección (por ejemplo, con hashing). La secuencial lee en orden y la indexada usa un índice.",
+      "truco": ""
+    },
+    {
+      "id": "biiit05-09",
+      "tipo": "tarjeta",
+      "pregunta": "¿Qué es un tipo abstracto de datos (TAD)?",
+      "respuesta": "Un tipo definido por sus valores y operaciones, independientemente de cómo se implemente.",
+      "truco": ""
+    },
+    {
+      "id": "biiit05-10",
+      "tipo": "tarjeta",
+      "pregunta": "¿Qué ventaja tiene una lista doblemente enlazada frente a una simple?",
+      "respuesta": "Se puede recorrer en los dos sentidos y borrar un nodo conocido sin buscar su anterior.",
+      "truco": ""
+    }
+  ]
+}

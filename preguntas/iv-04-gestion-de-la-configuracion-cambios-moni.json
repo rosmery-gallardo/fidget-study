@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "nombre": "IV.4 · Gestión de la configuración, cambios, monitorización y capacidad",
+    "grupo": "temario",
+    "bloque": "IV",
+    "tema": 4,
+    "prioridad": 204,
+    "descripcion": "Refuerzo del Bloque IV, tema 4: preguntas escritas para Fidget Study.",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "bivt04-01",
+      "tipo": "test",
+      "pregunta": "¿Qué es la CMDB?",
+      "opciones": [
+        "Un tipo de copia de seguridad",
+        "Una base de datos de clientes",
+        "Un cortafuegos",
+        "La base de datos de la gestión de la configuración, con los elementos de configuración y sus relaciones"
+      ],
+      "correcta": "D",
+      "explicacion": "CMDB = Configuration Management Database: guarda los elementos de configuración y cómo dependen unos de otros.",
+      "truco": ""
+    },
+    {
+      "id": "bivt04-02",
+      "tipo": "test",
+      "pregunta": "¿Qué es un elemento de configuración (CI)?",
+      "opciones": [
+        "Una incidencia cerrada",
+        "Solo el hardware",
+        "Una persona usuaria",
+        "Cualquier componente que hay que gestionar para prestar un servicio: un servidor, una aplicación, un documento..."
+      ],
+      "correcta": "D",
+      "explicacion": "Cada CI se registra en la CMDB con sus atributos y relaciones, y sus cambios se controlan.",
+      "truco": ""
+    },
+    {
+      "id": "bivt04-03",
+      "tipo": "test",
+      "pregunta": "¿Qué es el comité asesor de cambios (CAB)?",
+      "opciones": [
+        "El grupo que evalúa y recomienda la aprobación de los cambios",
+        "El equipo de desarrollo",
+        "El centro de atención a usuarios",
+        "El servicio de compras"
+      ],
+      "correcta": "A",
+      "explicacion": "CAB = Change Advisory Board: reúne a las partes afectadas para valorar riesgo, impacto y planificación de los cambios.",
+      "truco": ""
+    },
+    {
+      "id": "bivt04-04",
+      "tipo": "test",
+      "pregunta": "¿Qué es un cambio estándar en ITIL?",
+      "opciones": [
+        "Cualquier cambio en producción",
+        "Un cambio de bajo riesgo, frecuente y preautorizado, con un procedimiento conocido",
+        "Un cambio urgente",
+        "Un cambio sin documentar"
+      ],
+      "correcta": "B",
+      "explicacion": "ITIL distingue cambios estándar, normales y de emergencia.",
+      "truco": ""
+    },
+    {
+      "id": "bivt04-05",
+      "tipo": "test",
+      "pregunta": "¿Cuál de estas es una herramienta de monitorización de sistemas?",
+      "opciones": [
+        "Excel",
+        "Zabbix",
+        "Photoshop",
+        "Word"
+      ],
+      "correcta": "B",
+      "explicacion": "Nagios, Zabbix, Prometheus o Grafana se usan para vigilar disponibilidad, rendimiento y alertas.",
+      "truco": ""
+    },
+    {
+      "id": "bivt04-06",
+      "tipo": "test",
+      "pregunta": "¿Qué busca la gestión de la capacidad?",
+      "opciones": [
+        "Reducir el número de usuarios",
+        "Eliminar las copias de seguridad",
+        "Que los recursos de TI sean suficientes para la demanda actual y futura con un coste razonable",
+        "Comprar siempre el hardware más potente"
+      ],
+      "correcta": "C",
+      "explicacion": "Mide el uso, prevé el crecimiento y planifica las ampliaciones.",
+      "truco": ""
+    },
+    {
+      "id": "bivt04-07",
+      "tipo": "test",
+      "pregunta": "¿Qué es una línea base (baseline) de configuración?",
+      "opciones": [
+        "La contraseña de administración",
+        "Una versión aprobada de la configuración que sirve de referencia para los cambios posteriores",
+        "El primer error encontrado",
+        "El cable principal del CPD"
+      ],
+      "correcta": "B",
+      "explicacion": "La línea base permite comparar el estado actual con el aprobado y volver a él si hace falta.",
+      "truco": ""
+    },
+    {
+      "id": "bivt04-08",
+      "tipo": "test",
+      "pregunta": "En el control de versiones semántico (SemVer), ¿qué indica un cambio en el primer número (por ejemplo, de 2.4.1 a 3.0.0)?",
+      "opciones": [
+        "Una traducción",
+        "Una corrección de errores",
+        "Un cambio incompatible con versiones anteriores",
+        "Una funcionalidad nueva compatible"
+      ],
+      "correcta": "C",
+      "explicacion": "MAYOR.MENOR.PARCHE.",
+      "truco": ""
+    },
+    {
+      "id": "bivt04-09",
+      "tipo": "tarjeta",
+      "pregunta": "¿Qué es un cambio de emergencia?",
+      "respuesta": "Un cambio que hay que implantar cuanto antes, por ejemplo para resolver un incidente grave, con una autorización ágil.",
+      "truco": ""
+    },
+    {
+      "id": "bivt04-10",
+      "tipo": "tarjeta",
+      "pregunta": "¿Para qué sirve el control de versiones?",
+      "respuesta": "Para registrar cada cambio en código, documentos o configuraciones, saber quién lo hizo y poder volver a versiones anteriores.",
+      "truco": ""
+    }
+  ]
+}

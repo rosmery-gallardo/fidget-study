@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "nombre": "IV.16 · Sistemas de videoconferencia",
+    "grupo": "temario",
+    "bloque": "IV",
+    "tema": 16,
+    "prioridad": 216,
+    "descripcion": "Refuerzo del Bloque IV, tema 16: preguntas escritas para Fidget Study.",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "bivt16-01",
+      "tipo": "test",
+      "pregunta": "¿Qué familia de protocolos de la ITU-T se usa para videoconferencia sobre redes IP?",
+      "opciones": [
+        "H.323",
+        "H.320",
+        "X.25",
+        "G.711"
+      ],
+      "correcta": "A",
+      "explicacion": "H.320 era para RDSI. Hoy también se usa mucho SIP.",
+      "truco": "H.323 = IP; H.320 = RDSI."
+    },
+    {
+      "id": "bivt16-02",
+      "tipo": "test",
+      "pregunta": "¿Qué es una MCU en videoconferencia?",
+      "opciones": [
+        "Un códec de audio",
+        "Una unidad de control multipunto que mezcla los flujos de varios participantes",
+        "Un cable de vídeo",
+        "Un tipo de cámara"
+      ],
+      "correcta": "B",
+      "explicacion": "MCU = Multipoint Control Unit. Recibe los flujos de todos, los mezcla y devuelve a cada participante un único flujo.",
+      "truco": ""
+    },
+    {
+      "id": "bivt16-03",
+      "tipo": "test",
+      "pregunta": "¿Qué diferencia hay entre una MCU y una SFU?",
+      "opciones": [
+        "La MCU no usa red",
+        "Son lo mismo",
+        "La MCU mezcla los flujos en uno; la SFU reenvía cada flujo a quien lo necesita sin mezclarlo",
+        "La SFU solo sirve para audio"
+      ],
+      "correcta": "C",
+      "explicacion": "La SFU consume menos CPU en el servidor y es la base de muchas plataformas WebRTC.",
+      "truco": ""
+    },
+    {
+      "id": "bivt16-04",
+      "tipo": "test",
+      "pregunta": "¿Qué tecnología permite videoconferencias directamente en el navegador, sin instalar nada?",
+      "opciones": [
+        "FTP",
+        "WebRTC",
+        "Flash",
+        "Java applets"
+      ],
+      "correcta": "B",
+      "explicacion": "WebRTC es un estándar del W3C y la IETF que permite audio, vídeo y datos en tiempo real entre navegadores.",
+      "truco": ""
+    },
+    {
+      "id": "bivt16-05",
+      "tipo": "test",
+      "pregunta": "¿Qué códec de vídeo es el sucesor de H.264, con mejor compresión?",
+      "opciones": [
+        "MP3",
+        "H.265 (HEVC)",
+        "JPEG",
+        "G.729"
+      ],
+      "correcta": "B",
+      "explicacion": "H.265 consigue una calidad parecida a H.264 con aproximadamente la mitad de ancho de banda.",
+      "truco": ""
+    },
+    {
+      "id": "bivt16-06",
+      "tipo": "test",
+      "pregunta": "Según la recomendación G.114 de la ITU-T, ¿qué retardo de extremo a extremo en un sentido se considera aceptable para la mayoría de las comunicaciones interactivas?",
+      "opciones": [
+        "Hasta 1 segundo",
+        "Hasta 5 segundos",
+        "Cualquiera",
+        "Hasta 150 ms"
+      ],
+      "correcta": "D",
+      "explicacion": "Con retardos mayores la conversación se vuelve incómoda y la gente se pisa al hablar.",
+      "truco": ""
+    },
+    {
+      "id": "bivt16-07",
+      "tipo": "test",
+      "pregunta": "¿Qué factor es clave al dimensionar una sala de videoconferencia?",
+      "opciones": [
+        "El ancho de banda disponible por cada flujo y participante",
+        "El número de impresoras",
+        "El color de las paredes",
+        "La marca del teclado"
+      ],
+      "correcta": "A",
+      "explicacion": "También influyen la acústica, la iluminación y la calidad del micrófono y la cámara.",
+      "truco": ""
+    },
+    {
+      "id": "bivt16-08",
+      "tipo": "test",
+      "pregunta": "¿Qué protocolo puede usarse para la señalización de videoconferencias además de H.323?",
+      "opciones": [
+        "LDAP",
+        "SMTP",
+        "SIP",
+        "SNMP"
+      ],
+      "correcta": "C",
+      "explicacion": "SIP, de la IETF, se usa hoy tanto para voz como para vídeo y ha desplazado en parte a H.323.",
+      "truco": ""
+    },
+    {
+      "id": "bivt16-09",
+      "tipo": "tarjeta",
+      "pregunta": "¿Qué es la telepresencia?",
+      "respuesta": "Una videoconferencia de alta calidad con pantallas grandes, sonido envolvente y salas preparadas para dar sensación de presencia real.",
+      "truco": ""
+    },
+    {
+      "id": "bivt16-10",
+      "tipo": "tarjeta",
+      "pregunta": "Cita dos parámetros de calidad de servicio importantes en videoconferencia.",
+      "respuesta": "Retardo (latencia), variación del retardo (jitter), pérdida de paquetes y ancho de banda.",
+      "truco": ""
+    }
+  ]
+}

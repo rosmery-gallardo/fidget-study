@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "nombre": "IV.8 · Redes locales",
+    "grupo": "temario",
+    "bloque": "IV",
+    "tema": 8,
+    "prioridad": 208,
+    "descripcion": "Refuerzo del Bloque IV, tema 8: preguntas escritas para Fidget Study.",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "bivt08-01",
+      "tipo": "test",
+      "pregunta": "¿Qué norma IEEE define Ethernet?",
+      "opciones": [
+        "IEEE 802.11",
+        "IEEE 802.1X",
+        "IEEE 802.15",
+        "IEEE 802.3"
+      ],
+      "correcta": "D",
+      "explicacion": "802.11 es wifi, 802.15 son redes personales (Bluetooth) y 802.1X es el control de acceso a la red.",
+      "truco": ""
+    },
+    {
+      "id": "bivt08-02",
+      "tipo": "test",
+      "pregunta": "¿Qué norma IEEE define el etiquetado de VLAN?",
+      "opciones": [
+        "IEEE 802.3af",
+        "IEEE 802.1D",
+        "IEEE 802.1Q",
+        "IEEE 802.11ax"
+      ],
+      "correcta": "C",
+      "explicacion": "802.1D es el protocolo de árbol de expansión (STP) original.",
+      "truco": ""
+    },
+    {
+      "id": "bivt08-03",
+      "tipo": "test",
+      "pregunta": "¿Para qué sirve el protocolo de árbol de expansión (STP)?",
+      "opciones": [
+        "Para evitar bucles en redes con enlaces redundantes entre switches",
+        "Para cifrar el tráfico",
+        "Para asignar direcciones IP",
+        "Para traducir nombres"
+      ],
+      "correcta": "A",
+      "explicacion": "Hoy se usan sus versiones rápidas: RSTP (802.1w) y MSTP (802.1s).",
+      "truco": ""
+    },
+    {
+      "id": "bivt08-04",
+      "tipo": "test",
+      "pregunta": "¿Cuántos bits tiene una dirección MAC?",
+      "opciones": [
+        "48",
+        "128",
+        "32",
+        "64"
+      ],
+      "correcta": "A",
+      "explicacion": "Los primeros 24 bits identifican al fabricante (OUI).",
+      "truco": ""
+    },
+    {
+      "id": "bivt08-05",
+      "tipo": "test",
+      "pregunta": "¿En qué capa del modelo OSI trabaja un switch tradicional?",
+      "opciones": [
+        "Transporte (4)",
+        "Red (3)",
+        "Enlace de datos (2)",
+        "Física (1)"
+      ],
+      "correcta": "C",
+      "explicacion": "Conmuta por direcciones MAC. Un switch de capa 3 también enruta.",
+      "truco": ""
+    },
+    {
+      "id": "bivt08-06",
+      "tipo": "test",
+      "pregunta": "¿Qué método de acceso usaba Ethernet clásico en medio compartido?",
+      "opciones": [
+        "CSMA/CA",
+        "CSMA/CD",
+        "Paso de testigo",
+        "TDMA"
+      ],
+      "correcta": "B",
+      "explicacion": "CSMA/CD detecta colisiones; el wifi usa CSMA/CA, que intenta evitarlas.",
+      "truco": "CD: detecta; CA: evita."
+    },
+    {
+      "id": "bivt08-07",
+      "tipo": "test",
+      "pregunta": "¿Qué norma permite alimentar dispositivos por el propio cable de red (PoE)?",
+      "opciones": [
+        "IEEE 802.11n",
+        "IEEE 802.3af (y sus ampliaciones at y bt)",
+        "IEEE 802.1Q",
+        "IEEE 802.16"
+      ],
+      "correcta": "B",
+      "explicacion": "Se usa en teléfonos IP, puntos de acceso wifi y cámaras.",
+      "truco": ""
+    },
+    {
+      "id": "bivt08-08",
+      "tipo": "test",
+      "pregunta": "¿Qué ventaja tiene segmentar una red con VLAN?",
+      "opciones": [
+        "Evitar el uso de switches",
+        "Eliminar la necesidad de direcciones IP",
+        "Aumentar la velocidad del cable",
+        "Separar el tráfico por grupos lógicos aunque compartan los mismos switches, mejorando la seguridad y reduciendo los dominios de difusión"
+      ],
+      "correcta": "D",
+      "explicacion": "Con VLAN, por ejemplo, la red de impresoras y la de gestión quedan separadas aunque usen los mismos switches.",
+      "truco": ""
+    },
+    {
+      "id": "bivt08-09",
+      "tipo": "tarjeta",
+      "pregunta": "¿Qué diferencia hay entre un hub y un switch?",
+      "respuesta": "El hub repite la señal a todos los puertos; el switch envía cada trama solo al puerto de destino según su tabla de direcciones MAC.",
+      "truco": ""
+    },
+    {
+      "id": "bivt08-10",
+      "tipo": "tarjeta",
+      "pregunta": "¿Qué es un dominio de difusión?",
+      "respuesta": "El conjunto de dispositivos que reciben las tramas de difusión (broadcast) de cualquiera de ellos. Los routers y las VLAN los separan.",
+      "truco": ""
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "nombre": "IV.10 · Redes de área extensa y encaminamiento",
+    "grupo": "temario",
+    "bloque": "IV",
+    "tema": 10,
+    "prioridad": 210,
+    "descripcion": "Refuerzo del Bloque IV, tema 10: preguntas escritas para Fidget Study.",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "bivt10-01",
+      "tipo": "test",
+      "pregunta": "¿Cómo encamina el tráfico MPLS?",
+      "opciones": [
+        "Por difusión a toda la red",
+        "Por nombres de dominio",
+        "Por etiquetas que se añaden a los paquetes en la entrada de la red",
+        "Solo por direcciones MAC"
+      ],
+      "correcta": "C",
+      "explicacion": "Los routers de núcleo conmutan por etiqueta, lo que permite VPN y calidad de servicio.",
+      "truco": ""
+    },
+    {
+      "id": "bivt10-02",
+      "tipo": "test",
+      "pregunta": "¿Qué tecnología multiplexa varias señales en una fibra usando distintas longitudes de onda?",
+      "opciones": [
+        "WDM",
+        "CSMA",
+        "TDM",
+        "NAT"
+      ],
+      "correcta": "A",
+      "explicacion": "DWDM usa longitudes de onda muy próximas para multiplicar la capacidad.",
+      "truco": ""
+    },
+    {
+      "id": "bivt10-03",
+      "tipo": "test",
+      "pregunta": "¿Qué protocolo de encaminamiento se usa entre sistemas autónomos en Internet?",
+      "opciones": [
+        "EIGRP",
+        "BGP",
+        "OSPF",
+        "RIP"
+      ],
+      "correcta": "B",
+      "explicacion": "BGP es un protocolo de pasarela exterior (EGP); OSPF y RIP son interiores (IGP).",
+      "truco": ""
+    },
+    {
+      "id": "bivt10-04",
+      "tipo": "test",
+      "pregunta": "¿Qué tipo de protocolo es OSPF?",
+      "opciones": [
+        "De vector ruta",
+        "Estático",
+        "De vector distancia",
+        "De estado de enlace"
+      ],
+      "correcta": "D",
+      "explicacion": "OSPF calcula los caminos más cortos con el algoritmo de Dijkstra.",
+      "truco": ""
+    },
+    {
+      "id": "bivt10-05",
+      "tipo": "test",
+      "pregunta": "¿Cuántos saltos admite RIP como máximo?",
+      "opciones": [
+        "15",
+        "Ilimitados",
+        "255",
+        "16"
+      ],
+      "correcta": "A",
+      "explicacion": "16 saltos significa destino inalcanzable.",
+      "truco": ""
+    },
+    {
+      "id": "bivt10-06",
+      "tipo": "test",
+      "pregunta": "¿Qué aporta SD-WAN?",
+      "opciones": [
+        "Gestionar de forma centralizada por software varios enlaces WAN y elegir el camino según las aplicaciones",
+        "Sustituir la fibra por cobre",
+        "Asignar direcciones MAC",
+        "Eliminar los routers"
+      ],
+      "correcta": "A",
+      "explicacion": "SD-WAN puede combinar MPLS, fibra e Internet y elegir en cada momento el mejor enlace para cada aplicación.",
+      "truco": ""
+    },
+    {
+      "id": "bivt10-07",
+      "tipo": "test",
+      "pregunta": "¿Qué es la Red SARA?",
+      "opciones": [
+        "Un antivirus",
+        "Una base de datos de ciudadanía",
+        "La red de comunicaciones que interconecta las Administraciones públicas españolas y con las instituciones europeas",
+        "Un sistema de nóminas"
+      ],
+      "correcta": "C",
+      "explicacion": "Conecta con la red europea TESTA y da acceso a servicios comunes.",
+      "truco": ""
+    },
+    {
+      "id": "bivt10-08",
+      "tipo": "test",
+      "pregunta": "¿Qué hace NAT?",
+      "opciones": [
+        "Cifra el tráfico",
+        "Detecta virus",
+        "Traduce direcciones IP privadas a públicas (y al revés) en el borde de la red",
+        "Asigna nombres de dominio"
+      ],
+      "correcta": "C",
+      "explicacion": "NAT permite que muchos equipos con direcciones privadas salgan a Internet con pocas direcciones públicas.",
+      "truco": ""
+    },
+    {
+      "id": "bivt10-09",
+      "tipo": "tarjeta",
+      "pregunta": "¿Qué diferencia hay entre encaminamiento estático y dinámico?",
+      "respuesta": "En el estático, las rutas se configuran a mano; en el dinámico, los routers las intercambian y recalculan con protocolos como OSPF o BGP.",
+      "truco": ""
+    },
+    {
+      "id": "bivt10-10",
+      "tipo": "tarjeta",
+      "pregunta": "¿Qué es un sistema autónomo?",
+      "respuesta": "Un conjunto de redes bajo una misma administración y política de encaminamiento, identificado por un número (ASN).",
+      "truco": ""
+    }
+  ]
+}

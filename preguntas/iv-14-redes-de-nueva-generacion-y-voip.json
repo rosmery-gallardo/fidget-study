@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "nombre": "IV.14 · Redes de nueva generación y VoIP",
+    "grupo": "temario",
+    "bloque": "IV",
+    "tema": 14,
+    "prioridad": 214,
+    "descripcion": "Refuerzo del Bloque IV, tema 14: preguntas escritas para Fidget Study.",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "bivt14-01",
+      "tipo": "test",
+      "pregunta": "¿Qué protocolo de señalización se usa principalmente en VoIP para iniciar y terminar llamadas?",
+      "opciones": [
+        "FTP",
+        "RTP",
+        "SIP",
+        "SNMP"
+      ],
+      "correcta": "C",
+      "explicacion": "SIP señaliza (puerto 5060, o 5061 con TLS); RTP transporta el audio.",
+      "truco": "SIP llama, RTP habla."
+    },
+    {
+      "id": "bivt14-02",
+      "tipo": "test",
+      "pregunta": "¿Qué protocolo transporta el audio y el vídeo en tiempo real en VoIP?",
+      "opciones": [
+        "HTTP",
+        "RTP",
+        "SIP",
+        "DHCP"
+      ],
+      "correcta": "B",
+      "explicacion": "RTCP lo acompaña con estadísticas de calidad.",
+      "truco": ""
+    },
+    {
+      "id": "bivt14-03",
+      "tipo": "test",
+      "pregunta": "¿Qué velocidad tiene el códec de voz G.711?",
+      "opciones": [
+        "64 kbit/s",
+        "8 kbit/s",
+        "128 kbit/s",
+        "1 Mbit/s"
+      ],
+      "correcta": "A",
+      "explicacion": "G.711 es la voz sin comprimir de la telefonía clásica; G.729 la comprime a 8 kbit/s.",
+      "truco": ""
+    },
+    {
+      "id": "bivt14-04",
+      "tipo": "test",
+      "pregunta": "¿Qué es IMS?",
+      "opciones": [
+        "Un sistema de correo",
+        "Un tipo de fibra",
+        "Una arquitectura de red para ofrecer servicios multimedia sobre IP, basada en SIP",
+        "Un antivirus"
+      ],
+      "correcta": "C",
+      "explicacion": "IP Multimedia Subsystem, definido por el 3GPP.",
+      "truco": ""
+    },
+    {
+      "id": "bivt14-05",
+      "tipo": "test",
+      "pregunta": "¿Qué es el jitter?",
+      "opciones": [
+        "La variación del retardo entre paquetes",
+        "El cifrado de la llamada",
+        "El volumen de la voz",
+        "La pérdida total de la conexión"
+      ],
+      "correcta": "A",
+      "explicacion": "Se compensa con un búfer de jitter en el receptor.",
+      "truco": ""
+    },
+    {
+      "id": "bivt14-06",
+      "tipo": "test",
+      "pregunta": "¿Qué diferencia hay entre VoIP y ToIP?",
+      "opciones": [
+        "Son incompatibles",
+        "ToIP solo funciona en móviles",
+        "VoIP no usa Internet",
+        "VoIP es transmitir voz sobre IP; ToIP es ofrecer el servicio telefónico completo sobre IP"
+      ],
+      "correcta": "D",
+      "explicacion": "ToIP incluye todo lo que ofrece una centralita: numeración, desvíos, buzón de voz, conferencias...",
+      "truco": ""
+    },
+    {
+      "id": "bivt14-07",
+      "tipo": "test",
+      "pregunta": "¿Qué son las comunicaciones unificadas?",
+      "opciones": [
+        "Una red solo de datos",
+        "La integración de voz, vídeo, mensajería, presencia y conferencias en una misma plataforma",
+        "Un sistema de nóminas",
+        "Un único cable para todo"
+      ],
+      "correcta": "B",
+      "explicacion": "Permiten pasar de un chat a una llamada o a una videoconferencia en la misma herramienta.",
+      "truco": ""
+    },
+    {
+      "id": "bivt14-08",
+      "tipo": "test",
+      "pregunta": "¿Qué mecanismo de calidad de servicio marca los paquetes de voz para darles prioridad?",
+      "opciones": [
+        "NAT",
+        "DHCP",
+        "DiffServ (marcado DSCP)",
+        "ARP"
+      ],
+      "correcta": "C",
+      "explicacion": "La voz suele marcarse con EF (Expedited Forwarding).",
+      "truco": ""
+    },
+    {
+      "id": "bivt14-09",
+      "tipo": "tarjeta",
+      "pregunta": "¿Qué es una red de nueva generación (NGN)?",
+      "respuesta": "Una red basada en paquetes IP que ofrece todos los servicios (voz, datos y vídeo), separando el transporte de los servicios.",
+      "truco": ""
+    },
+    {
+      "id": "bivt14-10",
+      "tipo": "tarjeta",
+      "pregunta": "¿Qué es una centralita IP (IP PBX)?",
+      "respuesta": "Una centralita telefónica que gestiona las llamadas sobre la red de datos con VoIP; Asterisk es un ejemplo de software libre.",
+      "truco": ""
+    }
+  ]
+}

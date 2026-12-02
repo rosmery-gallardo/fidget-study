@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "nombre": "IV.7 · Medios de transmisión y cableado estructurado",
+    "grupo": "temario",
+    "bloque": "IV",
+    "tema": 7,
+    "prioridad": 207,
+    "descripcion": "Refuerzo del Bloque IV, tema 7: preguntas escritas para Fidget Study.",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "bivt07-01",
+      "tipo": "test",
+      "pregunta": "¿Qué categoría de par trenzado admite 10 Gbit/s hasta 100 metros?",
+      "opciones": [
+        "Categoría 5e",
+        "Categoría 5",
+        "Categoría 6A",
+        "Categoría 6"
+      ],
+      "correcta": "C",
+      "explicacion": "La categoría 6 alcanza 10 Gbit/s solo en tramos cortos, de unos 55 metros.",
+      "truco": ""
+    },
+    {
+      "id": "bivt07-02",
+      "tipo": "test",
+      "pregunta": "¿Qué diferencia hay entre la fibra óptica monomodo y la multimodo?",
+      "opciones": [
+        "La multimodo llega más lejos",
+        "La monomodo es de cobre",
+        "No hay diferencia",
+        "La monomodo tiene un núcleo más fino y alcanza distancias mucho mayores"
+      ],
+      "correcta": "D",
+      "explicacion": "La multimodo es más barata y se usa en distancias cortas, por ejemplo dentro de un edificio.",
+      "truco": ""
+    },
+    {
+      "id": "bivt07-03",
+      "tipo": "test",
+      "pregunta": "¿Qué ventaja tiene la fibra óptica frente al cobre?",
+      "opciones": [
+        "Es más fácil de empalmar",
+        "Es inmune a las interferencias electromagnéticas",
+        "Es más pesada",
+        "Conduce electricidad"
+      ],
+      "correcta": "B",
+      "explicacion": "También ofrece más ancho de banda y menos atenuación.",
+      "truco": ""
+    },
+    {
+      "id": "bivt07-04",
+      "tipo": "test",
+      "pregunta": "En cableado estructurado, ¿qué subsistema une los distintos armarios de planta y edificios?",
+      "opciones": [
+        "El inalámbrico",
+        "El vertical o troncal (backbone)",
+        "El horizontal",
+        "El de área de trabajo"
+      ],
+      "correcta": "B",
+      "explicacion": "El horizontal va desde el armario de planta hasta la toma de usuario.",
+      "truco": ""
+    },
+    {
+      "id": "bivt07-05",
+      "tipo": "test",
+      "pregunta": "¿Qué longitud máxima tiene el cableado horizontal de par trenzado, sin contar los latiguillos?",
+      "opciones": [
+        "500 m",
+        "50 m",
+        "200 m",
+        "90 m"
+      ],
+      "correcta": "D",
+      "explicacion": "El canal completo, con latiguillos, llega a 100 metros.",
+      "truco": ""
+    },
+    {
+      "id": "bivt07-06",
+      "tipo": "test",
+      "pregunta": "¿Qué es la atenuación?",
+      "opciones": [
+        "El retardo de la señal",
+        "La pérdida de potencia de la señal con la distancia",
+        "El cifrado del medio",
+        "Un tipo de interferencia de otra red"
+      ],
+      "correcta": "B",
+      "explicacion": "La atenuación se mide en decibelios y limita la longitud máxima de cada medio.",
+      "truco": ""
+    },
+    {
+      "id": "bivt07-07",
+      "tipo": "test",
+      "pregunta": "¿Qué es la diafonía (crosstalk)?",
+      "opciones": [
+        "La pérdida de paquetes por congestión",
+        "La interferencia entre pares cercanos de un mismo cable",
+        "La velocidad de la fibra",
+        "Un tipo de conector"
+      ],
+      "correcta": "B",
+      "explicacion": "El trenzado de los pares reduce la diafonía.",
+      "truco": ""
+    },
+    {
+      "id": "bivt07-08",
+      "tipo": "test",
+      "pregunta": "¿Qué medio de transmisión no guiado usa la comunicación por satélite?",
+      "opciones": [
+        "Microondas",
+        "Fibra óptica",
+        "Coaxial",
+        "Par trenzado"
+      ],
+      "correcta": "A",
+      "explicacion": "Las microondas se usan en enlaces terrestres punto a punto y en las comunicaciones por satélite.",
+      "truco": ""
+    },
+    {
+      "id": "bivt07-09",
+      "tipo": "tarjeta",
+      "pregunta": "Cita dos normas de cableado estructurado.",
+      "respuesta": "ISO/IEC 11801 (internacional) y ANSI/TIA-568 (estadounidense).",
+      "truco": ""
+    },
+    {
+      "id": "bivt07-10",
+      "tipo": "tarjeta",
+      "pregunta": "¿Qué conector se usa habitualmente con el par trenzado en redes de datos?",
+      "respuesta": "RJ45 (8P8C).",
+      "truco": ""
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "nombre": "III.1 · Ciclo de vida de los sistemas",
+    "grupo": "temario",
+    "bloque": "III",
+    "tema": 1,
+    "prioridad": 301,
+    "descripcion": "Refuerzo del Bloque III, tema 1: preguntas escritas para Fidget Study.",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "biiit01-01",
+      "tipo": "test",
+      "pregunta": "¿Cuál es el principal inconveniente del modelo de ciclo de vida en cascada?",
+      "opciones": [
+        "Es difícil incorporar cambios de requisitos en fases avanzadas",
+        "Solo sirve para proyectos con IA",
+        "No permite documentar las fases",
+        "Exige entregar software funcional en cada iteración"
+      ],
+      "correcta": "A",
+      "explicacion": "En cascada cada fase empieza cuando termina la anterior, así que un cambio de requisitos tardío obliga a rehacer mucho trabajo.",
+      "truco": "Cascada: el agua no sube. Volver atrás cuesta."
+    },
+    {
+      "id": "biiit01-02",
+      "tipo": "test",
+      "pregunta": "¿Qué modelo de ciclo de vida, propuesto por Boehm, pone el análisis de riesgos en el centro de cada vuelta?",
+      "opciones": [
+        "Modelo incremental",
+        "Modelo RAD",
+        "Modelo en espiral",
+        "Modelo en V"
+      ],
+      "correcta": "C",
+      "explicacion": "En el modelo en espiral cada ciclo incluye determinar objetivos, analizar riesgos, desarrollar y planificar la siguiente vuelta.",
+      "truco": "Espiral = riesgo en cada vuelta."
+    },
+    {
+      "id": "biiit01-03",
+      "tipo": "test",
+      "pregunta": "En el modelo en V, ¿con qué nivel de pruebas se corresponde la fase de análisis de requisitos?",
+      "opciones": [
+        "Pruebas de regresión",
+        "Pruebas de aceptación",
+        "Pruebas unitarias",
+        "Pruebas de integración"
+      ],
+      "correcta": "B",
+      "explicacion": "La V empareja cada fase de definición con un nivel de pruebas: requisitos con aceptación, diseño con integración y codificación con unitarias.",
+      "truco": "Lo primero que defines es lo último que se prueba."
+    },
+    {
+      "id": "biiit01-04",
+      "tipo": "test",
+      "pregunta": "¿Qué caracteriza al prototipado desechable?",
+      "opciones": [
+        "Solo se aplica en mantenimiento",
+        "No requiere participación de usuarios",
+        "El prototipo evoluciona hasta convertirse en el sistema final",
+        "El prototipo se usa para aclarar requisitos y después se descarta"
+      ],
+      "correcta": "D",
+      "explicacion": "El prototipo desechable sirve para validar requisitos o la interfaz; el sistema real se construye después. En el evolutivo, el prototipo crece hasta ser el producto.",
+      "truco": ""
+    },
+    {
+      "id": "biiit01-05",
+      "tipo": "test",
+      "pregunta": "¿Cuál de estos procesos de Métrica v3 NO forma parte del proceso de Desarrollo?",
+      "opciones": [
+        "Planificación de Sistemas de Información (PSI)",
+        "Estudio de Viabilidad del Sistema (EVS)",
+        "Implantación y Aceptación del Sistema (IAS)",
+        "Análisis del Sistema de Información (ASI)"
+      ],
+      "correcta": "A",
+      "explicacion": "Métrica v3 tiene tres procesos principales: PSI, Desarrollo (EVS, ASI, DSI, CSI e IAS) y Mantenimiento (MSI).",
+      "truco": "Desarrollo = EVS-ASI-DSI-CSI-IAS."
+    },
+    {
+      "id": "biiit01-06",
+      "tipo": "test",
+      "pregunta": "¿Qué modelo divide el sistema en entregas parciales, cada una con funcionalidad operativa que se añade a la anterior?",
+      "opciones": [
+        "Cascada",
+        "Codificar y corregir",
+        "Incremental",
+        "Big bang"
+      ],
+      "correcta": "C",
+      "explicacion": "El modelo incremental entrega el sistema por partes funcionales; cada incremento añade capacidades a lo ya entregado.",
+      "truco": ""
+    },
+    {
+      "id": "biiit01-07",
+      "tipo": "test",
+      "pregunta": "¿Cuáles son las cuatro fases del Proceso Unificado (RUP)?",
+      "opciones": [
+        "Planificar, hacer, verificar y actuar",
+        "Inicio, elaboración, construcción y transición",
+        "Requisitos, sprint, revisión y retrospectiva",
+        "Análisis, diseño, codificación y pruebas"
+      ],
+      "correcta": "B",
+      "explicacion": "RUP es iterativo e incremental y organiza el tiempo en cuatro fases: inicio, elaboración, construcción y transición.",
+      "truco": "I-E-C-T: «Inicio Elabora Cada Tarea»."
+    },
+    {
+      "id": "biiit01-08",
+      "tipo": "test",
+      "pregunta": "¿Qué norma internacional define los procesos del ciclo de vida del software?",
+      "opciones": [
+        "ISO 27001",
+        "ISO 9241",
+        "ISO/IEC 20000",
+        "ISO/IEC/IEEE 12207"
+      ],
+      "correcta": "D",
+      "explicacion": "ISO/IEC/IEEE 12207 describe los procesos del ciclo de vida del software: adquisición, suministro, desarrollo, operación, mantenimiento, etc.",
+      "truco": "12207 = ciclo de vida del software."
+    },
+    {
+      "id": "biiit01-09",
+      "tipo": "tarjeta",
+      "pregunta": "¿Cuáles son las interfaces de Métrica v3?",
+      "respuesta": "Gestión de Proyectos (GP), Seguridad (SEG), Aseguramiento de la Calidad (CAL) y Gestión de la Configuración (GC).",
+      "truco": "Las interfaces acompañan a todos los procesos: «GP, SEG, CAL y GC»."
+    },
+    {
+      "id": "biiit01-10",
+      "tipo": "tarjeta",
+      "pregunta": "¿Qué es el desarrollo rápido de aplicaciones (RAD)?",
+      "respuesta": "Un modelo de ciclo de vida con iteraciones muy cortas, prototipos y participación intensa de usuarios, apoyado en herramientas que generan código.",
+      "truco": ""
+    }
+  ]
+}

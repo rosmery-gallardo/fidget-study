@@ -5,7 +5,9 @@
     "tema": 1,
     "descripcion": "Estructura, Título preliminar, derechos, Corona, Cortes, Gobierno, TC y reforma",
     "autor": "Fidget Study",
-    "legislacion_a_fecha": "2026-12-01"
+    "legislacion_a_fecha": "2026-12-01",
+    "grupo": "temario",
+    "prioridad": 101
   },
   "preguntas": [
     {

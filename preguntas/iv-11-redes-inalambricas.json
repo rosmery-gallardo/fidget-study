@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "nombre": "IV.11 · Redes inalámbricas",
+    "grupo": "temario",
+    "bloque": "IV",
+    "tema": 11,
+    "prioridad": 211,
+    "descripcion": "Refuerzo del Bloque IV, tema 11: preguntas escritas para Fidget Study.",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "bivt11-01",
+      "tipo": "test",
+      "pregunta": "¿Qué nombre comercial recibe la norma IEEE 802.11ax?",
+      "opciones": [
+        "Wi-Fi 6",
+        "Wi-Fi 5",
+        "Wi-Fi 4",
+        "Wi-Fi 3"
+      ],
+      "correcta": "A",
+      "explicacion": "Wi-Fi 4 es 802.11n, Wi-Fi 5 es 802.11ac, Wi-Fi 6/6E es 802.11ax y Wi-Fi 7 es 802.11be.",
+      "truco": ""
+    },
+    {
+      "id": "bivt11-02",
+      "tipo": "test",
+      "pregunta": "¿Qué protocolo de seguridad wifi es el más reciente?",
+      "opciones": [
+        "WEP",
+        "WPA",
+        "WPA3",
+        "WPA2"
+      ],
+      "correcta": "C",
+      "explicacion": "WPA3 sustituye la clave precompartida por SAE, más resistente a ataques de diccionario.",
+      "truco": ""
+    },
+    {
+      "id": "bivt11-03",
+      "tipo": "test",
+      "pregunta": "¿Qué banda añade Wi-Fi 6E?",
+      "opciones": [
+        "60 GHz",
+        "2,4 GHz",
+        "6 GHz",
+        "5 GHz"
+      ],
+      "correcta": "C",
+      "explicacion": "Wi-Fi 6E es Wi-Fi 6 en la banda de 6 GHz, con más canales y menos interferencias.",
+      "truco": ""
+    },
+    {
+      "id": "bivt11-04",
+      "tipo": "test",
+      "pregunta": "¿Qué norma IEEE es la base de Zigbee, muy usada en IoT?",
+      "opciones": [
+        "IEEE 802.16",
+        "IEEE 802.3",
+        "IEEE 802.15.4",
+        "IEEE 802.11ac"
+      ],
+      "correcta": "C",
+      "explicacion": "Bluetooth partió de IEEE 802.15.1 y WiMAX es IEEE 802.16.",
+      "truco": ""
+    },
+    {
+      "id": "bivt11-05",
+      "tipo": "test",
+      "pregunta": "¿Qué método de acceso al medio usa el wifi?",
+      "opciones": [
+        "CSMA/CD",
+        "ALOHA puro",
+        "CSMA/CA",
+        "Paso de testigo"
+      ],
+      "correcta": "C",
+      "explicacion": "En wifi no se pueden detectar bien las colisiones mientras se transmite, por eso se intenta evitarlas (Collision Avoidance).",
+      "truco": ""
+    },
+    {
+      "id": "bivt11-06",
+      "tipo": "test",
+      "pregunta": "¿Qué es el SSID?",
+      "opciones": [
+        "La potencia de la antena",
+        "La dirección MAC del router",
+        "La contraseña de la red",
+        "El nombre que identifica una red inalámbrica"
+      ],
+      "correcta": "D",
+      "explicacion": "SSID = Service Set Identifier. Ocultarlo no es una medida de seguridad suficiente.",
+      "truco": ""
+    },
+    {
+      "id": "bivt11-07",
+      "tipo": "test",
+      "pregunta": "¿Qué ventaja tiene la banda de 2,4 GHz frente a la de 5 GHz?",
+      "opciones": [
+        "Más canales sin solapamiento",
+        "Menos interferencias",
+        "Más velocidad",
+        "Más alcance y mejor penetración en paredes"
+      ],
+      "correcta": "D",
+      "explicacion": "La de 5 GHz ofrece más velocidad y canales, pero menos alcance.",
+      "truco": ""
+    },
+    {
+      "id": "bivt11-08",
+      "tipo": "test",
+      "pregunta": "¿Qué hace un controlador wifi en una red con muchos puntos de acceso?",
+      "opciones": [
+        "Sustituye a los puntos de acceso",
+        "Cifra el disco de los portátiles",
+        "Asigna nombres DNS",
+        "Gestiona de forma centralizada su configuración, los canales, la potencia y el paso de los dispositivos de un punto a otro"
+      ],
+      "correcta": "D",
+      "explicacion": "Simplifica la gestión de redes grandes y mejora el rendimiento ajustando canales y potencias.",
+      "truco": ""
+    },
+    {
+      "id": "bivt11-09",
+      "tipo": "tarjeta",
+      "pregunta": "¿Qué es la itinerancia (roaming) en wifi?",
+      "respuesta": "Que un dispositivo pase de un punto de acceso a otro de la misma red sin perder la conexión.",
+      "truco": ""
+    },
+    {
+      "id": "bivt11-10",
+      "tipo": "tarjeta",
+      "pregunta": "¿Qué técnica de Wi-Fi 6 permite atender a varios dispositivos a la vez en el mismo canal?",
+      "respuesta": "OFDMA, junto con MU-MIMO.",
+      "truco": ""
+    }
+  ]
+}

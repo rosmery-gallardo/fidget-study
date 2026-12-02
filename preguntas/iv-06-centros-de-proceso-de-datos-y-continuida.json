@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "nombre": "IV.6 · Centros de proceso de datos y continuidad",
+    "grupo": "temario",
+    "bloque": "IV",
+    "tema": 6,
+    "prioridad": 206,
+    "descripcion": "Refuerzo del Bloque IV, tema 6: preguntas escritas para Fidget Study.",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "bivt06-01",
+      "tipo": "test",
+      "pregunta": "¿Qué disponibilidad corresponde al nivel TIER IV de Uptime Institute?",
+      "opciones": [
+        "99,982 %",
+        "99,741 %",
+        "99,671 %",
+        "99,995 %"
+      ],
+      "correcta": "D",
+      "explicacion": "TIER I: 99,671 %; II: 99,741 %; III: 99,982 %; IV: 99,995 %, con tolerancia a fallos.",
+      "truco": ""
+    },
+    {
+      "id": "bivt06-02",
+      "tipo": "test",
+      "pregunta": "¿Qué mide el indicador PUE de un CPD?",
+      "opciones": [
+        "La energía total del CPD dividida entre la que consumen los equipos de TI",
+        "La temperatura media",
+        "El número de servidores por rack",
+        "El ancho de banda"
+      ],
+      "correcta": "A",
+      "explicacion": "Un PUE cercano a 1 indica que casi toda la energía va a los equipos de TI.",
+      "truco": ""
+    },
+    {
+      "id": "bivt06-03",
+      "tipo": "test",
+      "pregunta": "¿Qué significa una redundancia N+1?",
+      "opciones": [
+        "Que todo está duplicado dos veces",
+        "Que hay un componente de reserva además de los necesarios",
+        "Que no hay redundancia",
+        "Que hay la mitad de los necesarios"
+      ],
+      "correcta": "B",
+      "explicacion": "2N significa que todo está duplicado.",
+      "truco": ""
+    },
+    {
+      "id": "bivt06-04",
+      "tipo": "test",
+      "pregunta": "¿Qué es el RPO?",
+      "opciones": [
+        "El consumo eléctrico",
+        "El tiempo máximo para recuperar el servicio",
+        "El número de copias",
+        "La cantidad máxima de datos, medida en tiempo, que se acepta perder"
+      ],
+      "correcta": "D",
+      "explicacion": "El RTO es el tiempo máximo para recuperar el servicio.",
+      "truco": "RPO: punto al que vuelves. RTO: tiempo que tardas."
+    },
+    {
+      "id": "bivt06-05",
+      "tipo": "test",
+      "pregunta": "¿Para qué sirve la disposición en pasillo frío y pasillo caliente?",
+      "opciones": [
+        "Para el cableado eléctrico",
+        "Para separar personal y visitas",
+        "Para guardar las cintas",
+        "Para separar el aire frío de entrada y el caliente de salida de los equipos y mejorar la refrigeración"
+      ],
+      "correcta": "D",
+      "explicacion": "Los equipos toman aire frío por delante y lo expulsan caliente por detrás; separar ambos flujos evita mezclarlos y ahorra energía.",
+      "truco": ""
+    },
+    {
+      "id": "bivt06-06",
+      "tipo": "test",
+      "pregunta": "¿Qué sistema de extinción de incendios es habitual en un CPD para no dañar los equipos?",
+      "opciones": [
+        "Arena",
+        "Espuma",
+        "Gases inertes o agentes limpios",
+        "Agua a presión"
+      ],
+      "correcta": "C",
+      "explicacion": "El agua o la espuma dañarían los equipos; los gases inertes o agentes limpios apagan el fuego sin dejar residuos.",
+      "truco": ""
+    },
+    {
+      "id": "bivt06-07",
+      "tipo": "test",
+      "pregunta": "¿Qué es un SAI?",
+      "opciones": [
+        "Un tipo de cable",
+        "Un sistema de alimentación ininterrumpida que mantiene la corriente durante cortes breves y protege de picos",
+        "Un servidor de aplicaciones",
+        "Un software antivirus"
+      ],
+      "correcta": "B",
+      "explicacion": "Para cortes largos se combina con grupos electrógenos.",
+      "truco": ""
+    },
+    {
+      "id": "bivt06-08",
+      "tipo": "test",
+      "pregunta": "¿Qué es un plan de recuperación ante desastres (DRP)?",
+      "opciones": [
+        "Un plan de formación",
+        "Un inventario de equipos",
+        "Un contrato de mantenimiento",
+        "El conjunto de procedimientos para restaurar los sistemas de TI tras un desastre"
+      ],
+      "correcta": "D",
+      "explicacion": "Forma parte del plan de continuidad del negocio, que abarca toda la organización.",
+      "truco": ""
+    },
+    {
+      "id": "bivt06-09",
+      "tipo": "tarjeta",
+      "pregunta": "¿Qué diferencia hay entre un centro de respaldo caliente y uno frío?",
+      "respuesta": "El caliente está equipado y sincronizado para entrar en servicio en muy poco tiempo; el frío solo tiene el espacio y las instalaciones básicas.",
+      "truco": ""
+    },
+    {
+      "id": "bivt06-10",
+      "tipo": "tarjeta",
+      "pregunta": "¿Qué norma internacional trata los sistemas de gestión de la continuidad del negocio?",
+      "respuesta": "ISO 22301.",
+      "truco": ""
+    }
+  ]
+}

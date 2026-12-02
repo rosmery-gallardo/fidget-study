@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "nombre": "III.4 · Modelado de datos y diseño de bases de datos",
+    "grupo": "temario",
+    "bloque": "III",
+    "tema": 4,
+    "prioridad": 304,
+    "descripcion": "Refuerzo del Bloque III, tema 4: preguntas escritas para Fidget Study.",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "biiit04-01",
+      "tipo": "test",
+      "pregunta": "¿Qué exige la primera forma normal (1FN)?",
+      "opciones": [
+        "Que todo determinante sea clave candidata",
+        "Que no haya dependencias transitivas",
+        "Que todos los atributos sean atómicos, sin grupos repetitivos",
+        "Que no haya dependencias multivaluadas"
+      ],
+      "correcta": "C",
+      "explicacion": "En 1FN cada celda contiene un único valor indivisible.",
+      "truco": "1FN: un valor por celda."
+    },
+    {
+      "id": "biiit04-02",
+      "tipo": "test",
+      "pregunta": "¿Qué elimina la segunda forma normal (2FN)?",
+      "opciones": [
+        "Dependencias parciales de una parte de la clave",
+        "Dependencias multivaluadas",
+        "Valores nulos",
+        "Claves foráneas"
+      ],
+      "correcta": "A",
+      "explicacion": "2FN: estar en 1FN y que todo atributo no clave dependa de la clave completa, no de una parte.",
+      "truco": "2FN: toda la clave."
+    },
+    {
+      "id": "biiit04-03",
+      "tipo": "test",
+      "pregunta": "¿Qué elimina la tercera forma normal (3FN)?",
+      "opciones": [
+        "Las claves primarias compuestas",
+        "Los índices",
+        "Dependencias transitivas entre atributos no clave",
+        "Grupos repetitivos"
+      ],
+      "correcta": "C",
+      "explicacion": "3FN: estar en 2FN y que ningún atributo no clave dependa de otro atributo no clave.",
+      "truco": "«La clave, toda la clave y nada más que la clave»."
+    },
+    {
+      "id": "biiit04-04",
+      "tipo": "test",
+      "pregunta": "¿Qué condición define la forma normal de Boyce-Codd (FNBC)?",
+      "opciones": [
+        "Todo determinante es clave candidata",
+        "No hay relaciones N:M",
+        "No hay valores nulos",
+        "Todas las tablas tienen clave compuesta"
+      ],
+      "correcta": "A",
+      "explicacion": "FNBC es más estricta que 3FN: cualquier atributo que determine a otro debe ser clave candidata.",
+      "truco": ""
+    },
+    {
+      "id": "biiit04-05",
+      "tipo": "test",
+      "pregunta": "¿Cómo se transforma una relación de cardinalidad N:M al pasar del modelo E/R al relacional?",
+      "opciones": [
+        "Uniendo ambas entidades en una tabla",
+        "Con una clave foránea en cualquiera de las dos tablas",
+        "Se elimina",
+        "Con una tabla intermedia cuya clave combina las claves de ambas entidades"
+      ],
+      "correcta": "D",
+      "explicacion": "La relación N:M genera una nueva tabla con las claves foráneas de las dos entidades, que juntas forman su clave primaria.",
+      "truco": ""
+    },
+    {
+      "id": "biiit04-06",
+      "tipo": "test",
+      "pregunta": "¿Qué garantiza la integridad referencial?",
+      "opciones": [
+        "Que las consultas sean rápidas",
+        "Que los datos estén cifrados",
+        "Que cada valor de una clave foránea exista en la clave de la tabla referenciada (o sea nulo)",
+        "Que no haya duplicados en la clave primaria"
+      ],
+      "correcta": "C",
+      "explicacion": "La integridad referencial impide, por ejemplo, un pedido de un cliente que no existe.",
+      "truco": ""
+    },
+    {
+      "id": "biiit04-07",
+      "tipo": "test",
+      "pregunta": "¿Para qué se desnormaliza una base de datos?",
+      "opciones": [
+        "Para cifrar los datos",
+        "Para mejorar el rendimiento de las consultas a costa de admitir redundancia",
+        "Para cumplir la 3FN",
+        "Para eliminar redundancias"
+      ],
+      "correcta": "B",
+      "explicacion": "Se suele desnormalizar en almacenes de datos o en consultas muy frecuentes, aceptando el coste de mantener la redundancia.",
+      "truco": ""
+    },
+    {
+      "id": "biiit04-08",
+      "tipo": "test",
+      "pregunta": "¿Qué es una entidad débil en el modelo entidad-relación?",
+      "opciones": [
+        "Una entidad sin atributos",
+        "Una entidad sin relaciones",
+        "Una entidad con pocas filas",
+        "Una entidad que depende de otra para existir o identificarse"
+      ],
+      "correcta": "D",
+      "explicacion": "Por ejemplo, las líneas de una factura no se identifican sin la factura a la que pertenecen.",
+      "truco": ""
+    },
+    {
+      "id": "biiit04-09",
+      "tipo": "tarjeta",
+      "pregunta": "¿Qué elimina la cuarta forma normal (4FN)?",
+      "respuesta": "Las dependencias multivaluadas no triviales.",
+      "truco": "4FN: multivaluadas fuera."
+    },
+    {
+      "id": "biiit04-10",
+      "tipo": "tarjeta",
+      "pregunta": "¿Qué tres niveles de modelado de datos se suelen distinguir?",
+      "respuesta": "Conceptual (por ejemplo, entidad-relación), lógico (por ejemplo, relacional) y físico (tablas, índices y almacenamiento del SGBD concreto).",
+      "truco": ""
+    }
+  ]
+}

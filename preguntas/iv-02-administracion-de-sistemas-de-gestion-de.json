@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "nombre": "IV.2 · Administración de sistemas de gestión de bases de datos",
+    "grupo": "temario",
+    "bloque": "IV",
+    "tema": 2,
+    "prioridad": 202,
+    "descripcion": "Refuerzo del Bloque IV, tema 2: preguntas escritas para Fidget Study.",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "bivt02-01",
+      "tipo": "test",
+      "pregunta": "¿Qué copia de seguridad guarda solo los cambios desde la última copia completa?",
+      "opciones": [
+        "Incremental",
+        "Completa",
+        "Diferencial",
+        "Espejo"
+      ],
+      "correcta": "C",
+      "explicacion": "La diferencial crece cada día hasta la siguiente completa; la incremental guarda los cambios desde la última copia de cualquier tipo.",
+      "truco": "Diferencial: diferencia con la completa."
+    },
+    {
+      "id": "bivt02-02",
+      "tipo": "test",
+      "pregunta": "¿Qué significan las siglas ACID de las transacciones?",
+      "opciones": [
+        "Atomicidad, Consistencia, Aislamiento y Durabilidad",
+        "Autenticación, Cifrado, Identidad y Datos",
+        "Acceso, Control, Integridad y Disponibilidad",
+        "Alta disponibilidad, Copia, Índice y Duplicado"
+      ],
+      "correcta": "A",
+      "explicacion": "Atomicidad: todo o nada. Consistencia: de un estado válido a otro. Aislamiento: las transacciones no se interfieren. Durabilidad: lo confirmado no se pierde.",
+      "truco": ""
+    },
+    {
+      "id": "bivt02-03",
+      "tipo": "test",
+      "pregunta": "¿Qué nivel de aislamiento de SQL evita las lecturas sucias, las no repetibles y los fantasmas?",
+      "opciones": [
+        "Repeatable read",
+        "Serializable",
+        "Read uncommitted",
+        "Read committed"
+      ],
+      "correcta": "B",
+      "explicacion": "Serializable es el más estricto; read uncommitted permite incluso las lecturas sucias.",
+      "truco": ""
+    },
+    {
+      "id": "bivt02-04",
+      "tipo": "test",
+      "pregunta": "¿Qué órdenes SQL conceden y retiran permisos?",
+      "opciones": [
+        "CREATE y DROP",
+        "SELECT y UPDATE",
+        "COMMIT y ROLLBACK",
+        "GRANT y REVOKE"
+      ],
+      "correcta": "D",
+      "explicacion": "Forman parte del lenguaje de control de datos (DCL).",
+      "truco": ""
+    },
+    {
+      "id": "bivt02-05",
+      "tipo": "test",
+      "pregunta": "¿Para qué sirve el registro de transacciones (log) de un SGBD?",
+      "opciones": [
+        "Para cifrar los datos",
+        "Para recuperar la base de datos tras un fallo, rehaciendo o deshaciendo transacciones",
+        "Para guardar las consultas favoritas",
+        "Para generar informes de negocio"
+      ],
+      "correcta": "B",
+      "explicacion": "Con una copia completa y los logs se puede recuperar hasta un momento concreto.",
+      "truco": ""
+    },
+    {
+      "id": "bivt02-06",
+      "tipo": "test",
+      "pregunta": "¿Qué herramienta permite ver cómo ejecutará el SGBD una consulta?",
+      "opciones": [
+        "El crontab",
+        "El plan de ejecución (EXPLAIN)",
+        "El firewall",
+        "El diagrama de Gantt"
+      ],
+      "correcta": "B",
+      "explicacion": "Sirve para detectar recorridos completos de tablas y decidir qué índices crear.",
+      "truco": ""
+    },
+    {
+      "id": "bivt02-07",
+      "tipo": "test",
+      "pregunta": "¿Qué inconveniente tiene crear muchos índices en una tabla?",
+      "opciones": [
+        "Las consultas son más lentas",
+        "Las inserciones y modificaciones son más lentas y se ocupa más espacio",
+        "Se pierden datos",
+        "No tiene inconvenientes"
+      ],
+      "correcta": "B",
+      "explicacion": "Cada índice hay que actualizarlo en cada escritura.",
+      "truco": ""
+    },
+    {
+      "id": "bivt02-08",
+      "tipo": "test",
+      "pregunta": "¿Qué es un interbloqueo (deadlock) entre transacciones?",
+      "opciones": [
+        "Una consulta lenta",
+        "Un índice corrupto",
+        "Una situación en la que dos o más transacciones se esperan mutuamente y ninguna puede avanzar",
+        "Una copia de seguridad fallida"
+      ],
+      "correcta": "C",
+      "explicacion": "El SGBD lo detecta y aborta una de las transacciones.",
+      "truco": ""
+    },
+    {
+      "id": "bivt02-09",
+      "tipo": "tarjeta",
+      "pregunta": "¿Qué es la replicación de bases de datos?",
+      "respuesta": "Mantener copias de los datos en varios servidores, de forma síncrona o asíncrona, para disponibilidad, recuperación o reparto de carga.",
+      "truco": ""
+    },
+    {
+      "id": "bivt02-10",
+      "tipo": "tarjeta",
+      "pregunta": "Cita tres tareas habituales de quien administra bases de datos.",
+      "respuesta": "Copias y recuperación, gestión de usuarios y permisos, ajuste del rendimiento, supervisión del espacio y aplicación de parches.",
+      "truco": ""
+    }
+  ]
+}

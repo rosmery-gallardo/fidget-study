@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "nombre": "IV.1 · Administración del sistema operativo y software de base",
+    "grupo": "temario",
+    "bloque": "IV",
+    "tema": 1,
+    "prioridad": 201,
+    "descripcion": "Refuerzo del Bloque IV, tema 1: preguntas escritas para Fidget Study.",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "bivt01-01",
+      "tipo": "test",
+      "pregunta": "En Linux, ¿qué permisos da la orden chmod 754 a un fichero?",
+      "opciones": [
+        "Propietario rw-, grupo r--, otros r-x",
+        "Propietario r--, grupo r-x, otros rwx",
+        "Todos rwx",
+        "Propietario rwx, grupo r-x, otros r--"
+      ],
+      "correcta": "D",
+      "explicacion": "Cada cifra suma lectura (4), escritura (2) y ejecución (1): 7 = rwx, 5 = r-x, 4 = r--.",
+      "truco": "4 leer, 2 escribir, 1 ejecutar."
+    },
+    {
+      "id": "bivt01-02",
+      "tipo": "test",
+      "pregunta": "¿En qué fichero de Linux se guardan los resúmenes (hashes) de las contraseñas?",
+      "opciones": [
+        "/etc/group",
+        "/etc/hosts",
+        "/etc/passwd",
+        "/etc/shadow"
+      ],
+      "correcta": "D",
+      "explicacion": "/etc/passwd es legible por todas las personas usuarias y ya no guarda las contraseñas; /etc/shadow solo lo lee root.",
+      "truco": "Shadow: a la sombra, escondido."
+    },
+    {
+      "id": "bivt01-03",
+      "tipo": "test",
+      "pregunta": "¿Qué herramienta de Linux programa tareas periódicas?",
+      "opciones": [
+        "grep",
+        "cron",
+        "top",
+        "ssh"
+      ],
+      "correcta": "B",
+      "explicacion": "Las tareas se definen en el crontab con cinco campos: minuto, hora, día del mes, mes y día de la semana.",
+      "truco": ""
+    },
+    {
+      "id": "bivt01-04",
+      "tipo": "test",
+      "pregunta": "¿Qué es systemd en la mayoría de distribuciones Linux actuales?",
+      "opciones": [
+        "Un editor de texto",
+        "Un sistema de ficheros",
+        "El sistema de inicio y gestor de servicios",
+        "Un antivirus"
+      ],
+      "correcta": "C",
+      "explicacion": "Se gestiona con systemctl, por ejemplo: systemctl status nginx.",
+      "truco": ""
+    },
+    {
+      "id": "bivt01-05",
+      "tipo": "test",
+      "pregunta": "En Windows Server, ¿qué servicio de directorio gestiona usuarias, equipos y políticas de un dominio?",
+      "opciones": [
+        "Hyper-V",
+        "Active Directory",
+        "WSUS",
+        "IIS"
+      ],
+      "correcta": "B",
+      "explicacion": "Active Directory usa LDAP y Kerberos; las políticas se aplican con GPO.",
+      "truco": ""
+    },
+    {
+      "id": "bivt01-06",
+      "tipo": "test",
+      "pregunta": "¿Qué orden de Linux muestra en tiempo real los procesos que más CPU consumen?",
+      "opciones": [
+        "ls",
+        "top",
+        "tar",
+        "chmod"
+      ],
+      "correcta": "B",
+      "explicacion": "top (o htop) muestra procesos, uso de CPU y memoria en tiempo real; ps muestra una foto en un momento dado.",
+      "truco": ""
+    },
+    {
+      "id": "bivt01-07",
+      "tipo": "test",
+      "pregunta": "¿Qué se entiende por software de base?",
+      "opciones": [
+        "El sistema operativo y el software que da servicio a las aplicaciones: compiladores, utilidades, servidores de aplicaciones, controladores...",
+        "Las hojas de cálculo",
+        "Solo el antivirus",
+        "Las aplicaciones de gestión de la organización"
+      ],
+      "correcta": "A",
+      "explicacion": "El software de base está entre el hardware y las aplicaciones y les presta servicios.",
+      "truco": ""
+    },
+    {
+      "id": "bivt01-08",
+      "tipo": "test",
+      "pregunta": "¿Qué servicio de Windows distribuye actualizaciones de Microsoft de forma centralizada en una red?",
+      "opciones": [
+        "DHCP",
+        "DNS",
+        "WSUS",
+        "RDP"
+      ],
+      "correcta": "C",
+      "explicacion": "Windows Server Update Services permite aprobar y programar los parches en los equipos de la organización.",
+      "truco": ""
+    },
+    {
+      "id": "bivt01-09",
+      "tipo": "tarjeta",
+      "pregunta": "¿Qué es el kernel de un sistema operativo?",
+      "respuesta": "El núcleo: gestiona procesos, memoria, dispositivos y llamadas al sistema, y se ejecuta en modo privilegiado.",
+      "truco": ""
+    },
+    {
+      "id": "bivt01-10",
+      "tipo": "tarjeta",
+      "pregunta": "¿Qué diferencia hay entre un proceso y un hilo?",
+      "respuesta": "Un proceso tiene su propio espacio de memoria; los hilos de un mismo proceso comparten esa memoria.",
+      "truco": ""
+    }
+  ]
+}

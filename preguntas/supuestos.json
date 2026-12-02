@@ -4,7 +4,8 @@
     "bloque": "Escrito",
     "descripcion": "Dos supuestos de ejemplo escritos para Fidget Study, al estilo de la prueba escrita de GSI. Los organismos son inventados.",
     "autor": "Fidget Study",
-    "legislacion_a_fecha": "2026-12-02"
+    "legislacion_a_fecha": "2026-12-02",
+    "grupo": "supuestos"
   },
   "preguntas": [],
   "supuestos": [

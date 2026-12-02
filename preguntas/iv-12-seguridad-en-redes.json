@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "nombre": "IV.12 · Seguridad en redes",
+    "grupo": "temario",
+    "bloque": "IV",
+    "tema": 12,
+    "prioridad": 212,
+    "descripcion": "Refuerzo del Bloque IV, tema 12: preguntas escritas para Fidget Study.",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "bivt12-01",
+      "tipo": "test",
+      "pregunta": "¿Qué hace un cortafuegos con inspección de estado (stateful)?",
+      "opciones": [
+        "Cifra todo el tráfico",
+        "Asigna direcciones IP",
+        "Solo bloquea virus",
+        "Filtra según el estado de cada conexión, no solo según cada paquete aislado"
+      ],
+      "correcta": "D",
+      "explicacion": "Recuerda las conexiones abiertas y permite el tráfico de respuesta sin abrir puertos de forma permanente.",
+      "truco": ""
+    },
+    {
+      "id": "bivt12-02",
+      "tipo": "test",
+      "pregunta": "¿Qué es una DMZ?",
+      "opciones": [
+        "Un antivirus",
+        "Una zona de red intermedia entre Internet y la red interna donde se sitúan los servidores públicos",
+        "Una VLAN de impresoras",
+        "Un tipo de cable"
+      ],
+      "correcta": "B",
+      "explicacion": "Si un servidor de la DMZ se ve comprometido, la red interna sigue protegida.",
+      "truco": ""
+    },
+    {
+      "id": "bivt12-03",
+      "tipo": "test",
+      "pregunta": "¿Qué diferencia hay entre un IDS y un IPS?",
+      "opciones": [
+        "El IDS detecta y avisa; el IPS además bloquea el tráfico malicioso",
+        "El IPS solo funciona en wifi",
+        "El IDS cifra los datos",
+        "Ninguna"
+      ],
+      "correcta": "A",
+      "explicacion": "El IDS suele trabajar con una copia del tráfico; el IPS se coloca en línea para poder cortarlo.",
+      "truco": "D de detectar, P de prevenir."
+    },
+    {
+      "id": "bivt12-04",
+      "tipo": "test",
+      "pregunta": "¿Qué protocolo de IPsec proporciona confidencialidad cifrando los datos?",
+      "opciones": [
+        "ESP",
+        "AH",
+        "IKE",
+        "GRE"
+      ],
+      "correcta": "A",
+      "explicacion": "AH aporta integridad y autenticación, pero no cifra. IKE negocia las claves.",
+      "truco": ""
+    },
+    {
+      "id": "bivt12-05",
+      "tipo": "test",
+      "pregunta": "¿Qué es un WAF?",
+      "opciones": [
+        "Un tipo de VPN",
+        "Un servidor de correo",
+        "Un punto de acceso wifi",
+        "Un cortafuegos de aplicaciones web que filtra ataques como la inyección SQL o el XSS"
+      ],
+      "correcta": "D",
+      "explicacion": "WAF = Web Application Firewall: analiza las peticiones HTTP a nivel de aplicación, no solo direcciones y puertos.",
+      "truco": ""
+    },
+    {
+      "id": "bivt12-06",
+      "tipo": "test",
+      "pregunta": "¿En qué se basa el modelo de confianza cero (Zero Trust)?",
+      "opciones": [
+        "En no confiar por defecto en nadie, ni dentro ni fuera de la red, y verificar siempre la identidad y el contexto",
+        "En desactivar el cortafuegos",
+        "En confiar en todo lo que está en la red interna",
+        "En no usar contraseñas"
+      ],
+      "correcta": "A",
+      "explicacion": "Cada acceso se autentica y autoriza según la identidad, el dispositivo y el contexto, con el mínimo privilegio.",
+      "truco": "Nunca confíes, verifica siempre."
+    },
+    {
+      "id": "bivt12-07",
+      "tipo": "test",
+      "pregunta": "¿Qué es un ataque de denegación de servicio distribuido (DDoS)?",
+      "opciones": [
+        "Robar contraseñas por correo",
+        "Saturar un servicio con tráfico desde muchos equipos para dejarlo inaccesible",
+        "Cifrar ficheros para pedir rescate",
+        "Leer el tráfico wifi"
+      ],
+      "correcta": "B",
+      "explicacion": "Se mitiga con filtrado en el proveedor, servicios anti-DDoS y redes de distribución de contenidos. Referencia: CCN-STIC 820.",
+      "truco": ""
+    },
+    {
+      "id": "bivt12-08",
+      "tipo": "test",
+      "pregunta": "¿Para qué sirve el control de acceso a la red (NAC)?",
+      "opciones": [
+        "Para traducir nombres",
+        "Para comprobar la identidad y el estado de seguridad de un dispositivo antes de dejarlo conectarse",
+        "Para acelerar la red",
+        "Para hacer copias de seguridad"
+      ],
+      "correcta": "B",
+      "explicacion": "NAC puede dejar en cuarentena un equipo sin parches o sin antivirus hasta que cumpla la política.",
+      "truco": ""
+    },
+    {
+      "id": "bivt12-09",
+      "tipo": "tarjeta",
+      "pregunta": "¿Qué es una VPN?",
+      "respuesta": "Una red privada virtual: un túnel cifrado sobre una red pública que permite conectarse como si se estuviera en la red interna.",
+      "truco": ""
+    },
+    {
+      "id": "bivt12-10",
+      "tipo": "tarjeta",
+      "pregunta": "¿Qué organismo da respuesta a incidentes de ciberseguridad en el sector público español?",
+      "respuesta": "El CCN-CERT, del Centro Criptológico Nacional.",
+      "truco": ""
+    }
+  ]
+}

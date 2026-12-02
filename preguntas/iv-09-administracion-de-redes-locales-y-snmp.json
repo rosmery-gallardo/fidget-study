@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "nombre": "IV.9 · Administración de redes locales y SNMP",
+    "grupo": "temario",
+    "bloque": "IV",
+    "tema": 9,
+    "prioridad": 209,
+    "descripcion": "Refuerzo del Bloque IV, tema 9: preguntas escritas para Fidget Study.",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "bivt09-01",
+      "tipo": "test",
+      "pregunta": "¿Qué puertos UDP usa SNMP?",
+      "opciones": [
+        "80 y 443",
+        "20 y 21",
+        "53 y 67",
+        "161 para las consultas y 162 para los traps"
+      ],
+      "correcta": "D",
+      "explicacion": "El gestor consulta a los agentes por el puerto 161 y los agentes envían las alertas (traps) al puerto 162.",
+      "truco": ""
+    },
+    {
+      "id": "bivt09-02",
+      "tipo": "test",
+      "pregunta": "¿Qué versión de SNMP añade autenticación y cifrado?",
+      "opciones": [
+        "SNMPv2c",
+        "SNMPv3",
+        "Ninguna",
+        "SNMPv1"
+      ],
+      "correcta": "B",
+      "explicacion": "v1 y v2c usan comunidades en texto claro.",
+      "truco": ""
+    },
+    {
+      "id": "bivt09-03",
+      "tipo": "test",
+      "pregunta": "En SNMP, ¿qué es la MIB?",
+      "opciones": [
+        "Un tipo de cable",
+        "Una tabla de rutas",
+        "El protocolo de correo",
+        "La base de información de gestión, con la estructura jerárquica de los objetos gestionables"
+      ],
+      "correcta": "D",
+      "explicacion": "Cada objeto se identifica con un OID.",
+      "truco": ""
+    },
+    {
+      "id": "bivt09-04",
+      "tipo": "test",
+      "pregunta": "¿Qué es un trap de SNMP?",
+      "opciones": [
+        "Una VLAN",
+        "Un virus",
+        "Una consulta del gestor",
+        "Un mensaje que el agente envía por iniciativa propia al gestor para avisar de un evento"
+      ],
+      "correcta": "D",
+      "explicacion": "Con los traps el gestor se entera de un fallo sin tener que estar preguntando todo el rato.",
+      "truco": ""
+    },
+    {
+      "id": "bivt09-05",
+      "tipo": "test",
+      "pregunta": "¿Cuál es el orden de los mensajes de DHCP para obtener una dirección?",
+      "opciones": [
+        "Discover, Offer, Request, Acknowledge",
+        "Offer, Discover, Acknowledge, Request",
+        "Hello, Update, Notify",
+        "Request, Offer, Discover, Acknowledge"
+      ],
+      "correcta": "A",
+      "explicacion": "El cliente busca un servidor (Discover), recibe una oferta (Offer), la pide (Request) y el servidor la confirma (Acknowledge).",
+      "truco": "DORA."
+    },
+    {
+      "id": "bivt09-06",
+      "tipo": "test",
+      "pregunta": "¿Qué norma de control de acceso autentica los dispositivos antes de darles acceso al puerto de red?",
+      "opciones": [
+        "IEEE 802.15.4",
+        "IEEE 802.3",
+        "IEEE 802.1X",
+        "IEEE 802.11b"
+      ],
+      "correcta": "C",
+      "explicacion": "Suele combinarse con un servidor RADIUS.",
+      "truco": ""
+    },
+    {
+      "id": "bivt09-07",
+      "tipo": "test",
+      "pregunta": "¿Qué protocolo se usa para consultar un servicio de directorio, como Active Directory u OpenLDAP?",
+      "opciones": [
+        "SIP",
+        "LDAP",
+        "SMTP",
+        "SNMP"
+      ],
+      "correcta": "B",
+      "explicacion": "LDAP (Lightweight Directory Access Protocol) usa el puerto 389, o 636 con TLS (LDAPS).",
+      "truco": ""
+    },
+    {
+      "id": "bivt09-08",
+      "tipo": "test",
+      "pregunta": "¿Qué orden muestra la ruta que siguen los paquetes hasta un destino?",
+      "opciones": [
+        "df",
+        "cron",
+        "chmod",
+        "traceroute (tracert en Windows)"
+      ],
+      "correcta": "D",
+      "explicacion": "traceroute muestra cada router intermedio y su retardo; sirve para localizar dónde se corta o se ralentiza la conexión.",
+      "truco": ""
+    },
+    {
+      "id": "bivt09-09",
+      "tipo": "tarjeta",
+      "pregunta": "¿Qué es un servidor RADIUS?",
+      "respuesta": "Un servidor de autenticación, autorización y registro (AAA) centralizado, muy usado para wifi, VPN y 802.1X.",
+      "truco": ""
+    },
+    {
+      "id": "bivt09-10",
+      "tipo": "tarjeta",
+      "pregunta": "¿Para qué sirve el DNS?",
+      "respuesta": "Para traducir nombres de dominio a direcciones IP y al revés.",
+      "truco": ""
+    }
+  ]
+}

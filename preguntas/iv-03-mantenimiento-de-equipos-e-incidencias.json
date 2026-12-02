@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "nombre": "IV.3 · Mantenimiento de equipos e incidencias",
+    "grupo": "temario",
+    "bloque": "IV",
+    "tema": 3,
+    "prioridad": 203,
+    "descripcion": "Refuerzo del Bloque IV, tema 3: preguntas escritas para Fidget Study.",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "bivt03-01",
+      "tipo": "test",
+      "pregunta": "Según ITIL, ¿qué diferencia hay entre un incidente y un problema?",
+      "opciones": [
+        "Un incidente es una interrupción o degradación del servicio; un problema es la causa, real o posible, de uno o más incidentes",
+        "Son lo mismo",
+        "Un problema siempre es más urgente",
+        "Un incidente solo afecta al hardware"
+      ],
+      "correcta": "A",
+      "explicacion": "La gestión de incidentes restablece el servicio cuanto antes; la de problemas busca la causa raíz.",
+      "truco": ""
+    },
+    {
+      "id": "bivt03-02",
+      "tipo": "test",
+      "pregunta": "¿Qué es un acuerdo de nivel de servicio (SLA)?",
+      "opciones": [
+        "Un tipo de licencia de software",
+        "Un acuerdo documentado entre proveedor y cliente que fija el servicio y sus niveles, como tiempos de respuesta y disponibilidad",
+        "Un contrato laboral",
+        "Un protocolo de red"
+      ],
+      "correcta": "B",
+      "explicacion": "El SLA fija qué se presta y con qué calidad medible: disponibilidad, tiempos de respuesta y de resolución, penalizaciones...",
+      "truco": ""
+    },
+    {
+      "id": "bivt03-03",
+      "tipo": "test",
+      "pregunta": "¿Qué tipo de mantenimiento se hace antes de que ocurra la avería, según un calendario?",
+      "opciones": [
+        "Evolutivo",
+        "Adaptativo",
+        "Correctivo",
+        "Preventivo"
+      ],
+      "correcta": "D",
+      "explicacion": "El predictivo, en cambio, se basa en la monitorización del estado del equipo.",
+      "truco": ""
+    },
+    {
+      "id": "bivt03-04",
+      "tipo": "test",
+      "pregunta": "En un centro de atención a usuarios (CAU), ¿qué hace normalmente el nivel 1?",
+      "opciones": [
+        "Registra las incidencias, resuelve las sencillas y escala las demás",
+        "Firma los contratos",
+        "Diseña la arquitectura",
+        "Desarrolla software nuevo"
+      ],
+      "correcta": "A",
+      "explicacion": "Los niveles 2 y 3 tienen especialistas técnicos y, a veces, proveedores.",
+      "truco": ""
+    },
+    {
+      "id": "bivt03-05",
+      "tipo": "test",
+      "pregunta": "¿Qué es un error conocido en ITIL?",
+      "opciones": [
+        "Una petición de servicio",
+        "Un problema con causa raíz identificada y una solución temporal documentada",
+        "Un fallo de hardware nuevo",
+        "Un error sin causa"
+      ],
+      "correcta": "B",
+      "explicacion": "Los errores conocidos se registran para resolver antes los incidentes que se repitan.",
+      "truco": ""
+    },
+    {
+      "id": "bivt03-06",
+      "tipo": "test",
+      "pregunta": "¿Qué indicador mide el tiempo medio en restablecer un servicio tras un fallo?",
+      "opciones": [
+        "RPO",
+        "PUE",
+        "MTBF",
+        "MTTR"
+      ],
+      "correcta": "D",
+      "explicacion": "MTTR = Mean Time To Repair/Restore. El MTBF mide el tiempo medio entre fallos.",
+      "truco": ""
+    },
+    {
+      "id": "bivt03-07",
+      "tipo": "test",
+      "pregunta": "¿Qué es una petición de servicio, frente a un incidente?",
+      "opciones": [
+        "Lo mismo que un incidente",
+        "Un cambio de emergencia",
+        "Una solicitud de algo previsto, como un alta de usuario o un acceso, que no supone una interrupción",
+        "Un fallo grave"
+      ],
+      "correcta": "C",
+      "explicacion": "Las peticiones de servicio se atienden con procedimientos estándar; un incidente es algo que ha dejado de funcionar como debía.",
+      "truco": ""
+    },
+    {
+      "id": "bivt03-08",
+      "tipo": "test",
+      "pregunta": "¿Qué incluye un inventario de equipos bien gestionado?",
+      "opciones": [
+        "Solo los portátiles",
+        "Identificación, ubicación, configuración, persona asignada, garantía y estado de cada equipo",
+        "Solo las impresoras",
+        "Solo el precio de compra"
+      ],
+      "correcta": "B",
+      "explicacion": "Sin un inventario fiable no se puede planificar el mantenimiento, renovar equipos ni resolver incidencias con rapidez.",
+      "truco": ""
+    },
+    {
+      "id": "bivt03-09",
+      "tipo": "tarjeta",
+      "pregunta": "¿Cómo se determina la prioridad de un incidente?",
+      "respuesta": "Combinando su impacto (a cuántas personas o servicios afecta) y su urgencia (cuánto tarda en causar daño).",
+      "truco": "Prioridad = impacto × urgencia."
+    },
+    {
+      "id": "bivt03-10",
+      "tipo": "tarjeta",
+      "pregunta": "¿Qué versión de ITIL es la actual y en qué se centra?",
+      "respuesta": "ITIL 4, centrada en la cocreación de valor y en un sistema de valor del servicio con prácticas de gestión.",
+      "truco": ""
+    }
+  ]
+}
