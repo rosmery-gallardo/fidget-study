@@ -53,6 +53,8 @@ Cada archivo de `js/` hace **una sola cosa** y tiene menos de 200 líneas. Una p
   │ sesion.js  racha.js  temas.js    │
   │ repaso.js  importar.js           │
   │ supuestos.js (prueba escrita)    │
+  │ simulacro.js  progreso.js        │
+  │ organizacion.js (orden de temas) │
   └────────────────┬─────────────────┘
                    ▼
             ┌──────────────┐      ┌──────────────┐
@@ -63,11 +65,11 @@ Cada archivo de `js/` hace **una sola cosa** y tiene menos de 200 líneas. Una p
 
 | Capa | Archivos | Regla |
 |---|---|---|
-| **Configuración** | `config.js`, `textos.js`, `textos-supuestos.js` | Solo datos. Cambiar un número o una frase no rompe nada |
+| **Configuración** | `config.js`, `textos.js`, `textos-supuestos.js`, `textos-estudio.js` | Solo datos. Cambiar un número o una frase no rompe nada |
 | **Datos** | `estado.js` | El único sitio que lee y escribe en el móvil (`localStorage`) |
-| **Lógica** | `sesion.js`, `racha.js`, `temas.js`, `repaso.js`, `importar.js`, `importar-supuestos.js`, `supuestos.js`, `utilidades.js`, `lectura.js` | No tocan la pantalla. Por eso se prueban en un segundo con Node |
+| **Lógica** | `sesion.js`, `racha.js`, `temas.js`, `repaso.js`, `importar.js`, `importar-supuestos.js`, `supuestos.js`, `organizacion.js`, `simulacro.js`, `progreso.js`, `subir-varios.js`, `utilidades.js`, `lectura.js` | No tocan la pantalla. Por eso se prueban en un segundo con Node |
 | **Pantalla** | `pantallas/*.js`, `dibujos.js` | Solo devuelven HTML a partir de los datos. No cambian nada |
-| **Conexión** | `acciones.js`, `acciones-supuestos.js`, `navegacion.js`, `accesibilidad.js`, `temporizador.js`, `voz.js`, `app.js` | Unen la pantalla con la lógica |
+| **Conexión** | `acciones.js`, `acciones-supuestos.js`, `acciones-estudio.js`, `navegacion.js`, `accesibilidad.js`, `temporizador.js`, `voz.js`, `app.js` | Unen la pantalla con la lógica |
 
 **Por qué así:** si mañana cambias el diseño, la lógica no se toca; si cambias cómo se calcula la racha, las pantallas no se tocan. Cada cambio queda en uno o dos archivos.
 
@@ -158,6 +160,12 @@ Añádelo a la lista `"supuestos"` de `preguntas/supuestos.json` (o de un archiv
 3. Sus textos en `textos-supuestos.js` (`niveles` y `nivelesAyuda`).
 4. Qué pasa al terminarlo, en `terminarCaso()`.
 
+### Cambiar el orden de prioridad de los bloques
+Cambia el orden de `BLOQUES` en `config.js`. La lista de temas, el tema inicial y el progreso se reordenan solos.
+
+### Cambiar el simulacro
+El número de preguntas, los minutos, la penalización y la nota de aprobado están en `CONFIG` (`config.js`): `preguntasSimulacro`, `minutosSimulacro`, `penalizacionError`, `notaAprobado`...
+
 ### Cambiar los datos guardados
 Sube `VERSION_DATOS` en `config.js` y añade la conversión en `normalizar()` (`estado.js`). Así los datos antiguos del móvil se convierten solos y nadie pierde su progreso.
 
@@ -184,6 +192,10 @@ Ejecuta `npm run preparar`. Si te olvidas, la prueba "archivos-offline.json est�
 | Ordenar con flechas, no arrastrando | `mover()` | Funciona con teclado, lector de pantalla y poca precisión (WCAG 2.5.7) |
 | Vale un esquema en vez de un texto entero | `textos-supuestos.js` | Escribir mucho bloquea; recordar la idea es lo importante |
 | Lo que te faltó vuelve al repaso | `terminarCaso()`, `pendientesSupuestos()` | Recordar con corrección y espaciar son las técnicas con más evidencia |
+| Simulacro con penalización y opción de dejar en blanco | `simulacro.js` | Practicar la estrategia real del examen: cuándo arriesgar y cuándo no |
+| Simulacro corto de 25 preguntas | `CONFIG.preguntasSimulacroCorto` | Cabe en un viaje en bus o en un día difícil |
+| «Para repasar primero» | `progreso.js` | Decide por ti qué tema toca, que es lo que más cuesta |
+| Criterios del tribunal en Resolver | `pantallas/caso-niveles.js` | 20 de los 50 puntos del supuesto no son técnicos: hay que practicarlos |
 | "Siguiente recomendado" intercala casos | `recomendado()` | Mezclar casos ayuda a distinguir cuándo usar cada solución, y es una decisión menos |
 
 La perspectiva de género y el vocabulario están en [LINEAMIENTOS.md](LINEAMIENTOS.md).
@@ -224,13 +236,14 @@ Los temas (claro, oscuro, alto contraste) son **solo variables de CSS**: `accesi
 
 | Archivo | Qué comprueba | Cuántas | Necesita |
 |---|---|---|---|
-| `tests/unitarios.test.js` | La lógica: racha, día difícil, importar, XP, errores, repaso espaciado, copias de seguridad | 29 | Solo Node.js |
+| `tests/unitarios.test.js` | La lógica: racha, día difícil, importar, XP, errores, repaso espaciado, copias de seguridad y cada archivo de preguntas incluido | 60 | Solo Node.js |
 | `tests/seguridad.test.js` | Privacidad, XSS y datos sensibles en el repositorio | 22 | Solo Node.js |
 | `tests/lenguaje.test.js` | El vocabulario de LINEAMIENTOS.md y que no haya frases fuera de `textos.js` | 8 | Solo Node.js |
 | `tests/supuestos.test.js` | La prueba escrita: formato del archivo, los 4 niveles, desbloqueo, repaso de lo que faltó, intercalado y pantallas | 14 | Solo Node.js |
+| `tests/estudio.test.js` | Orden de los temas por prioridad y año, subir varios archivos, simulacro con penalización, progreso por tema y nota estimada del supuesto | 11 | Solo Node.js |
 | `tests/arquitectura.test.js` | Que siga siendo escalable: módulos pequeños, botones con su acción, un `h1` por pantalla, lista sin internet al día, sin colores sueltos | 8 | Solo Node.js |
-| `tests/e2e/accesibilidad.spec.js` | WCAG 2.2 AA con axe-core en 5 combinaciones, más teclado, foco, lector de pantalla, 44 px, zoom al 200 %, animaciones y forced-colors (también en las pantallas de la prueba escrita) | 26 | Node.js + Playwright |
-| `tests/e2e/app.spec.js` | La app completa en un navegador: lección, prueba escrita, subir, sin internet, responsive | 19 | Node.js + Playwright |
+| `tests/e2e/accesibilidad.spec.js` | WCAG 2.2 AA con axe-core en 5 combinaciones, más teclado, foco, lector de pantalla, 44 px, zoom al 200 %, animaciones y forced-colors (también en la prueba escrita, los temas, el progreso y el simulacro) | 31 | Node.js + Playwright |
+| `tests/e2e/app.spec.js` | La app completa en un navegador: lección, prueba escrita, simulacro, lista de temas, subir varios archivos, sin internet, responsive | 22 | Node.js + Playwright |
 
 ### Cómo ejecutarlas
 
@@ -579,7 +592,7 @@ describe('Tus datos no salen del móvil', () => {
 
   test('la copia de seguridad solo guarda tu progreso y tus ajustes', () => {
     reiniciar();
-    assert.deepEqual(Object.keys(ctx.estado).sort(), ['ajustes', 'dias', 'errores', 'hechas', 'importadas', 'supuestos', 'tarjetas', 'unidadActiva', 'version', 'xp']);
+    assert.deepEqual(Object.keys(ctx.estado).sort(), ['ajustes', 'dias', 'errores', 'hechas', 'importadas', 'simulacros', 'supuestos', 'tarjetas', 'unidadActiva', 'version', 'xp']);
   });
 });
 ```
@@ -1009,6 +1022,8 @@ describe('Supuestos: pantallas', () => {
     ctx.vista = { pantalla: 'caso' };
     assert.match(pantallas.caso(), /data-accion="caso-terminar" disabled/);
     marcarTodo(NOTA.medias);
+    assert.match(pantallas.caso(), /data-accion="caso-terminar" disabled/, 'faltan los criterios del tribunal');
+    Object.assign(ctx.caso.criterios, { analisis: NOTA.bien, sistematica: NOTA.bien, expresion: NOTA.medias });
     assert.doesNotMatch(pantallas.caso(), /data-accion="caso-terminar" disabled/);
   });
 
@@ -1019,6 +1034,153 @@ describe('Supuestos: pantallas', () => {
     const html = pantallas.caso();
     assert.match(html, /aria-label="Subir «/);
     assert.match(html, /data-valor="0\|-1"[^>]*disabled/);
+  });
+});
+```
+
+#### `tests/estudio.test.js`
+
+```js
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { describe, test } from 'node:test';
+import { reiniciar } from './entorno.js';
+import { CONFIG } from '../js/config.js';
+import { ctx } from '../js/estado.js';
+import { gruposDeTemas } from '../js/organizacion.js';
+import { temasFlojos } from '../js/progreso.js';
+import { crearSesion } from '../js/sesion.js';
+import { corregir, crearSimulacro, marcar, notaDe, irA } from '../js/simulacro.js';
+import { importarTextos } from '../js/subir-varios.js';
+import { NOTA, crearCaso, notaEstimada } from '../js/supuestos.js';
+import { pantallas } from '../js/pantallas/index.js';
+```
+
+Pruebas de lo añadido para preparar el examen: orden de los temas, subir varios archivos, simulacro con penalización, progreso y nota estimada.
+
+```js
+const examen = (anio, turno) => JSON.stringify({
+  meta: { nombre: `Examen ${anio} ${turno}`, grupo: 'examen', anio, turno },
+  preguntas: [{ id: `e${anio}${turno}-1`, tipo: 'test', pregunta: '¿2+2?', opciones: ['3', '4', '5', '6'], correcta: 'B', explicacion: 'Suma.' }],
+});
+```
+
+```js
+describe('Temas ordenados por prioridad y por año', () => {
+  test('el temario va por bloques en orden de prioridad: I, IV, III', () => {
+    reiniciar();
+    const bloques = gruposDeTemas().filter((g) => g.tipo === 'bloque').map((g) => g.bloque);
+    assert.deepEqual(bloques, ['I', 'IV', 'III']);
+    const iv = gruposDeTemas().find((g) => g.bloque === 'IV').unidades.map((u) => u.meta.tema);
+    assert.deepEqual(iv, [...iv].sort((a, b) => a - b));
+    assert.equal(ctx.unidades[0].meta.nombre, 'Constitución Española');
+  });
+
+  test('los exámenes van del más reciente al más antiguo, y libre antes que promoción interna', () => {
+    reiniciar();
+    importarTextos([examen(2019, 'libre'), examen(2024, 'promocion'), examen(2024, 'libre'), examen(2022, 'libre')].map((texto, i) => ({ texto, nombre: `e${i}.json` })));
+    const ex = gruposDeTemas().find((g) => g.tipo === 'examenes').unidades.map((u) => `${u.meta.anio}${u.meta.turno}`);
+    assert.deepEqual(ex, ['2024libre', '2024promocion', '2022libre', '2019libre']);
+  });
+
+  test('se pueden subir varios archivos a la vez y los que fallan se explican', () => {
+    reiniciar();
+    const r = importarTextos([{ texto: examen(2024, 'libre'), nombre: 'a.json' }, { texto: '{"meta":{"nombre":"x"},"preguntas":[1,]}', nombre: 'malo.json' }]);
+    assert.equal(r.anadidos.length, 1);
+    assert.equal(r.errores[0].archivo, 'malo.json');
+    assert.ok(ctx.estado.importadas.some((u) => u.meta.nombre === 'Examen 2024 libre'));
+  });
+});
+```
+
+```js
+describe('Simulacro con penalización', () => {
+  test('la nota sigue la fórmula del examen: aciertos − fallos/3 sobre 50', () => {
+    assert.deepEqual(notaDe(60, 30, 100), { neta: 50, nota: 25 });
+    assert.equal(notaDe(10, 90, 100).nota, 0);
+    assert.equal(notaDe(100, 0, 100).nota, CONFIG.notaMaxima);
+  });
+
+  test('el simulacro completo tiene 100 preguntas de test y el corto 25', () => {
+    reiniciar();
+    crearSimulacro('completo', () => 0.3);
+    assert.equal(ctx.sim.cola.length, CONFIG.preguntasSimulacro);
+    assert.ok(ctx.sim.cola.every(({ q }) => q.tipo === 'test'));
+    crearSimulacro('corto');
+    assert.equal(ctx.sim.cola.length, CONFIG.preguntasSimulacroCorto);
+    assert.equal(ctx.sim.minutos, CONFIG.minutosSimulacroCorto);
+  });
+
+  test('corregir cuenta aciertos, fallos y blancos, guarda el resultado y manda los fallos a practicar', () => {
+    reiniciar();
+    crearSimulacro('corto');
+    const [q0, q1] = [ctx.sim.cola[0].q, ctx.sim.cola[1].q];
+    marcar(q0.correcta);
+    irA(1); marcar((q1.correcta + 1) % 4);
+    irA(2); marcar('blanco');
+    const r = corregir();
+    assert.equal(r.aciertos, 1);
+    assert.equal(r.fallos, 1);
+    assert.equal(r.blancos, CONFIG.preguntasSimulacroCorto - 2);
+    assert.ok(ctx.estado.errores.includes(q1.id));
+    assert.equal(ctx.estado.simulacros.at(-1).nota, r.nota);
+  });
+
+  test('tocar otra vez la misma opción la desmarca', () => {
+    reiniciar();
+    crearSimulacro('corto');
+    marcar(2); marcar(2);
+    assert.equal(ctx.sim.respuestas[0], null);
+  });
+});
+```
+
+```js
+describe('Progreso por tema', () => {
+  test('los temas con más fallos salen primero para repasar', () => {
+    reiniciar();
+    const tema = ctx.unidades.find((u) => u.meta.bloque === 'IV');
+    for (const q of tema.preguntas.slice(0, 6)) ctx.estado.tarjetas[q.id] = { due: new Date().toISOString() };
+    ctx.estado.errores.push(...tema.preguntas.slice(0, 4).map((q) => q.id));
+    assert.equal(temasFlojos()[0].unidad.id, tema.id);
+    assert.ok(crearSesion('erroresTema', tema.id));
+    assert.ok(ctx.sesion.cola.every(({ unidadId }) => unidadId === tema.id));
+  });
+});
+```
+
+```js
+describe('Nota estimada del supuesto con los criterios del tribunal', () => {
+  test('todo bien da 50 y técnica a medias con criterios bien da 35', () => {
+    reiniciar();
+    crearCaso('sp-ayudas/a', 'resolver');
+    ctx.caso.ap.pasos.forEach((_, i) => { ctx.caso.evaluacion[i] = NOTA.bien; });
+    Object.assign(ctx.caso.criterios, { analisis: NOTA.bien, sistematica: NOTA.bien, expresion: NOTA.bien });
+    assert.equal(notaEstimada(), 50);
+    ctx.caso.ap.pasos.forEach((_, i) => { ctx.caso.evaluacion[i] = NOTA.medias; });
+    assert.equal(notaEstimada(), 35);
+  });
+});
+```
+
+```js
+describe('Pantallas nuevas', () => {
+  test('temas, simulacro y progreso tienen un único h1 y se dibujan sin errores', () => {
+    reiniciar();
+    for (const p of ['temas', 'simulacro', 'progreso']) {
+      ctx.vista = { pantalla: p };
+      assert.equal((pantallas[p]().match(/<h1[\s>]/g) || []).length, 1, p);
+    }
+    crearSimulacro('corto');
+    ctx.vista = { pantalla: 'simulacro' };
+    assert.match(pantallas.simulacro(), /data-accion="sim-marcar" data-valor="blanco"/);
+    corregir();
+    assert.match(pantallas.simulacro(), /celebracion/);
+  });
+
+  test('los archivos de exámenes del INAP no están en el repositorio', () => {
+    const nombres = fs.readdirSync(new URL('../preguntas/', import.meta.url));
+    assert.ok(nombres.every((n) => !/examen-gsi|oficiales/.test(n)));
   });
 });
 ```
@@ -1092,6 +1254,23 @@ for (const [nombre, ajustes] of Object.entries(COMBINACIONES)) {
       await revisar(page, 'celebración');
     });
 
+    test('temas, progreso y simulacro', async ({ page }) => {
+      await page.click('[data-accion=ir][data-valor=temas]');
+      await revisar(page, 'lista de temas');
+      await page.click('nav [data-valor=inicio]');
+      await page.click('[data-accion=abrir-progreso]');
+      await revisar(page, 'progreso');
+      await page.click('nav [data-valor=inicio]');
+      await page.click('[data-accion=abrir-simulacro]');
+      await revisar(page, 'elegir simulacro');
+      await page.click('[data-accion=simulacro-corto]');
+      await page.click('[data-accion=sim-marcar][data-valor="1"]');
+      await revisar(page, 'simulacro con respuesta marcada');
+      await page.click('[data-accion=sim-terminar]');
+      await page.click('[data-accion=sim-terminar]');
+      await revisar(page, 'resultado del simulacro');
+    });
+
     test('prueba escrita: lista y los 4 niveles', async ({ page }) => {
       await page.click('[data-accion=prueba-escrita]');
       await revisar(page, 'lista de supuestos');
@@ -1108,6 +1287,8 @@ for (const [nombre, ajustes] of Object.entries(COMBINACIONES)) {
       await page.click('[data-accion=caso-comparar]');
       await revisar(page, 'resolver comparando');
       for (const b of await page.locator('[data-accion=caso-nota][data-valor$="|2"]').all()) await b.click();
+      for (const c of ['analisis', 'sistematica', 'expresion']) await page.click(`[data-accion=caso-criterio][data-valor="${c}|2"]`);
+      await revisar(page, 'criterios del tribunal');
       await page.click('[data-accion=caso-terminar]');
       await revisar(page, 'fin del apartado');
     });
@@ -1387,6 +1568,47 @@ test.describe('Prueba escrita', () => {
 ```
 
 ```js
+test.describe('Simulacro, temas y progreso', () => {
+  test('un simulacro corto se corrige con la penalización y queda en el progreso', async ({ page }) => {
+    const { errores } = vigilar(page);
+    await page.goto('/');
+    await page.click('[data-accion=abrir-simulacro]');
+    await page.click('[data-accion=simulacro-corto]');
+    const q = await page.evaluate(() => __fidget.ctx.sim.cola[0].q);
+    await page.click(`[data-accion=sim-marcar][data-valor="${q.correcta}"]`);
+    await page.click('[data-accion=sim-ir][data-valor="1"]');
+    const q2 = await page.evaluate(() => __fidget.ctx.sim.cola[1].q);
+    await page.click(`[data-accion=sim-marcar][data-valor="${(q2.correcta + 1) % 4}"]`);
+    await page.click('[data-accion=sim-terminar]');
+    await expect(page.locator('.panel [role=status]')).toContainText('Toca otra vez');
+    await page.click('[data-accion=sim-terminar]');
+    await expect(page.locator('.nota-grande')).toContainText('1,33 / 50');
+    await page.click('[data-accion=salir-simulacro]');
+    await page.click('[data-accion=abrir-progreso]');
+    await expect(page.locator('main, #app')).toContainText('1,33 / 50');
+    expect(errores).toEqual([]);
+  });
+
+  test('elegir un tema desde la lista ordenada lo pone en el inicio', async ({ page }) => {
+    await page.goto('/');
+    await page.click('[data-accion=ir][data-valor=temas]');
+    await expect(page.locator('h2.seccion').first()).toContainText('Bloque I');
+    await page.locator('[data-accion=elegir-unidad]', { hasText: 'IV.8' }).click();
+    await expect(page.locator('.unidad')).toContainText('IV.8 · Redes locales');
+  });
+
+  test('se pueden subir varios archivos a la vez', async ({ page }) => {
+    await page.goto('/');
+    await page.click('nav [data-valor=subir]');
+    const f = (n, t) => { const p = path.join(os.tmpdir(), n); fs.writeFileSync(p, t); return p; };
+    const tema = (n) => JSON.stringify({ meta: { nombre: `Tema ${n}` }, preguntas: [{ tipo: 'tarjeta', pregunta: '¿Hola?', respuesta: 'Hola' }] });
+    await page.setInputFiles('#archivo', [f('uno.json', tema(1)), f('dos.json', tema(2))]);
+    await expect(page.locator('[role=status]').first()).toContainText('2 temas añadidos');
+  });
+});
+```
+
+```js
 test.describe('Subir contenido', () => {
   const temporal = (nombre, texto) => { const f = path.join(os.tmpdir(), nombre); fs.writeFileSync(f, texto); return f; };
 
@@ -1560,7 +1782,7 @@ export default defineConfig({
   "scripts": {
     "start": "node tests/servidor.js",
     "preparar": "node scripts/lista-offline.js",
-    "test": "node --test tests/unitarios.test.js tests/seguridad.test.js tests/lenguaje.test.js tests/arquitectura.test.js tests/supuestos.test.js",
+    "test": "node --test tests/unitarios.test.js tests/seguridad.test.js tests/lenguaje.test.js tests/arquitectura.test.js tests/supuestos.test.js tests/estudio.test.js",
     "test:e2e": "playwright test",
     "test:todo": "npm test && npm run test:e2e"
   },
@@ -2345,6 +2567,31 @@ textarea.texto:focus { border-color: var(--boton); }
   .nivel-actual, .orden-bien, .notas .boton[aria-pressed="true"] { border: 4px solid Highlight; }
   .orden-mal { border: 4px dashed ButtonText; }
 }
+
+.accion-simulacro { background: var(--lavanda); color: var(--lavanda-texto); }
+.accion-progreso { background: var(--menta); color: var(--menta-texto); }
+.lista-temas { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+.fila-tema {
+  width: 100%; min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  background: var(--blanco); border: 1px solid var(--linea); border-radius: var(--radio); padding: 10px 14px;
+  font: inherit; color: var(--texto); text-align: left;
+}
+.fila-tema > span { min-width: 0; overflow-wrap: anywhere; }
+.fila-tema strong { display: block; }
+.fila-tema svg { width: 20px; height: 20px; flex: none; color: var(--boton-oscuro); }
+.fila-tema-actual { border: 2px solid var(--boton); }
+.fila-estatica { cursor: default; }
+.boton-ajustado { width: auto; flex: none; padding: 0 16px; margin-top: 0; }
+.opcion-elegida { border-color: var(--boton); background: var(--lavanda); color: var(--lavanda-texto); font-weight: 800; }
+.nota-grande { font-size: 2.25rem; font-weight: 800; margin: 4px 0; color: var(--lavanda-texto); }
+.nota-grande-caso { font-weight: 800; margin: 12px 0 0; color: var(--lavanda-texto); }
+.tarjeta-bloque { margin-top: 8px; display: grid; gap: 6px; }
+.barra-fina { height: 10px; margin: 0; }
+.criterios { margin-top: 14px; }
+@media (forced-colors: active) {
+  .fila-tema, .opcion-elegida { border: 2px solid ButtonText; }
+  .fila-tema-actual, .opcion-elegida { border: 4px solid Highlight; }
+}
 ```
 
 ### Configuración y textos
@@ -2371,7 +2618,26 @@ export const CONFIG = {
   minutosSupuesto: 10,
   xpSupuesto: 10,
   xpPaso: 2,
+  preguntasSimulacro: 100,
+  minutosSimulacro: 100,
+  preguntasSimulacroCorto: 25,
+  minutosSimulacroCorto: 25,
+  penalizacionError: 1 / 3,
+  notaMaxima: 50,
+  notaAprobado: 25,
+  minimoParaEstadistica: 5,
 };
+```
+
+Los bloques del temario en orden de prioridad de estudio: primero la ley (Bloque I), luego sistemas (IV), desarrollo (III) y tecnología básica (II). Cambiar el orden aquí cambia el orden de la lista de temas.
+
+```js
+export const BLOQUES = [
+  { id: 'I', titulo: 'Organización del Estado y Administración electrónica' },
+  { id: 'IV', titulo: 'Sistemas y comunicaciones' },
+  { id: 'III', titulo: 'Desarrollo de sistemas' },
+  { id: 'II', titulo: 'Tecnología básica' },
+];
 ```
 
 Valores por defecto de la pantalla Ajustes. Para añadir un ajuste nuevo:
@@ -2402,6 +2668,7 @@ export const VERSION_DATOS = 2;
 
 ```js
 import { CONFIG } from './config.js';
+import { TE } from './textos-estudio.js';
 import { TS } from './textos-supuestos.js';
 import { plural } from './utilidades.js';
 ```
@@ -2433,8 +2700,6 @@ export const T = {
     faltaXP: (n) => `Te faltan ${n} XP: una lección corta`,
     bloque: (b, hechas, total) => `BLOQUE ${b} · ${hechas}/${total} LECCIONES`,
     aprendido: 'aprendido',
-    cambiarTema: 'Cambiar de tema',
-    cerrar: 'Cerrar',
     temaCompletado: '¡Tema completado! Repite cualquier lección o sube un tema nuevo.',
     leccionHecha: (n) => `Lección ${n} completada. Repetir`,
     empezarLeccion: (n) => `Empezar lección ${n}`,
@@ -2452,7 +2717,7 @@ export const T = {
   },
 
   leccion: {
-    titulo: { leccion: (n) => `Lección ${n}`, errores: 'Practicar errores', repaso: 'Repaso de hoy', una: 'Solo 1 pregunta' },
+    titulo: { leccion: (n) => `Lección ${n}`, errores: 'Practicar errores', erroresTema: 'Practicar fallos del tema', repaso: 'Repaso de hoy', una: 'Solo 1 pregunta' },
     contexto: (titulo, i, total, tema) => `${titulo} · ${i} de ${total} · ${tema}`,
     salir: 'Salir de la lección',
     escuchar: 'Escuchar la pregunta',
@@ -2501,7 +2766,7 @@ export const T = {
   subir: {
     titulo: 'Añadir contenido',
     elegir: 'Elegir archivo',
-    formatos: '.json o .csv',
+    formatos: '.json o .csv · puedes elegir varios a la vez',
     noLeido: 'No he podido leer el archivo:',
     masErrores: (n) => `…y ${plural(n, 'error más', 'errores más')}.`,
     detectado: 'Archivo detectado',
@@ -2553,6 +2818,7 @@ export const T = {
   },
 
   supuestos: TS,
+  ...TE,
 
   escuchar: {
     titulo: 'Modo escuchar',
@@ -2662,6 +2928,111 @@ export const TS = {
 };
 ```
 
+#### `js/textos-estudio.js`
+
+```js
+import { CONFIG } from './config.js';
+import { plural } from './utilidades.js';
+```
+
+Textos de la lista de temas, el simulacro, el progreso y los criterios del tribunal. Los criterios resumen lo que publicó la Comisión Permanente de Selección sobre qué valora en análisis, sistemática y expresión escrita.
+
+```js
+export const TE = {
+  temas: {
+    titulo: 'Tus temas',
+    abrir: 'Ver todos los temas',
+    intro: 'Ordenados para estudiar de arriba abajo: primero la ley (Bloque I), luego sistemas y comunicaciones (IV), desarrollo (III) y tecnología básica (II). Los exámenes, del más reciente al más antiguo.',
+    bloque: (id, nombre) => `Bloque ${id} · ${nombre}`,
+    examenes: 'Exámenes oficiales · por año',
+    otros: 'Otros temas',
+    fila: (n, pct) => `${plural(n, 'pregunta', 'preguntas')} · ${pct}% aprendido`,
+    actual: '(tema actual)',
+  },
+
+  subirVarios: {
+    resumen: (n) => `${plural(n, 'tema añadido', 'temas añadidos')}.`,
+    conErrores: (archivo) => `No se ha podido leer ${archivo}:`,
+  },
+
+  simulacro: {
+    accion: 'Simulacro de examen',
+    accionSub: `Como el real: ${CONFIG.preguntasSimulacro} preguntas y penalización`,
+    titulo: 'Simulacro de examen',
+    intro: `Preguntas mezcladas de todos tus temas y exámenes. Cada error resta un tercio de un acierto y las preguntas en blanco no restan. Para aprobar hacen falta ${CONFIG.notaAprobado} de ${CONFIG.notaMaxima}.`,
+    consejo: 'Con 4 opciones, contestar al azar no suma nada de media. Si puedes descartar al menos una opción, sí compensa arriesgar.',
+    completo: `Completo · ${CONFIG.preguntasSimulacro} preguntas en ${CONFIG.minutosSimulacro} min`,
+    completoSub: 'Igual que el examen de 2026',
+    corto: `Corto · ${CONFIG.preguntasSimulacroCorto} preguntas en ${CONFIG.minutosSimulacroCorto} min`,
+    cortoSub: 'Para el bus o un día difícil',
+    pocas: (n) => `Solo hay ${plural(n, 'pregunta de test', 'preguntas de test')} en tus temas: el simulacro usará todas.`,
+    sinPreguntas: 'Todavía no hay preguntas de test. Sube un tema o un examen para hacer simulacros.',
+    contexto: (i, total) => `Pregunta ${i} de ${total}`,
+    salir: 'Salir del simulacro',
+    temporizador: (min) => `Temporizador de ${min} minutos. Toca para girar la espiral`,
+    enBlanco: 'Dejar en blanco',
+    enBlancoMarcada: 'En blanco ✓',
+    anterior: 'Anterior',
+    siguiente: 'Siguiente',
+    terminar: 'Terminar y corregir',
+    confirmar: (n) => `Te quedan ${plural(n, 'pregunta sin mirar', 'preguntas sin mirar')}. Toca otra vez para corregir.`,
+    confirmarListo: 'Toca otra vez para corregir.',
+    respondidas: (r, total) => `${r} de ${total} respondidas`,
+    finTiempo: 'Se ha acabado el tiempo del examen real. Puedes seguir, pero en el examen ya no contaría.',
+    resultado: 'Tu resultado',
+    nota: (n) => `${n} / ${CONFIG.notaMaxima}`,
+    aprobado: 'Por encima del 25: ¡aprobarías el primer ejercicio!',
+    noAprobado: (falta) => `Te faltan ${falta} puntos para el 25. Repasa los fallos y vuelve a probar otro día.`,
+    aciertos: 'Aciertos',
+    fallos: 'Fallos',
+    blancos: 'En blanco',
+    neta: (n) => `Puntuación directa: ${n} (aciertos − fallos ÷ 3)`,
+    porTema: 'Por bloque',
+    filaTema: (a, total) => `${a} de ${total} bien`,
+    revisar: 'Revisar los fallos',
+    laCorrecta: (letra, texto) => `Correcta: ${letra} · ${texto}`,
+    tuRespuesta: (letra) => `Tu respuesta: ${letra}`,
+    practicar: 'Practicar los fallos',
+    volver: 'Volver al inicio',
+    anuncioFin: (nota) => `Simulacro corregido. Nota: ${nota} de ${CONFIG.notaMaxima}.`,
+    elegida: '(elegida)',
+  },
+
+  progreso: {
+    accion: 'Tu progreso',
+    accionSub: 'Qué temas te cuestan más',
+    titulo: 'Tu progreso',
+    flojos: 'Para repasar primero',
+    flojosIntro: `Temas con más fallos pendientes (cuenta a partir de ${CONFIG.minimoParaEstadistica} preguntas respondidas).`,
+    sinDatos: 'Todavía no hay suficientes respuestas. Haz unas lecciones y aquí verás qué temas te cuestan más.',
+    fila: (vistas, total, fallos) => `${vistas} de ${total} vistas · ${plural(fallos, 'fallo pendiente', 'fallos pendientes')}`,
+    practicar: (nombre) => `Practicar fallos de ${nombre}`,
+    practicarCorto: 'Practicar',
+    simulacros: 'Tus simulacros',
+    sinSimulacros: 'Aún no has hecho ningún simulacro.',
+    filaSimulacro: (fecha, nota, n) => `${fecha} · ${nota} / ${CONFIG.notaMaxima} · ${n} preguntas`,
+    supuestos: 'Prueba escrita: nota estimada',
+    sinSupuestos: 'Cuando termines un apartado en el nivel Resolver, verás aquí su nota estimada.',
+    filaSupuesto: (titulo, letra, nota) => `${titulo} · apartado ${letra}: ${nota} / ${CONFIG.notaMaxima}`,
+    porBloque: 'Por bloque',
+  },
+
+  criterios: {
+    titulo: 'Los otros 20 puntos del tribunal',
+    intro: 'Además de la parte técnica (30 puntos), el tribunal valora en conjunto estos tres criterios. Marca cómo te ha salido:',
+    analisis: 'Capacidad de análisis (10 puntos)',
+    analisisAyuda: 'He usado los datos del enunciado, he planteado alternativas y he justificado la que elijo.',
+    sistematica: 'Sistemática (5 puntos)',
+    sistematicaAyuda: 'La respuesta sigue un orden lógico, está completa y es coherente.',
+    expresion: 'Expresión escrita (5 puntos)',
+    expresionAyuda: 'Frases claras y bien construidas, sin faltas de ortografía ni abreviaturas raras.',
+    si: 'Sí', medias: 'A medias', no: 'No',
+    nota: (n) => `Nota estimada de este apartado: ${n} / ${CONFIG.notaMaxima}`,
+    falta: 'Marca también los tres criterios para terminar.',
+  },
+};
+```
+
 ### Datos
 
 #### `js/estado.js`
@@ -2688,6 +3059,7 @@ export const ctx = {
   // Lista de supuestos de todos los temas y la sesión de supuesto abierta.
   supuestos: [],
   caso: null,
+  sim: null,
   almacen: null,
 };
 ```
@@ -2696,7 +3068,7 @@ export const ctx = {
 export function estadoInicial() {
   return {
     version: VERSION_DATOS,
-    importadas: [], hechas: {}, tarjetas: {}, errores: [], xp: 0, dias: {}, supuestos: {},
+    importadas: [], hechas: {}, tarjetas: {}, errores: [], xp: 0, dias: {}, supuestos: {}, simulacros: [],
     unidadActiva: null, ajustes: { ...AJUSTES_INICIALES },
   };
 }
@@ -2835,6 +3207,7 @@ export function calcularRacha(hoy = new Date()) {
 ```js
 import { CONFIG } from './config.js';
 import { ctx } from './estado.js';
+import { gruposDeTemas } from './organizacion.js';
 ```
 
 Todo lo que se pregunta sobre los temas y sus preguntas. Las pantallas leen de aquí en vez de recorrer los datos ellas mismas: si mañana cambia cómo se guardan, solo se toca este archivo.
@@ -2842,7 +3215,9 @@ Todo lo que se pregunta sobre los temas y sus preguntas. Las pantallas leen de a
 ```js
 export function montarUnidades() {
   // Un tema que solo trae supuestos no sale en el camino de lecciones.
-  ctx.unidades = [...ctx.incluidas, ...ctx.estado.importadas].filter((u) => u.preguntas.length > 0);
+  // Los temas quedan ordenados por prioridad de estudio y los exámenes por año (organizacion.js).
+  const conPreguntas = [...ctx.incluidas, ...ctx.estado.importadas].filter((u) => u.preguntas.length > 0);
+  ctx.unidades = gruposDeTemas(conPreguntas).flatMap((g) => g.unidades);
 }
 ```
 
@@ -2931,6 +3306,7 @@ const COLAS = {
     return leccionesDe(unidad)[Number(valor)].map((q) => ({ unidadId: unidad.id, q }));
   },
   errores: () => preguntasConError().slice(0, CONFIG.maxErroresPorRonda),
+  erroresTema: (valor) => preguntasConError().filter(({ unidadId }) => unidadId === valor).slice(0, CONFIG.maxErroresPorRonda),
   repaso: () => pendientesDeRepaso().slice(0, CONFIG.preguntasPorLeccion),
   // "Solo 1 pregunta": lo más útil primero (repaso o error) y, si no hay, una nueva.
   una: () => {
@@ -3253,6 +3629,8 @@ Las tres respuestas de la autoevaluación: lo tengo, a medias, me faltó.
 
 ```js
 export const NOTA = { bien: 2, medias: 1, falta: 0 };
+export const CRITERIOS = { analisis: 10, sistematica: 5, expresion: 5 };
+const PUNTOS_TECNICA = 30;
 ```
 
 Junta los supuestos de todos los temas (incluidos y subidos) en una lista. Se guarda de qué tema viene cada uno, por si hace falta.
@@ -3361,7 +3739,7 @@ export function crearCaso(k, nivel = nivelSiguiente(k), azar = Math.random) {
     paso: 0, porqueVisto: false,
     orden: desordenar(n, azar), comprobado: false, intentosOrden: 0, ordenVisto: false,
     ocultos: nombre === 'completar' ? ocultosPara(n, progresoDe(k).completados) : [],
-    escrito: {}, evaluacion: {}, comparando: false, terminado: null,
+    escrito: {}, evaluacion: {}, criterios: {}, comparando: false, terminado: null,
     inicio: Date.now(), avisado: false,
     minutos: nombre === 'resolver' ? (fila.sup.minutos || CONFIG.minutosSupuesto) : CONFIG.minutosSesion,
   };
@@ -3398,7 +3776,18 @@ En Completar solo se evalúan los pasos que escribiste; en Resolver, todos.
 
 ```js
 export const pasosAEvaluar = () => (ctx.caso.nivel === 'completar' ? ctx.caso.ocultos : ctx.caso.ap.pasos.map((_, i) => i));
-export const todoEvaluado = () => pasosAEvaluar().every((i) => ctx.caso.evaluacion[i] !== undefined);
+export const pasosEvaluados = () => pasosAEvaluar().every((i) => ctx.caso.evaluacion[i] !== undefined);
+export const criteriosMarcados = () => Object.keys(CRITERIOS).every((k) => ctx.caso.criterios[k] !== undefined);
+export const todoEvaluado = () => pasosEvaluados() && (ctx.caso.nivel !== 'resolver' || criteriosMarcados());
+```
+
+```js
+export function notaEstimada(c = ctx.caso) {
+  const pasos = c.ap.pasos.map((_, i) => c.evaluacion[i] ?? 0);
+  const tecnica = (pasos.reduce((a, b) => a + b, 0) / (2 * pasos.length)) * PUNTOS_TECNICA;
+  const resto = Object.entries(CRITERIOS).reduce((a, [k, peso]) => a + ((c.criterios[k] ?? 0) / 2) * peso, 0);
+  return Math.round((tecnica + resto) * 10) / 10;
+}
 ```
 
 Suma XP y cuenta los pasos trabajados para la meta y la racha del día.
@@ -3437,6 +3826,7 @@ export function terminarCaso() {
     if (c.nivel === 'resolver') {
       p.nivel = NIVELES.length;
       p.tarjeta = siguienteTarjeta(p.tarjeta, faltan.length === 0);
+      p.notaEstimada = notaEstimada(c);
     }
   }
   const total = c.nivel === 'completar' ? c.ocultos.length : n;
@@ -3444,8 +3834,254 @@ export function terminarCaso() {
   sumarXP(xp, total);
   ctx.estado.supuestos[c.clave] = p;
   guardar();
-  c.terminado = { xp, aciertos, total, faltan: p.faltan.length };
+  c.terminado = { xp, aciertos, total, faltan: p.faltan.length, nota: c.nivel === 'resolver' ? p.notaEstimada : null };
   return c.terminado;
+}
+```
+
+#### `js/organizacion.js`
+
+```js
+import { BLOQUES } from './config.js';
+import { ctx } from './estado.js';
+```
+
+Ordena los temas para estudiar de arriba abajo: el temario por bloques en el orden de BLOQUES (config.js) y, dentro de cada bloque, por número de tema; los exámenes oficiales del más reciente al más antiguo, ingreso libre antes que promoción interna.
+
+```js
+const posBloque = (b) => {
+  const i = BLOQUES.findIndex((x) => x.id === b);
+  return i === -1 ? BLOQUES.length : i;
+};
+```
+
+Cada archivo dice su grupo en meta.grupo: temario, examen o supuestos.
+
+```js
+const grupoDe = (u) => u.meta.grupo || (u.meta.anio ? 'examen' : 'temario');
+```
+
+Devuelve los grupos con su título y sus temas, listos para dibujar la lista.
+
+```js
+export function gruposDeTemas(unidades = ctx.unidades) {
+  const temario = unidades.filter((u) => grupoDe(u) === 'temario' && u.meta.bloque);
+  const examenes = unidades.filter((u) => grupoDe(u) === 'examen');
+  const otros = unidades.filter((u) => !temario.includes(u) && !examenes.includes(u));
+  const grupos = BLOQUES.map((b) => ({
+    tipo: 'bloque', bloque: b.id, nombre: b.titulo,
+    unidades: temario.filter((u) => u.meta.bloque === b.id).sort((a, c) => (a.meta.tema || 0) - (c.meta.tema || 0)),
+  })).filter((g) => g.unidades.length);
+  const sinBloque = temario.filter((u) => posBloque(u.meta.bloque) === BLOQUES.length);
+  if (examenes.length) {
+    grupos.push({
+      tipo: 'examenes',
+      unidades: examenes.sort((a, c) => (c.meta.anio || 0) - (a.meta.anio || 0) || String(a.meta.turno).localeCompare(String(c.meta.turno))),
+    });
+  }
+  if (otros.length || sinBloque.length) grupos.push({ tipo: 'otros', unidades: [...sinBloque, ...otros] });
+  return grupos;
+}
+export const unidadesOrdenadas = () => gruposDeTemas().flatMap((g) => g.unidades);
+```
+
+#### `js/simulacro.js`
+
+```js
+import { CONFIG } from './config.js';
+import { ctx, diaDeHoy, guardar } from './estado.js';
+import { siguienteTarjeta } from './repaso.js';
+import { todasLasPreguntas } from './temas.js';
+import { fecha } from './utilidades.js';
+```
+
+Simulacro de examen: preguntas de test mezcladas de todos los temas, sin corrección inmediata, con temporizador y con la misma nota que el examen real.
+
+```js
+export const preguntasDeTest = () => todasLasPreguntas().filter(({ q }) => q.tipo === 'test');
+```
+
+Baraja (Fisher-Yates) y se queda con las primeras n.
+
+```js
+function muestra(lista, n, azar) {
+  const copia = [...lista];
+  for (let i = copia.length - 1; i > 0; i--) {
+    const j = Math.floor(azar() * (i + 1));
+    [copia[i], copia[j]] = [copia[j], copia[i]];
+  }
+  return copia.slice(0, n);
+}
+```
+
+Completo: 100 preguntas en 100 minutos, como el examen de 2026. Corto: 25 en 25.
+
+```js
+export function crearSimulacro(tipo = 'completo', azar = Math.random) {
+  const corto = tipo === 'corto';
+  const cola = muestra(preguntasDeTest(), corto ? CONFIG.preguntasSimulacroCorto : CONFIG.preguntasSimulacro, azar);
+  if (!cola.length) return false;
+  ctx.sim = {
+    tipo, cola, respuestas: cola.map(() => null), indice: 0,
+    inicio: Date.now(), avisado: false, confirmar: false, resultado: null,
+    minutos: corto ? CONFIG.minutosSimulacroCorto : CONFIG.minutosSimulacro,
+  };
+  return true;
+}
+```
+
+Cada respuesta es la posición de la opción, 'blanco' o null (sin mirar). Tocar otra vez la misma opción la desmarca.
+
+```js
+export function marcar(opcion) {
+  const s = ctx.sim;
+  s.respuestas[s.indice] = s.respuestas[s.indice] === opcion ? null : opcion;
+  s.confirmar = false;
+}
+```
+
+```js
+export function irA(indice) {
+  const s = ctx.sim;
+  s.indice = Math.max(0, Math.min(s.cola.length - 1, indice));
+  s.confirmar = false;
+}
+export const respondidas = () => ctx.sim.respuestas.filter((r) => r !== null && r !== 'blanco').length;
+```
+
+La fórmula del primer ejercicio: aciertos − fallos/3, pasado a una nota sobre 50.
+
+```js
+export const notaDe = (aciertos, fallos, total) => {
+  const neta = aciertos - fallos * CONFIG.penalizacionError;
+  return { neta: Math.round(neta * 100) / 100, nota: Math.round(Math.max(0, neta) / total * CONFIG.notaMaxima * 100) / 100 };
+};
+```
+
+Corrige, actualiza el repaso espaciado y la lista de fallos, suma XP y guarda el resultado en el historial (los 30 últimos).
+
+```js
+export function corregir() {
+  const { estado, sim } = ctx;
+  let aciertos = 0, fallos = 0, blancos = 0;
+  const porUnidad = {};
+  sim.cola.forEach(({ unidadId, q }, i) => {
+    const r = sim.respuestas[i];
+    const fila = (porUnidad[unidadId] ||= { aciertos: 0, total: 0 });
+    fila.total++;
+    if (r === null || r === 'blanco') { blancos++; return; }
+    const bien = r === q.correcta;
+    estado.tarjetas[q.id] = siguienteTarjeta(estado.tarjetas[q.id], bien);
+    if (bien) {
+      aciertos++; fila.aciertos++;
+      estado.errores = estado.errores.filter((id) => id !== q.id);
+    } else {
+      fallos++;
+      if (!estado.errores.includes(q.id)) estado.errores.push(q.id);
+    }
+  });
+  const total = sim.cola.length;
+  const { neta, nota } = notaDe(aciertos, fallos, total);
+  const xp = CONFIG.xpLeccion + aciertos * CONFIG.xpFallo;
+  const dia = diaDeHoy();
+  dia.preguntas += aciertos + fallos; dia.xp += xp; estado.xp += xp;
+  estado.simulacros = [...estado.simulacros, { fecha: fecha(), total, aciertos, fallos, blancos, nota }].slice(-30);
+  guardar();
+  sim.resultado = { total, aciertos, fallos, blancos, neta, nota, xp, porUnidad, aprobado: nota >= CONFIG.notaAprobado };
+  return sim.resultado;
+}
+```
+
+#### `js/progreso.js`
+
+```js
+import { CONFIG } from './config.js';
+import { ctx } from './estado.js';
+import { gruposDeTemas } from './organizacion.js';
+import { aprendido } from './temas.js';
+```
+
+Datos para la pantalla Progreso, calculados con lo que ya se guarda: qué preguntas has visto (tarjetas) y cuáles tienes falladas (errores).
+
+```js
+export function estadisticaDe(unidad) {
+  const { tarjetas, errores } = ctx.estado;
+  const vistas = unidad.preguntas.filter((q) => tarjetas[q.id]).length;
+  const fallos = unidad.preguntas.filter((q) => errores.includes(q.id)).length;
+  return { unidad, total: unidad.preguntas.length, vistas, fallos, aprendido: aprendido(unidad), tasaFallo: vistas ? fallos / vistas : 0 };
+}
+export const estadisticasPorGrupo = () =>
+  gruposDeTemas().map((g) => ({ ...g, filas: g.unidades.map(estadisticaDe) }));
+```
+
+Los temas con más proporción de fallos, solo si ya has respondido al menos unas cuantas preguntas (para no sacar conclusiones con dos respuestas).
+
+```js
+export function temasFlojos(cuantos = 3) {
+  return ctx.unidades.map(estadisticaDe)
+    .filter((e) => e.vistas >= CONFIG.minimoParaEstadistica && e.fallos > 0)
+    .sort((a, b) => b.tasaFallo - a.tasaFallo || b.fallos - a.fallos)
+    .slice(0, cuantos);
+}
+export const ultimosSimulacros = (n = 5) => [...ctx.estado.simulacros].slice(-n).reverse();
+```
+
+```js
+export function notasDeSupuestos() {
+  return ctx.supuestos.flatMap((sup) => sup.apartados.map((ap) => ({ sup, ap, p: ctx.estado.supuestos[`${sup.id}/${ap.id}`] })))
+    .filter(({ p }) => p && typeof p.notaEstimada === 'number');
+}
+```
+
+#### `js/subir-varios.js`
+
+```js
+import { ctx, guardar } from './estado.js';
+import { procesar } from './importar.js';
+import { montarSupuestos } from './supuestos.js';
+import { montarUnidades } from './temas.js';
+```
+
+Subir varios archivos a la vez (por ejemplo, todos los exámenes) sin tener que confirmar uno a uno. Los que fallan se explican y los demás se añaden.
+
+```js
+export function anadirUnidad(u) {
+  u.id = u.id.startsWith('subida-') ? u.id : `subida-${u.id}`;
+  ctx.estado.importadas = [...ctx.estado.importadas.filter((x) => x.id !== u.id), u];
+  return u;
+}
+```
+
+FileReader con promesa, para leer todos los archivos a la vez.
+
+```js
+const leerTexto = (archivo) => new Promise((ok, mal) => {
+  const lector = new FileReader();
+  lector.onload = () => ok(String(lector.result));
+  lector.onerror = () => mal(lector.error);
+  lector.readAsText(archivo, 'utf-8');
+});
+```
+
+```js
+export function importarTextos(lista) {
+  const anadidos = [], errores = [];
+  for (const { texto, nombre } of lista) {
+    const r = procesar(texto, nombre);
+    if (r.unidad) anadidos.push(anadirUnidad(r.unidad).meta.nombre);
+    else errores.push({ archivo: nombre, errores: r.errores });
+  }
+  guardar();
+  montarUnidades();
+  montarSupuestos();
+  return { anadidos, errores };
+}
+```
+
+```js
+export async function importarArchivos(archivos) {
+  const lista = await Promise.all([...archivos].map(async (a) => ({ texto: await leerTexto(a), nombre: a.name })));
+  return importarTextos(lista);
 }
 ```
 
@@ -3541,6 +4177,8 @@ export const ICONO = {
   arriba: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>',
   abajo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
   lapiz: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg>',
+  reloj: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>',
+  grafica: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
   rayo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg>',
 };
 ```
@@ -3585,6 +4223,9 @@ import { inicio } from './inicio.js';
 import { leccion } from './leccion.js';
 import { subir } from './subir.js';
 import { supuestos } from './supuestos.js';
+import { progreso } from './progreso.js';
+import { simulacro } from './simulacro.js';
+import { temas } from './temas.js';
 ```
 
 El registro de pantallas. Cada una es una función que devuelve HTML a partir de ctx. Para añadir una pantalla nueva: crea su archivo en esta carpeta, impórtala aquí y añádela a la lista. render() la encontrará sola.
@@ -3600,6 +4241,9 @@ export const pantallas = {
   escuchar,
   supuestos,
   caso,
+  temas,
+  simulacro,
+  progreso,
 };
 ```
 
@@ -3675,7 +4319,7 @@ function nodo(grupo, i, hechas, actual) {
 
 ```js
 export function inicio() {
-  const { estado, vista, unidades } = ctx;
+  const { estado, unidades } = ctx;
   const unidad = unidadActiva();
   if (!unidad) return `<div class="pantalla">${cuerpoSubir()}</div>`;
   const racha = calcularRacha();
@@ -3687,10 +4331,6 @@ export function inicio() {
   const hechoHoy = Math.min(dia.xp, meta);
   const errores = preguntasConError().length;
   const repaso = pendientesDeRepaso().length;
-
-  const elegirTema = vista.elegirUnidad
-    ? `<div class="pildoras">${unidades.map((u) => `<button class="pildora" data-accion="elegir-unidad" data-valor="${esc(u.id)}">${esc(u.meta.nombre)}</button>`).join('')}</div>`
-    : '';
 
   return `<div class="pantalla inicio">
     <section class="zona-estado" aria-label="${T.inicio.zonaProgreso}">
@@ -3717,8 +4357,7 @@ export function inicio() {
         <div><small>${T.inicio.bloque(esc(unidad.meta.bloque || '—'), hechas.length, lecciones.length)}</small><strong>${esc(unidad.meta.nombre)}</strong></div>
         <div class="dominio">${aprendido(unidad)}%<br><span style="font-weight:600">${T.inicio.aprendido}</span></div>
       </div>
-      ${unidades.length > 1 ? `<button class="boton boton-secundario boton-pequeno" data-accion="cambiar-unidad" aria-expanded="${Boolean(vista.elegirUnidad)}">${vista.elegirUnidad ? T.inicio.cerrar : T.inicio.cambiarTema}</button>` : ''}
-      ${elegirTema}
+      ${unidades.length > 1 ? `<button class="boton boton-secundario boton-pequeno" data-accion="ir" data-valor="temas">${T.temas.abrir}</button>` : ''}
     </section>
 
     <section class="zona-camino" aria-label="${T.inicio.zonaCamino}">
@@ -3730,6 +4369,8 @@ export function inicio() {
     <section class="zona-acciones" aria-label="${T.inicio.zonaAtajos}">
       ${botonAccion('una', 'accion-una', 'rayo', T.inicio.una, T.inicio.unaSub)}
       ${ctx.supuestos.length ? botonAccion('prueba-escrita', 'accion-escrita', 'lapiz', T.supuestos.accion, T.supuestos.accionSub) : ''}
+      ${botonAccion('abrir-simulacro', 'accion-simulacro', 'reloj', T.simulacro.accion, T.simulacro.accionSub)}
+      ${botonAccion('abrir-progreso', 'accion-progreso', 'grafica', T.progreso.accion, T.progreso.accionSub)}
       ${repaso ? botonAccion('repaso', 'accion-repaso', 'repetir', T.inicio.repaso, T.inicio.repasoSub(repaso)) : ''}
       ${errores ? botonAccion('errores', 'accion-errores', 'repetir', T.inicio.errores, T.inicio.erroresSub(errores)) : ''}
     </section>
@@ -3905,6 +4546,17 @@ function resultado(p) {
 ```
 
 ```js
+function varios(r) {
+  if (!r) return '';
+  return `<div class="tarjeta" role="status" style="margin-top:12px">
+    <p class="dato" style="margin:0">${T.subirVarios.resumen(r.anadidos.length)}</p>
+    ${r.anadidos.length ? `<ul class="nota">${r.anadidos.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
+    ${r.errores.map((e) => `<div class="errores-lista"><strong>${esc(T.subirVarios.conErrores(e.archivo))}</strong><ul>${e.errores.slice(0, 3).map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}
+  </div>`;
+}
+```
+
+```js
 export function cuerpoSubir() {
   const { vista, estado } = ctx;
   const propias = estado.importadas;
@@ -3913,8 +4565,9 @@ export function cuerpoSubir() {
       <span class="circulo-icono">${icono('subir', 28)}</span>
       <strong>${T.subir.elegir}</strong><small>${T.subir.formatos}</small>
     </label>
-    <input type="file" id="archivo" accept=".json,.csv,.txt,application/json,text/csv" class="oculto-visual" data-cambio="archivo">
+    <input type="file" id="archivo" accept=".json,.csv,.txt,application/json,text/csv" class="oculto-visual" data-cambio="archivo" multiple>
     ${resultado(vista.importacion)}
+    ${varios(vista.varios)}
     <div class="consejo">${T.subir.consejo}</div>
     <a class="boton boton-secundario" href="preguntas/constitucion.json" download="ejemplo-fidget-study.json">${T.subir.ejemplo}</a>
 
@@ -4134,6 +4787,7 @@ function final(c) {
     <h1>${S.finTitulo}</h1>
     <p><strong>${S.finXP(r.xp)}</strong> · ${S.finAciertos(r.aciertos, r.total)}</p>
     <p>${r.faltan ? S.finFaltan(r.faltan) : S.finSinFaltas}</p>
+    ${r.nota !== null && r.nota !== undefined ? `<p><strong>${T.criterios.nota(r.nota.toLocaleString('es-ES'))}</strong></p>` : ''}
     <div class="espaciador"></div>
     <button class="boton" data-accion="caso-recomendado">${S.otroApartado}</button>
     <button class="boton boton-secundario" data-accion="ir" data-valor="supuestos">${S.volverLista}</button>
@@ -4174,7 +4828,7 @@ export function caso() {
 
 ```js
 import { icono } from '../dibujos.js';
-import { NOTA, pasosAEvaluar, todoEvaluado } from '../supuestos.js';
+import { CRITERIOS, NOTA, notaEstimada, pasosAEvaluar, pasosEvaluados, todoEvaluado } from '../supuestos.js';
 import { T } from '../textos.js';
 import { esc } from '../utilidades.js';
 ```
@@ -4265,13 +4919,32 @@ function botonesNota(c, i) {
 const escrito = (texto) => `<p class="escrito"><b>${S.loQueEscribiste}</b> ${texto ? esc(texto) : S.nada}</p>`;
 ```
 
+Nivel Resolver: los tres criterios que el tribunal valora juntos (20 puntos) y la nota estimada sobre 50.
+
+```js
+function criterios(c) {
+  if (!pasosEvaluados()) return '';
+  const C = T.criterios;
+  const grupo = (k) => {
+    const b = (v, etiqueta, clase) => `<button class="boton boton-pequeno ${clase}" data-accion="caso-criterio" data-valor="${k}|${v}" aria-pressed="${c.criterios[k] === v}">${etiqueta}</button>`;
+    return `<fieldset class="grupo-nota"><legend>${C[k]}</legend><span class="nota-pequena">${C[`${k}Ayuda`]}</span>
+      <div class="notas">${b(NOTA.bien, C.si, 'nota-bien')}${b(NOTA.medias, C.medias, 'nota-medias')}${b(NOTA.falta, C.no, 'nota-falta')}</div></fieldset>`;
+  };
+  const listos = Object.keys(CRITERIOS).every((k) => c.criterios[k] !== undefined);
+  return `<section class="tarjeta criterios" aria-labelledby="titulo-criterios"><h2 class="seccion" id="titulo-criterios">${C.titulo}</h2>
+    <p class="nota-pequena">${C.intro}</p>${Object.keys(CRITERIOS).map(grupo).join('')}
+    ${listos ? `<p class="nota-grande-caso" role="status">${C.nota(notaEstimada(c).toLocaleString('es-ES'))}</p>` : ''}</section>`;
+}
+```
+
 Terminar no se activa hasta marcar todos los puntos.
 
 ```js
 function panelComparar(c) {
   if (!c.comparando) return `<div class="panel panel-neutro"><button class="boton" data-accion="caso-comparar">${S.comparar}</button></div>`;
   const todoMarcado = todoEvaluado();
-  return `<div class="panel panel-neutro">${todoMarcado ? '' : `<p style="margin:0">${S.faltaEvaluar}</p>`}
+  const aviso = !pasosEvaluados() ? S.faltaEvaluar : T.criterios.falta;
+  return `<div class="panel panel-neutro">${todoMarcado ? '' : `<p style="margin:0">${aviso}</p>`}
     <button class="boton" data-accion="caso-terminar" ${todoMarcado ? '' : 'disabled'}>${S.terminar}</button></div>`;
 }
 ```
@@ -4306,7 +4979,7 @@ export function nivelResolver(c) {
   }
   const filas = pasosAEvaluar().map((i) => `<li class="paso">${pasoCompleto(c.ap.pasos[i], true)}${botonesNota(c, i)}</li>`).join('');
   return `${escrito(c.escrito.todo)}<p class="nota">${S.comparaAyuda}</p>
-    <p class="nota-pequena">${S.modelo}</p><ol class="pasos">${filas}</ol><div class="espaciador"></div>${panelComparar(c)}`;
+    <p class="nota-pequena">${S.modelo}</p><ol class="pasos">${filas}</ol>${criterios(c)}<div class="espaciador"></div>${panelComparar(c)}`;
 }
 ```
 
@@ -4314,6 +4987,259 @@ Registro: el nombre del nivel → la función que lo dibuja.
 
 ```js
 export const NIVEL_PANTALLA = { ver: nivelVer, ordenar: nivelOrdenar, completar: nivelCompletar, resolver: nivelResolver };
+```
+
+#### `js/pantallas/temas.js`
+
+```js
+import { ctx } from '../estado.js';
+import { ICONO } from '../dibujos.js';
+import { gruposDeTemas } from '../organizacion.js';
+import { aprendido, unidadActiva } from '../temas.js';
+import { T } from '../textos.js';
+import { esc } from '../utilidades.js';
+import { cabecera, espacioFinal, nav } from './componentes.js';
+```
+
+Pantalla «Tus temas»: todos los temas agrupados y ordenados (organizacion.js). Cada fila es un botón con el nombre visible, sin aria-label, para que el nombre accesible coincida con lo que se ve (WCAG 2.5.3).
+
+```js
+const titulo = (g) => (g.tipo === 'bloque' ? T.temas.bloque(g.bloque, g.nombre) : g.tipo === 'examenes' ? T.temas.examenes : T.temas.otros);
+```
+
+```js
+function fila(u, activa) {
+  const es = u.id === activa;
+  return `<li><button class="fila-tema${es ? ' fila-tema-actual' : ''}" data-accion="elegir-unidad" data-valor="${esc(u.id)}" ${es ? 'aria-current="true"' : ''}>
+    <span><strong>${esc(u.meta.nombre)}</strong><span class="nota-pequena">${T.temas.fila(u.preguntas.length, aprendido(u))}${es ? ` <span class="oculto-visual">${T.temas.actual}</span>` : ''}</span></span>
+    ${es ? ICONO.check : ICONO.flecha}</button></li>`;
+}
+```
+
+```js
+export function temas() {
+  const activa = unidadActiva()?.id;
+  const grupos = gruposDeTemas();
+  return `<div class="pantalla">${cabecera(T.temas.titulo)}
+    <p class="nota">${T.temas.intro}</p>
+    ${grupos.map((g, i) => `<section aria-labelledby="grupo-${i}">
+      <h2 class="seccion" id="grupo-${i}">${esc(titulo(g))}</h2>
+      <ul class="lista-temas">${g.unidades.map((u) => fila(u, activa)).join('')}</ul></section>`).join('')}
+    ${espacioFinal}
+  </div>${nav('inicio')}`;
+}
+```
+
+#### `js/pantallas/simulacro.js`
+
+```js
+import { ctx } from '../estado.js';
+import { ICONO, espiralTemporizador, icono } from '../dibujos.js';
+import { LETRAS } from '../importar.js';
+import { preguntasDeTest, respondidas } from '../simulacro.js';
+import { CONFIG } from '../config.js';
+import { T } from '../textos.js';
+import { esc } from '../utilidades.js';
+import { botonAccion, cabecera, espacioFinal, nav } from './componentes.js';
+import { resultadoSimulacro } from './simulacro-resultado.js';
+const S = T.simulacro;
+```
+
+Pantalla del simulacro: elegir tipo, hacer el examen y ver el resultado.
+
+```js
+function eleccion() {
+  const n = preguntasDeTest().length;
+  if (!n) return `<div class="pantalla">${cabecera(S.titulo)}<p class="nota">${S.sinPreguntas}</p></div>${nav('inicio')}`;
+  return `<div class="pantalla">${cabecera(S.titulo)}
+    <p class="nota">${S.intro}</p>
+    <div class="consejo">${S.consejo}</div>
+    ${n < CONFIG.preguntasSimulacro ? `<p class="nota">${S.pocas(n)}</p>` : ''}
+    ${botonAccion('simulacro-completo', 'accion-simulacro', 'reloj', S.completo, S.completoSub)}
+    ${botonAccion('simulacro-corto', 'accion-una', 'rayo', S.corto, S.cortoSub)}
+    ${espacioFinal}
+  </div>${nav('inicio')}`;
+}
+```
+
+```js
+function opciones(q, elegida) {
+  return `<div class="opciones">${q.opciones.map((op, i) => `<button class="opcion${elegida === i ? ' opcion-elegida' : ''}"
+    data-accion="sim-marcar" data-valor="${i}" aria-pressed="${elegida === i}">${LETRAS[i]} · ${esc(op)}${elegida === i ? `<span class="oculto-visual">${S.elegida}</span>${icono('check', 22)}` : ''}</button>`).join('')}</div>`;
+}
+```
+
+Durante el examen no se dice si aciertas: se marca la opción (aria-pressed) y se puede volver atrás, dejar en blanco o terminar cuando quieras.
+
+```js
+function examen(s) {
+  const { q } = s.cola[s.indice];
+  const r = s.respuestas[s.indice];
+  const total = s.cola.length;
+  const ultima = s.indice === total - 1;
+  const sinMirar = s.respuestas.filter((x) => x === null).length;
+  const conTiempo = ctx.estado.ajustes.temporizador;
+  return `<div class="pantalla" style="padding-bottom:0">
+    <div class="cabecera-leccion">
+      <button class="boton-icono" data-accion="salir-simulacro" aria-label="${S.salir}">${ICONO.cerrar}</button>
+      <div class="progreso" role="progressbar" aria-label="${esc(S.respondidas(respondidas(), total))}" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${respondidas()}"><div style="width:${(respondidas() / total) * 100}%"></div></div>
+      ${espiralTemporizador(conTiempo, conTiempo ? S.temporizador(s.minutos) : T.leccion.girar)}
+    </div>
+    <h1 class="contexto">${esc(S.contexto(s.indice + 1, total))} · ${esc(S.respondidas(respondidas(), total))}</h1>
+    <div id="aviso-tiempo"></div>
+    <div class="pregunta"><p>${esc(q.pregunta)}</p></div>
+    ${opciones(q, r)}
+    <button class="boton boton-secundario boton-pequeno" data-accion="sim-marcar" data-valor="blanco" aria-pressed="${r === 'blanco'}">${r === 'blanco' ? S.enBlancoMarcada : S.enBlanco}</button>
+    <div class="espaciador"></div>
+    <div class="panel panel-neutro">
+      <div class="fila-botones">
+        <button class="boton boton-secundario" data-accion="sim-ir" data-valor="-1" ${s.indice === 0 ? 'disabled' : ''}>${S.anterior}</button>
+        <button class="boton${ultima ? ' boton-secundario' : ''}" data-accion="sim-ir" data-valor="1" ${ultima ? 'disabled' : ''}>${S.siguiente}</button>
+      </div>
+      ${s.confirmar ? `<p role="status" style="margin:10px 0 0">${sinMirar ? S.confirmar(sinMirar) : S.confirmarListo}</p>` : ''}
+      <button class="boton${ultima ? '' : ' boton-secundario'}" data-accion="sim-terminar">${S.terminar}</button>
+    </div>
+  </div>`;
+}
+```
+
+```js
+export function simulacro() {
+  const s = ctx.sim;
+  if (!s) return eleccion();
+  return s.resultado ? resultadoSimulacro(s) : examen(s);
+}
+```
+
+#### `js/pantallas/simulacro-resultado.js`
+
+```js
+import { ctx } from '../estado.js';
+import { fidget } from '../dibujos.js';
+import { LETRAS } from '../importar.js';
+import { BLOQUES, CONFIG } from '../config.js';
+import { T } from '../textos.js';
+import { esc } from '../utilidades.js';
+const S = T.simulacro;
+```
+
+Resultado del simulacro: nota, aciertos, fallos y blancos, resumen por bloque y los fallos con su respuesta correcta para revisarlos.
+
+```js
+const estadistica = (fondo, texto, etiqueta, valor) =>
+  `<div class="estadistica" style="background:var(${fondo});color:var(${texto})"><small>${etiqueta}</small><strong>${valor}</strong></div>`;
+```
+
+```js
+function fallos(s) {
+  const fallados = s.cola.map((c, i) => ({ ...c, r: s.respuestas[i] })).filter(({ q, r }) => typeof r === 'number' && r !== q.correcta);
+  if (!fallados.length) return '';
+  return `<details class="enunciado"><summary>${S.revisar} (${fallados.length})</summary><ol class="pasos">${fallados.map(({ q, r }) => `<li class="paso">
+    <p><strong>${esc(q.pregunta)}</strong></p>
+    <p>${esc(S.tuRespuesta(LETRAS[r]))}</p>
+    <p>${esc(S.laCorrecta(LETRAS[q.correcta], q.opciones[q.correcta]))}</p>
+    ${q.explicacion ? `<p class="porque">${esc(q.explicacion)}</p>` : ''}</li>`).join('')}</ol></details>`;
+}
+```
+
+```js
+export function resultadoSimulacro(s) {
+  const r = s.resultado;
+  const grupo = (id) => {
+    const u = ctx.unidades.find((x) => x.id === id);
+    if (u?.meta.bloque) return T.temas.bloque(u.meta.bloque, BLOQUES.find((b) => b.id === u.meta.bloque)?.titulo || '');
+    return u?.meta.grupo === 'examen' || u?.meta.anio ? T.temas.examenes : (u?.meta.nombre || id);
+  };
+  const juntos = {};
+  for (const [id, f] of Object.entries(r.porUnidad)) {
+    const g = (juntos[grupo(id)] ||= { aciertos: 0, total: 0 });
+    g.aciertos += f.aciertos; g.total += f.total;
+  }
+  const temas = Object.entries(juntos).sort((a, b) => a[1].aciertos / a[1].total - b[1].aciertos / b[1].total);
+  return `<div class="pantalla celebracion">
+    <div class="fidget-salta">${fidget(110, r.aprobado ? 'feliz' : 'normal')}</div>
+    <h1>${S.resultado}</h1>
+    <p class="nota-grande">${S.nota(r.nota.toLocaleString('es-ES'))}</p>
+    <p>${r.aprobado ? S.aprobado : S.noAprobado((CONFIG.notaAprobado - r.nota).toLocaleString('es-ES', { maximumFractionDigits: 2 }))}</p>
+    <div class="estadisticas">
+      ${estadistica('--menta', '--menta-texto', S.aciertos, r.aciertos)}
+      ${estadistica('--rosa', '--rosa-texto', S.fallos, r.fallos)}
+      ${estadistica('--lavanda', '--lavanda-texto', S.blancos, r.blancos)}
+    </div>
+    <p class="nota-pequena">${esc(S.neta(r.neta.toLocaleString('es-ES')))}</p>
+    <h2 class="seccion">${S.porTema}</h2>
+    <ul class="lista-temas">${temas.map(([g, f]) => `<li class="fila-tema fila-estatica"><span><strong>${esc(g)}</strong><span class="nota-pequena">${S.filaTema(f.aciertos, f.total)}</span></span></li>`).join('')}</ul>
+    ${fallos(s)}
+    <div class="espaciador"></div>
+    ${r.fallos ? `<button class="boton" data-accion="errores">${S.practicar}</button>` : ''}
+    <button class="boton boton-secundario" data-accion="salir-simulacro">${S.volver}</button>
+  </div>`;
+}
+```
+
+#### `js/pantallas/progreso.js`
+
+```js
+import { estadisticasPorGrupo, notasDeSupuestos, temasFlojos, ultimosSimulacros } from '../progreso.js';
+import { T } from '../textos.js';
+import { esc } from '../utilidades.js';
+import { cabecera, espacioFinal, nav } from './componentes.js';
+const P = T.progreso;
+```
+
+Pantalla «Tu progreso»: temas para repasar primero, avance por bloque, historial de simulacros y notas estimadas de la prueba escrita.
+
+```js
+const barra = (pct, etiqueta) =>
+  `<div class="barra barra-fina" role="progressbar" aria-label="${esc(etiqueta)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><div style="width:${pct}%"></div></div>`;
+```
+
+```js
+function flojos() {
+  const flojosDe = temasFlojos();
+  if (!flojosDe.length) return `<p class="nota">${P.sinDatos}</p>`;
+  return `<p class="nota">${P.flojosIntro}</p><ul class="lista-temas">${flojosDe.map((e) => `<li class="fila-tema fila-estatica">
+    <span><strong>${esc(e.unidad.meta.nombre)}</strong><span class="nota-pequena">${P.fila(e.vistas, e.total, e.fallos)}</span></span>
+    <button class="boton boton-pequeno boton-ajustado" data-accion="practicar-tema" data-valor="${esc(e.unidad.id)}" aria-label="${esc(P.practicar(e.unidad.meta.nombre))}">${P.practicarCorto}</button></li>`).join('')}</ul>`;
+}
+```
+
+```js
+function bloques() {
+  return estadisticasPorGrupo().map((g) => {
+    const total = g.filas.reduce((a, f) => a + f.total, 0);
+    const vistas = g.filas.reduce((a, f) => a + f.vistas, 0);
+    const pct = total ? Math.round((vistas / total) * 100) : 0;
+    const titulo = g.tipo === 'bloque' ? T.temas.bloque(g.bloque, g.nombre) : g.tipo === 'examenes' ? T.temas.examenes : T.temas.otros;
+    return `<div class="tarjeta tarjeta-bloque"><strong>${esc(titulo)}</strong>${barra(pct, titulo)}<span class="nota-pequena">${P.fila(vistas, total, g.filas.reduce((a, f) => a + f.fallos, 0))}</span></div>`;
+  }).join('');
+}
+```
+
+```js
+function simulacros() {
+  const ultimos = ultimosSimulacros();
+  if (!ultimos.length) return `<p class="nota">${P.sinSimulacros}</p>`;
+  return `<ul class="lista-temas">${ultimos.map((s) => `<li class="fila-tema fila-estatica"><span>${esc(P.filaSimulacro(new Date(`${s.fecha}T12:00`).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' }), s.nota.toLocaleString('es-ES'), s.total))}</span></li>`).join('')}</ul>`;
+}
+```
+
+```js
+function supuestos() {
+  const notas = notasDeSupuestos();
+  if (!notas.length) return `<p class="nota">${P.sinSupuestos}</p>`;
+  return `<ul class="lista-temas">${notas.map(({ sup, ap, p }) => `<li class="fila-tema fila-estatica"><span>${esc(P.filaSupuesto(sup.titulo, ap.id.toUpperCase(), p.notaEstimada.toLocaleString('es-ES')))}</span></li>`).join('')}</ul>`;
+}
+```
+
+```js
+export const progreso = () => `<div class="pantalla">${cabecera(P.titulo)}
+  <h2 class="seccion">${P.flojos}</h2>${flojos()}
+  <h2 class="seccion">${P.porBloque}</h2>${bloques()}
+  <h2 class="seccion">${P.simulacros}</h2>${simulacros()}
+  <h2 class="seccion">${P.supuestos}</h2>${supuestos()}
+  ${espacioFinal}
+</div>${nav('inicio')}`;
 ```
 
 ### Conexión
@@ -4329,10 +5255,10 @@ import { actualizarAnillo } from './temporizador.js';
 
 Dibujar la pantalla y cambiar de pantalla. Es el único sitio que escribe en &lt;main id="app">. El patrón es siempre el mismo:
 `cambiar datos en ctx  →  render()  →  la pantalla sale bien sola.`
-Pantallas que llevan la espiral con temporizador: la lección y el supuesto.
+Pantallas que llevan la espiral con temporizador: la lección, el supuesto y el simulacro.
 
 ```js
-export const CON_TEMPORIZADOR = ['leccion', 'caso'];
+export const CON_TEMPORIZADOR = ['leccion', 'caso', 'simulacro'];
 const contenedor = () => document.getElementById('app');
 ```
 
@@ -4378,6 +5304,7 @@ function mostrarPanel(app) {
 #### `js/acciones.js`
 
 ```js
+import { accionesEstudio } from './acciones-estudio.js';
 import { accionesSupuestos } from './acciones-supuestos.js';
 import { anunciar, aplicarAjustes, enfocarDespues } from './accesibilidad.js';
 import { ctx, diaDeHoy, guardar, restaurar } from './estado.js';
@@ -4385,6 +5312,7 @@ import { LETRAS, procesar } from './importar.js';
 import { textoPregunta } from './lectura.js';
 import { ir, render } from './navegacion.js';
 import { avanzar, crearSesion, preguntaActual, registrar, siguienteRecomendada } from './sesion.js';
+import { anadirUnidad, importarArchivos } from './subir-varios.js';
 import { montarSupuestos } from './supuestos.js';
 import { montarUnidades } from './temas.js';
 import { girarEspiral, iniciarTemporizador, pararTemporizador } from './temporizador.js';
@@ -4393,10 +5321,10 @@ import { fecha } from './utilidades.js';
 import { callar, empezarEscucha, hablar, hayVoz, pararEscucha, saltarEscucha } from './voz.js';
 ```
 
-Qué pasa al tocar cada botón. Cada botón lleva data-accion="nombre" y aquí hay una función con ese nombre. Para añadir un botón nuevo: ponle data-accion="algo" en la pantalla y añade "algo" a esta lista. (Antes era un switch gigante; así cada acción es corta y se encuentra rápido.)
+Qué pasa al tocar cada botón. Cada botón lleva data-accion="nombre" y aquí hay una función con ese nombre. Para añadir un botón nuevo: ponle data-accion="algo" en la pantalla y añade "algo" a esta lista. (Antes era un switch gigante; así cada acción es corta y se encuentra rápido.) Se exporta porque acciones-estudio.js también empieza rondas (fallos de un tema).
 
 ```js
-function empezar(tipo, valor) {
+export function empezar(tipo, valor) {
   if (!crearSesion(tipo, valor)) return;
   ctx.vista = { pantalla: 'leccion' };
   enfocarDespues('.pregunta p');
@@ -4420,6 +5348,7 @@ function responder(correcta, elegida) {
 export const acciones = {
   // Las acciones de la prueba escrita viven en su propio archivo y se juntan aquí.
   ...accionesSupuestos,
+  ...accionesEstudio,
   ir: (valor) => ir(valor),
   'prueba-escrita': () => ir('supuestos'),
   leccion: (valor) => empezar('leccion', valor),
@@ -4447,13 +5376,10 @@ export const acciones = {
     ir('fin', { resumen });
   },
 
-  'cambiar-unidad': () => { ctx.vista.elegirUnidad = !ctx.vista.elegirUnidad; render(); },
-  'elegir-unidad': (valor) => { ctx.estado.unidadActiva = valor; guardar(); ctx.vista.elegirUnidad = false; render(); },
   'crear-unidad': () => {
     const u = ctx.vista.importacion.unidad;
     u.meta.nombre = document.getElementById('nombre-unidad').value.trim() || u.meta.nombre;
-    u.id = `subida-${u.id}`;
-    ctx.estado.importadas = [...ctx.estado.importadas.filter((x) => x.id !== u.id), u];
+    anadirUnidad(u);
     ctx.estado.unidadActiva = u.id;
     guardar();
     montarUnidades();
@@ -4516,11 +5442,18 @@ function leerArchivo(input, alLeer) {
 
 ```js
 export const cambios = {
-  archivo: (input) => leerArchivo(input, (texto, nombre) => {
-    ctx.vista.importacion = { ...procesar(texto, nombre), archivo: nombre };
-    ctx.vista.mensaje = null;
-    render();
-  }),
+  archivo: (input) => {
+    if (input.files.length > 1) {
+      importarArchivos(input.files).then((resumen) => { ctx.vista.varios = resumen; ctx.vista.importacion = null; render(); });
+      return;
+    }
+    leerArchivo(input, (texto, nombre) => {
+      ctx.vista.importacion = { ...procesar(texto, nombre), archivo: nombre };
+      ctx.vista.mensaje = null;
+      ctx.vista.varios = null;
+      render();
+    });
+  },
   restaurar: (input) => leerArchivo(input, (texto) => {
     try {
       restaurar(JSON.parse(texto));
@@ -4659,6 +5592,12 @@ export const accionesSupuestos = {
     enfocarDespues(`[data-valor="${i}|${nota}"]`);
     render();
   },
+  'caso-criterio': (valor) => {
+    const [clave, nota] = String(valor).split('|');
+    ctx.caso.criterios[clave] = Number(nota);
+    enfocarDespues(`[data-valor="${clave}|${nota}"]`);
+    render();
+  },
   'caso-terminar': () => {
     pararTemporizador();
     const r = terminarCaso();
@@ -4666,6 +5605,66 @@ export const accionesSupuestos = {
     enfocarDespues('h1');
     render();
     anunciar(S.anuncioFin(r.xp));
+  },
+};
+```
+
+#### `js/acciones-estudio.js`
+
+```js
+import { empezar } from './acciones.js';
+import { anunciar, enfocarDespues } from './accesibilidad.js';
+import { ctx, guardar } from './estado.js';
+import { ir, render } from './navegacion.js';
+import { corregir, crearSimulacro, irA, marcar } from './simulacro.js';
+import { iniciarTemporizador, pararTemporizador } from './temporizador.js';
+import { T } from './textos.js';
+```
+
+Botones de la lista de temas, el simulacro y el progreso.
+
+```js
+function empezarSimulacro(tipo) {
+  if (!crearSimulacro(tipo)) return;
+  ir('simulacro', {}, { enfocar: false });
+  enfocarDespues('.pregunta p');
+  render();
+  iniciarTemporizador();
+}
+```
+
+```js
+export const accionesEstudio = {
+  'elegir-unidad': (valor) => { ctx.estado.unidadActiva = valor; guardar(); ir('inicio'); },
+
+  'abrir-progreso': () => ir('progreso'),
+  'practicar-tema': (valor) => empezar('erroresTema', valor),
+
+  'abrir-simulacro': () => { ctx.sim = null; ir('simulacro'); },
+  'simulacro-completo': () => empezarSimulacro('completo'),
+  'simulacro-corto': () => empezarSimulacro('corto'),
+  'salir-simulacro': () => { pararTemporizador(); ctx.sim = null; ir('inicio'); },
+  'sim-marcar': (valor) => {
+    marcar(valor === 'blanco' ? 'blanco' : Number(valor));
+    enfocarDespues(`[data-accion="sim-marcar"][data-valor="${valor}"]`);
+    render();
+  },
+  'sim-ir': (valor) => {
+    irA(ctx.sim.indice + Number(valor));
+    window.scrollTo(0, 0);
+    enfocarDespues('.pregunta p');
+    render();
+    anunciar(T.simulacro.contexto(ctx.sim.indice + 1, ctx.sim.cola.length));
+  },
+  // Terminar pide confirmación con un segundo toque, para no corregir por error.
+  'sim-terminar': () => {
+    if (!ctx.sim.confirmar) { ctx.sim.confirmar = true; enfocarDespues('[data-accion="sim-terminar"]'); render(); return; }
+    pararTemporizador();
+    const r = corregir();
+    window.scrollTo(0, 0);
+    enfocarDespues('h1');
+    render();
+    anunciar(T.simulacro.anuncioFin(r.nota.toLocaleString('es-ES')));
   },
 };
 ```
@@ -4758,8 +5757,10 @@ export function pararTemporizador() {
 ```js
 export function actualizarAnillo() {
   const anillo = document.getElementById('anillo');
-  // La espiral sirve para la lección y para el supuesto; cada uno tiene sus minutos.
-  const s = ctx.vista.pantalla === 'caso' ? ctx.caso : ctx.sesion;
+  // La espiral sirve para la lección, el supuesto y el simulacro; cada uno tiene sus minutos.
+  // Con el simulacro ya corregido no hay nada que contar.
+  const s = { caso: ctx.caso, simulacro: ctx.sim }[ctx.vista.pantalla] ?? ctx.sesion;
+  if (s?.resultado) return;
   if (!s || !anillo) return;
   const minutos = s.minutos || CONFIG.minutosSesion;
   const frac = Math.min(1, (Date.now() - s.inicio) / (minutos * 60 * 1000));
@@ -4767,7 +5768,7 @@ export function actualizarAnillo() {
   if (frac >= 1 && !s.avisado) {
     s.avisado = true;
     const aviso = document.getElementById('aviso-tiempo');
-    if (aviso) aviso.innerHTML = `<div class="aviso-tiempo" role="status">${T.leccion.avisoTiempoDe(minutos)}</div>`;
+    if (aviso) aviso.innerHTML = `<div class="aviso-tiempo" role="status">${ctx.vista.pantalla === 'simulacro' ? T.simulacro.finTiempo : T.leccion.avisoTiempoDe(minutos)}</div>`;
   }
 }
 ```
@@ -5081,7 +6082,43 @@ Le dice al móvil cómo instalar la app: el nombre, el icono, los colores y que 
 La lista de temas incluidos en la app. Para añadir uno, sube su archivo a `preguntas/` y escribe aquí su nombre.
 
 ```json
-{"unidades":["constitucion.json","supuestos.json"]}
+{
+  "unidades": [
+    "constitucion.json",
+    "iv-01-administracion-del-sistema-operativo-y-s.json",
+    "iv-02-administracion-de-sistemas-de-gestion-de.json",
+    "iv-03-mantenimiento-de-equipos-e-incidencias.json",
+    "iv-04-gestion-de-la-configuracion-cambios-moni.json",
+    "iv-05-almacenamiento-y-virtualizacion.json",
+    "iv-06-centros-de-proceso-de-datos-y-continuida.json",
+    "iv-07-medios-de-transmision-y-cableado-estruct.json",
+    "iv-08-redes-locales.json",
+    "iv-09-administracion-de-redes-locales-y-snmp.json",
+    "iv-10-redes-de-area-extensa-y-encaminamiento.json",
+    "iv-11-redes-inalambricas.json",
+    "iv-12-seguridad-en-redes.json",
+    "iv-13-internet-e-iot.json",
+    "iv-14-redes-de-nueva-generacion-y-voip.json",
+    "iv-15-comunicaciones-moviles-y-gestion-de-disp.json",
+    "iv-16-sistemas-de-videoconferencia.json",
+    "iii-01-ciclo-de-vida-de-los-sistemas.json",
+    "iii-02-gestion-y-planificacion-del-desarrollo.json",
+    "iii-03-determinacion-de-requisitos.json",
+    "iii-04-modelado-de-datos-y-diseno-de-bases-de-d.json",
+    "iii-05-tipos-abstractos-de-datos-estructuras-y.json",
+    "iii-06-construccion-integracion-continua-y-devo.json",
+    "iii-07-pruebas.json",
+    "iii-08-instalacion-cambio-y-mantenimiento.json",
+    "iii-09-orientacion-a-objetos-uml-y-patrones.json",
+    "iii-10-arquitectura-java-ee-jakarta-ee.json",
+    "iii-11-plataforma-net.json",
+    "iii-12-aplicaciones-web.json",
+    "iii-13-calidad-del-software.json",
+    "iii-14-accesibilidad-diseno-universal-y-usabili.json",
+    "iii-15-mineria-de-datos-big-data-y-nosql.json",
+    "supuestos.json"
+  ]
+}
 ```
 
 #### `archivos-offline.json`
@@ -5101,6 +6138,7 @@ Lo genera `npm run preparar`. No lo edites a mano.
   "iconos/icono.svg",
   "index.html",
   "js/accesibilidad.js",
+  "js/acciones-estudio.js",
   "js/acciones-supuestos.js",
   "js/acciones.js",
   "js/app.js",
@@ -5111,6 +6149,7 @@ Lo genera `npm run preparar`. No lo edites a mano.
   "js/importar.js",
   "js/lectura.js",
   "js/navegacion.js",
+  "js/organizacion.js",
   "js/pantallas/ajustes.js",
   "js/pantallas/caso-niveles.js",
   "js/pantallas/caso.js",
@@ -5120,14 +6159,22 @@ Lo genera `npm run preparar`. No lo edites a mano.
   "js/pantallas/index.js",
   "js/pantallas/inicio.js",
   "js/pantallas/leccion.js",
+  "js/pantallas/progreso.js",
+  "js/pantallas/simulacro-resultado.js",
+  "js/pantallas/simulacro.js",
   "js/pantallas/subir.js",
   "js/pantallas/supuestos.js",
+  "js/pantallas/temas.js",
+  "js/progreso.js",
   "js/racha.js",
   "js/repaso.js",
   "js/sesion.js",
+  "js/simulacro.js",
+  "js/subir-varios.js",
   "js/supuestos.js",
   "js/temas.js",
   "js/temporizador.js",
+  "js/textos-estudio.js",
   "js/textos-supuestos.js",
   "js/textos.js",
   "js/utilidades.js",

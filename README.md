@@ -91,6 +91,21 @@ Lo haces una sola vez. Son 4 partes y tardas unos 15 minutos.
 - Si fallas una pregunta, vuelve a salir al final de la lección.
 - **La X** te saca de la lección cuando quieras. Lo que hayas respondido ya cuenta.
 
+### Tus temas 📚
+
+Pulsa **Ver todos los temas** en el inicio. Están ordenados para estudiar de arriba abajo:
+1. **Bloque I** (la ley): puntos seguros en el test y la base de cualquier supuesto.
+2. **Bloque IV** (sistemas y comunicaciones) y **Bloque III** (desarrollo): 10 preguntas por tema, con explicación y truco.
+3. **Exámenes oficiales**, del más reciente al más antiguo (si los has subido).
+
+### Simulacro de examen ⏱️
+
+Como el primer ejercicio de 2026: **100 preguntas en 100 minutos**, cada error resta un tercio y las preguntas en blanco no restan. Al final ves tu nota sobre 50 (se aprueba con 25), el resumen por bloque y los fallos con su respuesta. También hay un **simulacro corto** de 25 preguntas en 25 minutos.
+
+### Tu progreso 📈
+
+Te dice qué temas te cuestan más (**Para repasar primero**), cuánto llevas de cada bloque, tus simulacros y la nota estimada de tus supuestos.
+
 ### Prueba escrita ✍️
 
 En el inicio, pulsa **Prueba escrita**. Cada supuesto práctico tiene varios apartados y cada apartado se practica en **4 niveles**, de más ayuda a menos:
@@ -100,7 +115,7 @@ En el inicio, pulsa **Prueba escrita**. Cada supuesto práctico tiene varios apa
 3. **Completar:** faltan algunos pasos y los escribes tú. Cada vez faltan más, empezando por el final.
 4. **Resolver:** escribes la solución entera, con temporizador de 10 minutos. Vale un esquema con palabras clave.
 
-En Completar y Resolver comparas lo que escribiste con una buena respuesta y marcas cada punto: **Lo tengo**, **A medias** o **Me faltó**. Lo que te faltó vuelve más tarde para repasarlo. Si no sabes por dónde empezar, pulsa **Siguiente recomendado**.
+En Resolver, además, marcas los tres criterios que el tribunal valora en conjunto (análisis, sistemática y expresión escrita) y ves una **nota estimada sobre 50**. En Completar y Resolver comparas lo que escribiste con una buena respuesta y marcas cada punto: **Lo tengo**, **A medias** o **Me faltó**. Lo que te faltó vuelve más tarde para repasarlo. Si no sabes por dónde empezar, pulsa **Siguiente recomendado**.
 
 ### Modo escuchar 🎧
 
@@ -196,6 +211,8 @@ pregunta;A;B;C;D;correcta;explicacion;truco
 ¿Plazo general para resolver?;1 mes;3 meses;6 meses;1 año;B;Artículo 21.3;Como una estación
 ¿Qué regula la Ley 39/2015?;;;;;;El Procedimiento Administrativo Común;
 ```
+
+Puedes elegir **varios archivos a la vez** en **Subir**: se añaden todos de golpe.
 
 Si dejas vacías las columnas A, B, C y D, la fila se convierte en una **tarjeta** y su respuesta es la columna `explicacion`. El nombre del tema será el nombre del archivo.
 
@@ -317,19 +334,27 @@ fidget-study/
 │   ├── importar.js       lee y revisa tus archivos .json y .csv
 │   ├── importar-supuestos.js  revisa los supuestos prácticos de un archivo
 │   ├── supuestos.js      la prueba escrita: los 4 niveles, el progreso y el repaso
+│   ├── organizacion.js   el orden de los temas: por prioridad y por año
+│   ├── simulacro.js      el simulacro de examen con penalización
+│   ├── progreso.js       los datos de la pantalla Tu progreso
+│   ├── subir-varios.js   subir varios archivos a la vez
+│   ├── textos-estudio.js las frases de temas, simulacro y progreso
 │   ├── textos-supuestos.js    las frases de la prueba escrita
 │   ├── acciones.js       qué hace cada botón
 │   ├── acciones-supuestos.js  qué hace cada botón de la prueba escrita
+│   ├── acciones-estudio.js    qué hace cada botón de temas, simulacro y progreso
 │   ├── navegacion.js     dibujar la pantalla y cambiar de pantalla
 │   ├── accesibilidad.js  ajustes visuales, foco y avisos para lectores de pantalla
 │   ├── temporizador.js   la espiral que se llena y gira
 │   ├── voz.js            el modo escuchar
 │   ├── lectura.js        cómo se lee en voz alta una pregunta
 │   ├── dibujos.js        Fidget, los iconos y la espiral
-│   └── pantallas/        una pantalla por archivo (inicio, lección, fin, subir, ajustes, escuchar, supuestos y caso)
+│   └── pantallas/        una pantalla por archivo (inicio, lección, fin, subir, ajustes, escuchar, supuestos, caso, temas, simulacro y progreso)
 ├── preguntas/
 │   ├── indice.json       la lista de temas incluidos
 │   ├── constitucion.json 25 preguntas de la Constitución Española
+│   ├── iv-*.json         16 temas del Bloque IV (160 preguntas)
+│   ├── iii-*.json        15 temas del Bloque III (150 preguntas)
 │   └── supuestos.json    2 supuestos prácticos de ejemplo (organismos inventados)
 ├── vendor/
 │   └── ts-fsrs.umd.js    el algoritmo de repaso espaciado (FSRS)
@@ -358,17 +383,18 @@ Está hecha con HTML, CSS y JavaScript normal, con módulos del propio navegador
 
 ## 6. Pruebas
 
-Hay **126 pruebas automáticas**:
+Hay **176 pruebas automáticas**:
 
 | Qué comprueban | Archivo | Cuántas |
 |---|---|---|
-| **Lógica:** racha, protector, día difícil, XP, errores, repaso espaciado, importar JSON y CSV, copias de seguridad y preguntas incluidas | `tests/unitarios.test.js` | 29 |
+| **Lógica:** racha, protector, día difícil, XP, errores, repaso espaciado, importar JSON y CSV, copias de seguridad y cada archivo de preguntas incluido | `tests/unitarios.test.js` | 60 |
 | **Seguridad y privacidad:** nada sale del móvil, el código malicioso de un archivo no se ejecuta, y no hay DNI, tarjetas, teléfonos, correos, claves, copias ni exámenes del INAP en el repositorio | `tests/seguridad.test.js` | 22 |
 | **Lenguaje inclusivo:** sin masculino genérico, paternalismo, condescendencia, lenguaje capacitista ni culpa | `tests/lenguaje.test.js` | 8 |
 | **Prueba escrita:** formato de los supuestos, los 4 niveles, cuándo se desbloquea cada uno, que lo que te faltó vuelva al repaso, el intercalado y que lo que escribes no pueda inyectar código | `tests/supuestos.test.js` | 14 |
+| **Preparación del examen:** orden de los temas, subir varios archivos, simulacro con la fórmula del examen, progreso por tema y nota estimada del supuesto | `tests/estudio.test.js` | 11 |
 | **Arquitectura:** módulos pequeños, cada botón con su acción, cada pantalla con su título, lista para usar sin internet al día, sin colores sueltos | `tests/arquitectura.test.js` | 8 |
-| **Accesibilidad WCAG 2.2 AA (axe-core)** en todas las pantallas, con 5 combinaciones de colores y letra, más teclado, foco, lector de pantalla, botones de 44 px y letra al 200 %, incluida la prueba escrita | `tests/e2e/accesibilidad.spec.js` | 26 |
-| **La app en un navegador:** lección completa, los 4 niveles de un supuesto, ordenar solo con teclado, subir archivos, sin internet y responsive en 320, 390, 768 y 1280 px | `tests/e2e/app.spec.js` | 19 |
+| **Accesibilidad WCAG 2.2 AA (axe-core)** en todas las pantallas, con 5 combinaciones de colores y letra, más teclado, foco, lector de pantalla, botones de 44 px y letra al 200 %, incluidas la prueba escrita, los temas, el progreso y el simulacro | `tests/e2e/accesibilidad.spec.js` | 31 |
+| **La app en un navegador:** lección completa, los 4 niveles de un supuesto, ordenar solo con teclado, un simulacro corregido, elegir tema, subir varios archivos, sin internet y responsive en 320, 390, 768 y 1280 px | `tests/e2e/app.spec.js` | 22 |
 
 Para ejecutarlas necesitas Node.js 20 o superior:
 
