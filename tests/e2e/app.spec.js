@@ -77,6 +77,68 @@ test.describe('Funciona de principio a fin', () => {
   });
 });
 
+test.describe('Prueba escrita', () => {
+  test('recorre los 4 niveles de un apartado y lo programa para repasar', async ({ page }) => {
+    const { errores } = vigilar(page);
+    await page.goto('/');
+    await page.click('[data-accion=prueba-escrita]');
+    await expect(page.locator('h1')).toHaveText('Prueba escrita');
+
+    await page.click('[data-accion=caso-recomendado]');
+    await expect(page.locator('h1')).toContainText('Ver');
+    while (await page.locator('[data-accion=caso-porque], [data-accion=caso-paso]').count()) {
+      await page.locator('[data-accion=caso-porque], [data-accion=caso-paso]').first().click();
+    }
+    await page.click('[data-accion=caso-terminar]');
+    await expect(page.locator('h1')).toHaveText('¡Apartado trabajado!');
+
+    await page.click('[data-accion=ir][data-valor=supuestos]');
+    await page.click('[data-accion=caso][data-valor="sp-ayudas/a|1"]');
+    const orden = await page.evaluate(() => __fidget.ctx.caso.orden);
+    for (let destino = 0; destino < orden.length; destino++) {
+      let pos = await page.evaluate((d) => __fidget.ctx.caso.orden.indexOf(d), destino);
+      while (pos > destino) { await page.click(`[data-accion=caso-mover][data-valor="${pos}|-1"]`); pos--; }
+    }
+    await page.click('[data-accion=caso-comprobar]');
+    await expect(page.locator('.panel h2')).toHaveText('¡Orden perfecto!');
+    await page.click('[data-accion=caso-terminar]');
+
+    await page.click('[data-accion=ir][data-valor=supuestos]');
+    await page.click('[data-accion=caso][data-valor="sp-ayudas/a|2"]');
+    await page.fill('textarea[data-escrito]', 'Mi respuesta');
+    await page.click('[data-accion=caso-comparar]');
+    await expect(page.locator('.escrito')).toContainText('Mi respuesta');
+    await page.click('[data-accion=caso-nota][data-valor$="|0"]');
+    await page.click('[data-accion=caso-terminar]');
+    await expect(page.locator('.celebracion')).toContainText('volverá en el repaso');
+
+    await page.click('[data-accion=ir][data-valor=supuestos]');
+    await expect(page.locator('.pildora-repaso')).toHaveCount(1);
+    const nivel = await page.evaluate(() => JSON.parse(localStorage.getItem('fidget-study-v1')).supuestos['sp-ayudas/a'].nivel);
+    expect(nivel).toBe(2);
+    expect(errores).toEqual([]);
+  });
+
+  test('se puede ordenar solo con el teclado y el foco sigue al paso', async ({ page }) => {
+    await page.goto('/');
+    await page.evaluate(() => localStorage.setItem('fidget-study-v1', JSON.stringify({ tarjetas: {}, supuestos: { 'sp-ayudas/a': { nivel: 1, faltan: [], completados: 0, tarjeta: null } } })));
+    await page.reload();
+    await page.click('[data-accion=prueba-escrita]');
+    await page.click('[data-accion=caso][data-valor="sp-ayudas/a|1"]');
+    await page.focus('[data-accion=caso-mover][data-valor="1|-1"]');
+    await page.keyboard.press('Enter');
+    await expect(page.locator('[data-accion=caso-mover][data-valor="0|1"]')).toBeFocused();
+  });
+
+  test('en un móvil pequeño los supuestos no se salen de la pantalla', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 568 });
+    await page.goto('/');
+    await page.click('[data-accion=prueba-escrita]');
+    await page.click('[data-accion=caso-recomendado]');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+  });
+});
+
 test.describe('Subir contenido', () => {
   const temporal = (nombre, texto) => { const f = path.join(os.tmpdir(), nombre); fs.writeFileSync(f, texto); return f; };
 

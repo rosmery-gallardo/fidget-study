@@ -51,6 +51,26 @@ for (const [nombre, ajustes] of Object.entries(COMBINACIONES)) {
       await page.click('[data-accion=siguiente]');
       await revisar(page, 'celebración');
     });
+
+    test('prueba escrita: lista y los 4 niveles', async ({ page }) => {
+      await page.click('[data-accion=prueba-escrita]');
+      await revisar(page, 'lista de supuestos');
+      await page.click('[data-accion=caso-recomendado]');
+      await revisar(page, 'nivel ver');
+      await page.click('[data-accion=caso-porque]');
+      await revisar(page, 'nivel ver con el porqué');
+      await page.evaluate(() => { __fidget.ctx.estado.supuestos['sp-ayudas/a'] = { nivel: 3, faltan: [], completados: 0, tarjeta: null }; });
+      for (const nivel of ['1', '2', '3']) {
+        await page.click('[data-accion=salir-caso]');
+        await page.click(`[data-accion=caso][data-valor="sp-ayudas/a|${nivel}"]`);
+        await revisar(page, `nivel ${nivel}`);
+      }
+      await page.click('[data-accion=caso-comparar]');
+      await revisar(page, 'resolver comparando');
+      for (const b of await page.locator('[data-accion=caso-nota][data-valor$="|2"]').all()) await b.click();
+      await page.click('[data-accion=caso-terminar]');
+      await revisar(page, 'fin del apartado');
+    });
   });
 }
 
