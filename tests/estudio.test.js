@@ -1,0 +1,128 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { describe, test } from 'node:test';
+import { reiniciar } from './entorno.js';
+import { CONFIG } from '../js/config.js';
+import { ctx } from '../js/estado.js';
+import { gruposDeTemas } from '../js/organizacion.js';
+import { temasFlojos } from '../js/progreso.js';
+import { crearSesion } from '../js/sesion.js';
+import { corregir, crearSimulacro, marcar, notaDe, irA } from '../js/simulacro.js';
+import { importarTextos } from '../js/subir-varios.js';
+import { NOTA, crearCaso, notaEstimada } from '../js/supuestos.js';
+import { pantallas } from '../js/pantallas/index.js';
+
+const examen = (anio, turno) => JSON.stringify({
+  meta: { nombre: `Examen ${anio} ${turno}`, grupo: 'examen', anio, turno },
+  preguntas: [{ id: `e${anio}${turno}-1`, tipo: 'test', pregunta: '¿2+2?', opciones: ['3', '4', '5', '6'], correcta: 'B', explicacion: 'Suma.' }],
+});
+
+describe('Temas ordenados por prioridad y por año', () => {
+  test('el temario va por bloques en orden de prioridad: I, IV, III', () => {
+    reiniciar();
+    const bloques = gruposDeTemas().filter((g) => g.tipo === 'bloque').map((g) => g.bloque);
+    assert.deepEqual(bloques, ['I', 'IV', 'III']);
+    const iv = gruposDeTemas().find((g) => g.bloque === 'IV').unidades.map((u) => u.meta.tema);
+    assert.deepEqual(iv, [...iv].sort((a, b) => a - b));
+    assert.equal(ctx.unidades[0].meta.nombre, 'Constitución Española');
+  });
+
+  test('los exámenes van del más reciente al más antiguo, y libre antes que promoción interna', () => {
+    reiniciar();
+    importarTextos([examen(2019, 'libre'), examen(2024, 'promocion'), examen(2024, 'libre'), examen(2022, 'libre')].map((texto, i) => ({ texto, nombre: `e${i}.json` })));
+    const ex = gruposDeTemas().find((g) => g.tipo === 'examenes').unidades.map((u) => `${u.meta.anio}${u.meta.turno}`);
+    assert.deepEqual(ex, ['2024libre', '2024promocion', '2022libre', '2019libre']);
+  });
+
+  test('se pueden subir varios archivos a la vez y los que fallan se explican', () => {
+    reiniciar();
+    const r = importarTextos([{ texto: examen(2024, 'libre'), nombre: 'a.json' }, { texto: '{"meta":{"nombre":"x"},"preguntas":[1,]}', nombre: 'malo.json' }]);
+    assert.equal(r.anadidos.length, 1);
+    assert.equal(r.errores[0].archivo, 'malo.json');
+    assert.ok(ctx.estado.importadas.some((u) => u.meta.nombre === 'Examen 2024 libre'));
+  });
+});
+
+describe('Simulacro con penalización', () => {
+  test('la nota sigue la fórmula del examen: aciertos − fallos/3 sobre 50', () => {
+    assert.deepEqual(notaDe(60, 30, 100), { neta: 50, nota: 25 });
+    assert.equal(notaDe(10, 90, 100).nota, 0);
+    assert.equal(notaDe(100, 0, 100).nota, CONFIG.notaMaxima);
+  });
+
+  test('el simulacro completo tiene 100 preguntas de test y el corto 25', () => {
+    reiniciar();
+    crearSimulacro('completo', () => 0.3);
+    assert.equal(ctx.sim.cola.length, CONFIG.preguntasSimulacro);
+    assert.ok(ctx.sim.cola.every(({ q }) => q.tipo === 'test'));
+    crearSimulacro('corto');
+    assert.equal(ctx.sim.cola.length, CONFIG.preguntasSimulacroCorto);
+    assert.equal(ctx.sim.minutos, CONFIG.minutosSimulacroCorto);
+  });
+
+  test('corregir cuenta aciertos, fallos y blancos, guarda el resultado y manda los fallos a practicar', () => {
+    reiniciar();
+    crearSimulacro('corto');
+    const [q0, q1] = [ctx.sim.cola[0].q, ctx.sim.cola[1].q];
+    marcar(q0.correcta);
+    irA(1); marcar((q1.correcta + 1) % 4);
+    irA(2); marcar('blanco');
+    const r = corregir();
+    assert.equal(r.aciertos, 1);
+    assert.equal(r.fallos, 1);
+    assert.equal(r.blancos, CONFIG.preguntasSimulacroCorto - 2);
+    assert.ok(ctx.estado.errores.includes(q1.id));
+    assert.equal(ctx.estado.simulacros.at(-1).nota, r.nota);
+  });
+
+  test('tocar otra vez la misma opción la desmarca', () => {
+    reiniciar();
+    crearSimulacro('corto');
+    marcar(2); marcar(2);
+    assert.equal(ctx.sim.respuestas[0], null);
+  });
+});
+
+describe('Progreso por tema', () => {
+  test('los temas con más fallos salen primero para repasar', () => {
+    reiniciar();
+    const tema = ctx.unidades.find((u) => u.meta.bloque === 'IV');
+    for (const q of tema.preguntas.slice(0, 6)) ctx.estado.tarjetas[q.id] = { due: new Date().toISOString() };
+    ctx.estado.errores.push(...tema.preguntas.slice(0, 4).map((q) => q.id));
+    assert.equal(temasFlojos()[0].unidad.id, tema.id);
+    assert.ok(crearSesion('erroresTema', tema.id));
+    assert.ok(ctx.sesion.cola.every(({ unidadId }) => unidadId === tema.id));
+  });
+});
+
+describe('Nota estimada del supuesto con los criterios del tribunal', () => {
+  test('todo bien da 50 y técnica a medias con criterios bien da 35', () => {
+    reiniciar();
+    crearCaso('sp-ayudas/a', 'resolver');
+    ctx.caso.ap.pasos.forEach((_, i) => { ctx.caso.evaluacion[i] = NOTA.bien; });
+    Object.assign(ctx.caso.criterios, { analisis: NOTA.bien, sistematica: NOTA.bien, expresion: NOTA.bien });
+    assert.equal(notaEstimada(), 50);
+    ctx.caso.ap.pasos.forEach((_, i) => { ctx.caso.evaluacion[i] = NOTA.medias; });
+    assert.equal(notaEstimada(), 35);
+  });
+});
+
+describe('Pantallas nuevas', () => {
+  test('temas, simulacro y progreso tienen un único h1 y se dibujan sin errores', () => {
+    reiniciar();
+    for (const p of ['temas', 'simulacro', 'progreso']) {
+      ctx.vista = { pantalla: p };
+      assert.equal((pantallas[p]().match(/<h1[\s>]/g) || []).length, 1, p);
+    }
+    crearSimulacro('corto');
+    ctx.vista = { pantalla: 'simulacro' };
+    assert.match(pantallas.simulacro(), /data-accion="sim-marcar" data-valor="blanco"/);
+    corregir();
+    assert.match(pantallas.simulacro(), /celebracion/);
+  });
+
+  test('los archivos de exámenes del INAP no están en el repositorio', () => {
+    const nombres = fs.readdirSync(new URL('../preguntas/', import.meta.url));
+    assert.ok(nombres.every((n) => !/examen-gsi|oficiales/.test(n)));
+  });
+});

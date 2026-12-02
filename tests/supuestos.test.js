@@ -145,6 +145,8 @@ describe('Supuestos: pantallas', () => {
     ctx.vista = { pantalla: 'caso' };
     assert.match(pantallas.caso(), /data-accion="caso-terminar" disabled/);
     marcarTodo(NOTA.medias);
+    assert.match(pantallas.caso(), /data-accion="caso-terminar" disabled/, 'faltan los criterios del tribunal');
+    Object.assign(ctx.caso.criterios, { analisis: NOTA.bien, sistematica: NOTA.bien, expresion: NOTA.medias });
     assert.doesNotMatch(pantallas.caso(), /data-accion="caso-terminar" disabled/);
   });
 
