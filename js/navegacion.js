@@ -3,7 +3,7 @@ import { ctx } from './estado.js';
 import { pantallas } from './pantallas/index.js';
 import { actualizarAnillo } from './temporizador.js';
 
-export const CON_TEMPORIZADOR = ['leccion', 'caso'];
+export const CON_TEMPORIZADOR = ['leccion', 'caso', 'simulacro'];
 
 const contenedor = () => document.getElementById('app');
 

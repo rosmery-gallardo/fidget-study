@@ -1,3 +1,4 @@
+import { accionesEstudio } from './acciones-estudio.js';
 import { accionesSupuestos } from './acciones-supuestos.js';
 import { anunciar, aplicarAjustes, enfocarDespues } from './accesibilidad.js';
 import { ctx, diaDeHoy, guardar, restaurar } from './estado.js';
@@ -5,6 +6,7 @@ import { LETRAS, procesar } from './importar.js';
 import { textoPregunta } from './lectura.js';
 import { ir, render } from './navegacion.js';
 import { avanzar, crearSesion, preguntaActual, registrar, siguienteRecomendada } from './sesion.js';
+import { anadirUnidad, importarArchivos } from './subir-varios.js';
 import { montarSupuestos } from './supuestos.js';
 import { montarUnidades } from './temas.js';
 import { girarEspiral, iniciarTemporizador, pararTemporizador } from './temporizador.js';
@@ -12,7 +14,7 @@ import { T } from './textos.js';
 import { fecha } from './utilidades.js';
 import { callar, empezarEscucha, hablar, hayVoz, pararEscucha, saltarEscucha } from './voz.js';
 
-function empezar(tipo, valor) {
+export function empezar(tipo, valor) {
   if (!crearSesion(tipo, valor)) return;
   ctx.vista = { pantalla: 'leccion' };
   enfocarDespues('.pregunta p');
@@ -31,6 +33,7 @@ function responder(correcta, elegida) {
 
 export const acciones = {
   ...accionesSupuestos,
+  ...accionesEstudio,
   ir: (valor) => ir(valor),
   'prueba-escrita': () => ir('supuestos'),
   leccion: (valor) => empezar('leccion', valor),
@@ -58,13 +61,10 @@ export const acciones = {
     ir('fin', { resumen });
   },
 
-  'cambiar-unidad': () => { ctx.vista.elegirUnidad = !ctx.vista.elegirUnidad; render(); },
-  'elegir-unidad': (valor) => { ctx.estado.unidadActiva = valor; guardar(); ctx.vista.elegirUnidad = false; render(); },
   'crear-unidad': () => {
     const u = ctx.vista.importacion.unidad;
     u.meta.nombre = document.getElementById('nombre-unidad').value.trim() || u.meta.nombre;
-    u.id = `subida-${u.id}`;
-    ctx.estado.importadas = [...ctx.estado.importadas.filter((x) => x.id !== u.id), u];
+    anadirUnidad(u);
     ctx.estado.unidadActiva = u.id;
     guardar();
     montarUnidades();
@@ -116,11 +116,18 @@ function leerArchivo(input, alLeer) {
 }
 
 export const cambios = {
-  archivo: (input) => leerArchivo(input, (texto, nombre) => {
-    ctx.vista.importacion = { ...procesar(texto, nombre), archivo: nombre };
-    ctx.vista.mensaje = null;
-    render();
-  }),
+  archivo: (input) => {
+    if (input.files.length > 1) {
+      importarArchivos(input.files).then((resumen) => { ctx.vista.varios = resumen; ctx.vista.importacion = null; render(); });
+      return;
+    }
+    leerArchivo(input, (texto, nombre) => {
+      ctx.vista.importacion = { ...procesar(texto, nombre), archivo: nombre };
+      ctx.vista.mensaje = null;
+      ctx.vista.varios = null;
+      render();
+    });
+  },
   restaurar: (input) => leerArchivo(input, (texto) => {
     try {
       restaurar(JSON.parse(texto));

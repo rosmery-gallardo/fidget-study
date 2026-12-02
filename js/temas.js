@@ -1,8 +1,10 @@
 import { CONFIG } from './config.js';
 import { ctx } from './estado.js';
+import { gruposDeTemas } from './organizacion.js';
 
 export function montarUnidades() {
-  ctx.unidades = [...ctx.incluidas, ...ctx.estado.importadas].filter((u) => u.preguntas.length > 0);
+  const conPreguntas = [...ctx.incluidas, ...ctx.estado.importadas].filter((u) => u.preguntas.length > 0);
+  ctx.unidades = gruposDeTemas(conPreguntas).flatMap((g) => g.unidades);
 }
 
 export function leccionesDe(unidad) {

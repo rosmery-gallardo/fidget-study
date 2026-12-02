@@ -81,6 +81,12 @@ export const accionesSupuestos = {
     enfocarDespues(`[data-valor="${i}|${nota}"]`);
     render();
   },
+  'caso-criterio': (valor) => {
+    const [clave, nota] = String(valor).split('|');
+    ctx.caso.criterios[clave] = Number(nota);
+    enfocarDespues(`[data-valor="${clave}|${nota}"]`);
+    render();
+  },
   'caso-terminar': () => {
     pararTemporizador();
     const r = terminarCaso();

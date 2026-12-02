@@ -18,7 +18,8 @@ export function pararTemporizador() {
 
 export function actualizarAnillo() {
   const anillo = document.getElementById('anillo');
-  const s = ctx.vista.pantalla === 'caso' ? ctx.caso : ctx.sesion;
+  const s = { caso: ctx.caso, simulacro: ctx.sim }[ctx.vista.pantalla] ?? ctx.sesion;
+  if (s?.resultado) return;
   if (!s || !anillo) return;
   const minutos = s.minutos || CONFIG.minutosSesion;
   const frac = Math.min(1, (Date.now() - s.inicio) / (minutos * 60 * 1000));
@@ -26,7 +27,7 @@ export function actualizarAnillo() {
   if (frac >= 1 && !s.avisado) {
     s.avisado = true;
     const aviso = document.getElementById('aviso-tiempo');
-    if (aviso) aviso.innerHTML = `<div class="aviso-tiempo" role="status">${T.leccion.avisoTiempoDe(minutos)}</div>`;
+    if (aviso) aviso.innerHTML = `<div class="aviso-tiempo" role="status">${ctx.vista.pantalla === 'simulacro' ? T.simulacro.finTiempo : T.leccion.avisoTiempoDe(minutos)}</div>`;
   }
 }
 

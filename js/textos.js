@@ -1,4 +1,5 @@
 import { CONFIG } from './config.js';
+import { TE } from './textos-estudio.js';
 import { TS } from './textos-supuestos.js';
 import { plural } from './utilidades.js';
 
@@ -21,8 +22,6 @@ export const T = {
     faltaXP: (n) => `Te faltan ${n} XP: una lección corta`,
     bloque: (b, hechas, total) => `BLOQUE ${b} · ${hechas}/${total} LECCIONES`,
     aprendido: 'aprendido',
-    cambiarTema: 'Cambiar de tema',
-    cerrar: 'Cerrar',
     temaCompletado: '¡Tema completado! Repite cualquier lección o sube un tema nuevo.',
     leccionHecha: (n) => `Lección ${n} completada. Repetir`,
     empezarLeccion: (n) => `Empezar lección ${n}`,
@@ -40,7 +39,7 @@ export const T = {
   },
 
   leccion: {
-    titulo: { leccion: (n) => `Lección ${n}`, errores: 'Practicar errores', repaso: 'Repaso de hoy', una: 'Solo 1 pregunta' },
+    titulo: { leccion: (n) => `Lección ${n}`, errores: 'Practicar errores', erroresTema: 'Practicar fallos del tema', repaso: 'Repaso de hoy', una: 'Solo 1 pregunta' },
     contexto: (titulo, i, total, tema) => `${titulo} · ${i} de ${total} · ${tema}`,
     salir: 'Salir de la lección',
     escuchar: 'Escuchar la pregunta',
@@ -89,7 +88,7 @@ export const T = {
   subir: {
     titulo: 'Añadir contenido',
     elegir: 'Elegir archivo',
-    formatos: '.json o .csv',
+    formatos: '.json o .csv · puedes elegir varios a la vez',
     noLeido: 'No he podido leer el archivo:',
     masErrores: (n) => `…y ${plural(n, 'error más', 'errores más')}.`,
     detectado: 'Archivo detectado',
@@ -141,6 +140,7 @@ export const T = {
   },
 
   supuestos: TS,
+  ...TE,
 
   escuchar: {
     titulo: 'Modo escuchar',

@@ -9,13 +9,14 @@ export const ctx = {
   unidades: [],
   supuestos: [],
   caso: null,
+  sim: null,
   almacen: null,
 };
 
 export function estadoInicial() {
   return {
     version: VERSION_DATOS,
-    importadas: [], hechas: {}, tarjetas: {}, errores: [], xp: 0, dias: {}, supuestos: {},
+    importadas: [], hechas: {}, tarjetas: {}, errores: [], xp: 0, dias: {}, supuestos: {}, simulacros: [],
     unidadActiva: null, ajustes: { ...AJUSTES_INICIALES },
   };
 }

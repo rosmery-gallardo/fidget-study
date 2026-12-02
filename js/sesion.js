@@ -10,6 +10,7 @@ const COLAS = {
     return leccionesDe(unidad)[Number(valor)].map((q) => ({ unidadId: unidad.id, q }));
   },
   errores: () => preguntasConError().slice(0, CONFIG.maxErroresPorRonda),
+  erroresTema: (valor) => preguntasConError().filter(({ unidadId }) => unidadId === valor).slice(0, CONFIG.maxErroresPorRonda),
   repaso: () => pendientesDeRepaso().slice(0, CONFIG.preguntasPorLeccion),
   una: () => {
     const unidad = unidadActiva();

@@ -4,6 +4,8 @@ import { siguienteTarjeta } from './repaso.js';
 
 export const NIVELES = ['ver', 'ordenar', 'completar', 'resolver'];
 export const NOTA = { bien: 2, medias: 1, falta: 0 };
+export const CRITERIOS = { analisis: 10, sistematica: 5, expresion: 5 };
+const PUNTOS_TECNICA = 30;
 
 export function montarSupuestos() {
   ctx.supuestos = [...ctx.incluidas, ...ctx.estado.importadas]
@@ -68,7 +70,7 @@ export function crearCaso(k, nivel = nivelSiguiente(k), azar = Math.random) {
     paso: 0, porqueVisto: false,
     orden: desordenar(n, azar), comprobado: false, intentosOrden: 0, ordenVisto: false,
     ocultos: nombre === 'completar' ? ocultosPara(n, progresoDe(k).completados) : [],
-    escrito: {}, evaluacion: {}, comparando: false, terminado: null,
+    escrito: {}, evaluacion: {}, criterios: {}, comparando: false, terminado: null,
     inicio: Date.now(), avisado: false,
     minutos: nombre === 'resolver' ? (fila.sup.minutos || CONFIG.minutosSupuesto) : CONFIG.minutosSesion,
   };
@@ -95,7 +97,16 @@ export const ordenCorrecto = () => ctx.caso.orden.every((v, i) => v === i);
 
 export const pasosAEvaluar = () => (ctx.caso.nivel === 'completar' ? ctx.caso.ocultos : ctx.caso.ap.pasos.map((_, i) => i));
 
-export const todoEvaluado = () => pasosAEvaluar().every((i) => ctx.caso.evaluacion[i] !== undefined);
+export const pasosEvaluados = () => pasosAEvaluar().every((i) => ctx.caso.evaluacion[i] !== undefined);
+export const criteriosMarcados = () => Object.keys(CRITERIOS).every((k) => ctx.caso.criterios[k] !== undefined);
+export const todoEvaluado = () => pasosEvaluados() && (ctx.caso.nivel !== 'resolver' || criteriosMarcados());
+
+export function notaEstimada(c = ctx.caso) {
+  const pasos = c.ap.pasos.map((_, i) => c.evaluacion[i] ?? 0);
+  const tecnica = (pasos.reduce((a, b) => a + b, 0) / (2 * pasos.length)) * PUNTOS_TECNICA;
+  const resto = Object.entries(CRITERIOS).reduce((a, [k, peso]) => a + ((c.criterios[k] ?? 0) / 2) * peso, 0);
+  return Math.round((tecnica + resto) * 10) / 10;
+}
 
 function sumarXP(xp, pasos) {
   const dia = diaDeHoy();
@@ -123,6 +134,7 @@ export function terminarCaso() {
     if (c.nivel === 'resolver') {
       p.nivel = NIVELES.length;
       p.tarjeta = siguienteTarjeta(p.tarjeta, faltan.length === 0);
+      p.notaEstimada = notaEstimada(c);
     }
   }
   const total = c.nivel === 'completar' ? c.ocultos.length : n;
@@ -130,6 +142,6 @@ export function terminarCaso() {
   sumarXP(xp, total);
   ctx.estado.supuestos[c.clave] = p;
   guardar();
-  c.terminado = { xp, aciertos, total, faltan: p.faltan.length };
+  c.terminado = { xp, aciertos, total, faltan: p.faltan.length, nota: c.nivel === 'resolver' ? p.notaEstimada : null };
   return c.terminado;
 }

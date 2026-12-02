@@ -13,7 +13,22 @@ export const CONFIG = {
   minutosSupuesto: 10,
   xpSupuesto: 10,
   xpPaso: 2,
+  preguntasSimulacro: 100,
+  minutosSimulacro: 100,
+  preguntasSimulacroCorto: 25,
+  minutosSimulacroCorto: 25,
+  penalizacionError: 1 / 3,
+  notaMaxima: 50,
+  notaAprobado: 25,
+  minimoParaEstadistica: 5,
 };
+
+export const BLOQUES = [
+  { id: 'I', titulo: 'Organización del Estado y Administración electrónica' },
+  { id: 'IV', titulo: 'Sistemas y comunicaciones' },
+  { id: 'III', titulo: 'Desarrollo de sistemas' },
+  { id: 'II', titulo: 'Tecnología básica' },
+];
 
 export const AJUSTES_INICIALES = {
   nombre: '',
