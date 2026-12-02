@@ -1,5 +1,5 @@
 import { icono } from '../dibujos.js';
-import { NOTA, pasosAEvaluar, todoEvaluado } from '../supuestos.js';
+import { CRITERIOS, NOTA, notaEstimada, pasosAEvaluar, pasosEvaluados, todoEvaluado } from '../supuestos.js';
 import { T } from '../textos.js';
 import { esc } from '../utilidades.js';
 
@@ -66,10 +66,25 @@ function botonesNota(c, i) {
 
 const escrito = (texto) => `<p class="escrito"><b>${S.loQueEscribiste}</b> ${texto ? esc(texto) : S.nada}</p>`;
 
+function criterios(c) {
+  if (!pasosEvaluados()) return '';
+  const C = T.criterios;
+  const grupo = (k) => {
+    const b = (v, etiqueta, clase) => `<button class="boton boton-pequeno ${clase}" data-accion="caso-criterio" data-valor="${k}|${v}" aria-pressed="${c.criterios[k] === v}">${etiqueta}</button>`;
+    return `<fieldset class="grupo-nota"><legend>${C[k]}</legend><span class="nota-pequena">${C[`${k}Ayuda`]}</span>
+      <div class="notas">${b(NOTA.bien, C.si, 'nota-bien')}${b(NOTA.medias, C.medias, 'nota-medias')}${b(NOTA.falta, C.no, 'nota-falta')}</div></fieldset>`;
+  };
+  const listos = Object.keys(CRITERIOS).every((k) => c.criterios[k] !== undefined);
+  return `<section class="tarjeta criterios" aria-labelledby="titulo-criterios"><h2 class="seccion" id="titulo-criterios">${C.titulo}</h2>
+    <p class="nota-pequena">${C.intro}</p>${Object.keys(CRITERIOS).map(grupo).join('')}
+    ${listos ? `<p class="nota-grande-caso" role="status">${C.nota(notaEstimada(c).toLocaleString('es-ES'))}</p>` : ''}</section>`;
+}
+
 function panelComparar(c) {
   if (!c.comparando) return `<div class="panel panel-neutro"><button class="boton" data-accion="caso-comparar">${S.comparar}</button></div>`;
   const todoMarcado = todoEvaluado();
-  return `<div class="panel panel-neutro">${todoMarcado ? '' : `<p style="margin:0">${S.faltaEvaluar}</p>`}
+  const aviso = !pasosEvaluados() ? S.faltaEvaluar : T.criterios.falta;
+  return `<div class="panel panel-neutro">${todoMarcado ? '' : `<p style="margin:0">${aviso}</p>`}
     <button class="boton" data-accion="caso-terminar" ${todoMarcado ? '' : 'disabled'}>${S.terminar}</button></div>`;
 }
 
@@ -96,7 +111,7 @@ export function nivelResolver(c) {
   }
   const filas = pasosAEvaluar().map((i) => `<li class="paso">${pasoCompleto(c.ap.pasos[i], true)}${botonesNota(c, i)}</li>`).join('');
   return `${escrito(c.escrito.todo)}<p class="nota">${S.comparaAyuda}</p>
-    <p class="nota-pequena">${S.modelo}</p><ol class="pasos">${filas}</ol><div class="espaciador"></div>${panelComparar(c)}`;
+    <p class="nota-pequena">${S.modelo}</p><ol class="pasos">${filas}</ol>${criterios(c)}<div class="espaciador"></div>${panelComparar(c)}`;
 }
 
 export const NIVEL_PANTALLA = { ver: nivelVer, ordenar: nivelOrdenar, completar: nivelCompletar, resolver: nivelResolver };

@@ -24,7 +24,7 @@ function nodo(grupo, i, hechas, actual) {
 }
 
 export function inicio() {
-  const { estado, vista, unidades } = ctx;
+  const { estado, unidades } = ctx;
   const unidad = unidadActiva();
   if (!unidad) return `<div class="pantalla">${cuerpoSubir()}</div>`;
   const racha = calcularRacha();
@@ -36,10 +36,6 @@ export function inicio() {
   const hechoHoy = Math.min(dia.xp, meta);
   const errores = preguntasConError().length;
   const repaso = pendientesDeRepaso().length;
-
-  const elegirTema = vista.elegirUnidad
-    ? `<div class="pildoras">${unidades.map((u) => `<button class="pildora" data-accion="elegir-unidad" data-valor="${esc(u.id)}">${esc(u.meta.nombre)}</button>`).join('')}</div>`
-    : '';
 
   return `<div class="pantalla inicio">
     <section class="zona-estado" aria-label="${T.inicio.zonaProgreso}">
@@ -66,8 +62,7 @@ export function inicio() {
         <div><small>${T.inicio.bloque(esc(unidad.meta.bloque || '—'), hechas.length, lecciones.length)}</small><strong>${esc(unidad.meta.nombre)}</strong></div>
         <div class="dominio">${aprendido(unidad)}%<br><span style="font-weight:600">${T.inicio.aprendido}</span></div>
       </div>
-      ${unidades.length > 1 ? `<button class="boton boton-secundario boton-pequeno" data-accion="cambiar-unidad" aria-expanded="${Boolean(vista.elegirUnidad)}">${vista.elegirUnidad ? T.inicio.cerrar : T.inicio.cambiarTema}</button>` : ''}
-      ${elegirTema}
+      ${unidades.length > 1 ? `<button class="boton boton-secundario boton-pequeno" data-accion="ir" data-valor="temas">${T.temas.abrir}</button>` : ''}
     </section>
 
     <section class="zona-camino" aria-label="${T.inicio.zonaCamino}">
@@ -79,6 +74,8 @@ export function inicio() {
     <section class="zona-acciones" aria-label="${T.inicio.zonaAtajos}">
       ${botonAccion('una', 'accion-una', 'rayo', T.inicio.una, T.inicio.unaSub)}
       ${ctx.supuestos.length ? botonAccion('prueba-escrita', 'accion-escrita', 'lapiz', T.supuestos.accion, T.supuestos.accionSub) : ''}
+      ${botonAccion('abrir-simulacro', 'accion-simulacro', 'reloj', T.simulacro.accion, T.simulacro.accionSub)}
+      ${botonAccion('abrir-progreso', 'accion-progreso', 'grafica', T.progreso.accion, T.progreso.accionSub)}
       ${repaso ? botonAccion('repaso', 'accion-repaso', 'repetir', T.inicio.repaso, T.inicio.repasoSub(repaso)) : ''}
       ${errores ? botonAccion('errores', 'accion-errores', 'repetir', T.inicio.errores, T.inicio.erroresSub(errores)) : ''}
     </section>

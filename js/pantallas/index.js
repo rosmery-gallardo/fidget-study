@@ -8,6 +8,9 @@ import { inicio } from './inicio.js';
 import { leccion } from './leccion.js';
 import { subir } from './subir.js';
 import { supuestos } from './supuestos.js';
+import { progreso } from './progreso.js';
+import { simulacro } from './simulacro.js';
+import { temas } from './temas.js';
 
 export const pantallas = {
   cargando: () => `<div class="pantalla celebracion">${fidget(120, 'dormida')}<p>${T.cargando}</p></div>`,
@@ -19,4 +22,7 @@ export const pantallas = {
   escuchar,
   supuestos,
   caso,
+  temas,
+  simulacro,
+  progreso,
 };

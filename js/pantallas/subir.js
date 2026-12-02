@@ -25,6 +25,15 @@ function resultado(p) {
     <button class="boton" data-accion="crear-unidad">${T.subir.crear}</button>`;
 }
 
+function varios(r) {
+  if (!r) return '';
+  return `<div class="tarjeta" role="status" style="margin-top:12px">
+    <p class="dato" style="margin:0">${T.subirVarios.resumen(r.anadidos.length)}</p>
+    ${r.anadidos.length ? `<ul class="nota">${r.anadidos.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
+    ${r.errores.map((e) => `<div class="errores-lista"><strong>${esc(T.subirVarios.conErrores(e.archivo))}</strong><ul>${e.errores.slice(0, 3).map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}
+  </div>`;
+}
+
 export function cuerpoSubir() {
   const { vista, estado } = ctx;
   const propias = estado.importadas;
@@ -33,8 +42,9 @@ export function cuerpoSubir() {
       <span class="circulo-icono">${icono('subir', 28)}</span>
       <strong>${T.subir.elegir}</strong><small>${T.subir.formatos}</small>
     </label>
-    <input type="file" id="archivo" accept=".json,.csv,.txt,application/json,text/csv" class="oculto-visual" data-cambio="archivo">
+    <input type="file" id="archivo" accept=".json,.csv,.txt,application/json,text/csv" class="oculto-visual" data-cambio="archivo" multiple>
     ${resultado(vista.importacion)}
+    ${varios(vista.varios)}
     <div class="consejo">${T.subir.consejo}</div>
     <a class="boton boton-secundario" href="preguntas/constitucion.json" download="ejemplo-fidget-study.json">${T.subir.ejemplo}</a>
 

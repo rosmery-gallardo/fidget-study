@@ -13,6 +13,7 @@ function final(c) {
     <h1>${S.finTitulo}</h1>
     <p><strong>${S.finXP(r.xp)}</strong> · ${S.finAciertos(r.aciertos, r.total)}</p>
     <p>${r.faltan ? S.finFaltan(r.faltan) : S.finSinFaltas}</p>
+    ${r.nota !== null && r.nota !== undefined ? `<p><strong>${T.criterios.nota(r.nota.toLocaleString('es-ES'))}</strong></p>` : ''}
     <div class="espaciador"></div>
     <button class="boton" data-accion="caso-recomendado">${S.otroApartado}</button>
     <button class="boton boton-secundario" data-accion="ir" data-valor="supuestos">${S.volverLista}</button>
