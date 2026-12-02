@@ -1,0 +1,168 @@
+{
+  "meta": {
+    "nombre": "Supuestos prácticos (ejemplos)",
+    "bloque": "Escrito",
+    "descripcion": "Dos supuestos de ejemplo escritos para Fidget Study, al estilo de la prueba escrita de GSI. Los organismos son inventados.",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-02"
+  },
+  "preguntas": [],
+  "supuestos": [
+    {
+      "id": "sp-ayudas",
+      "titulo": "Sede para ayudas al alquiler",
+      "minutos": 10,
+      "enunciado": "La Agencia Estatal de Vivienda Joven (organismo inventado) va a lanzar una línea de ayudas al alquiler para personas de 18 a 35 años. Necesita un servicio en su sede electrónica para presentar la solicitud, consultar su estado y recibir la resolución. Se esperan unas 200.000 solicitudes en el primer mes, con picos en los primeros días. La solicitud incluye datos de identidad, de renta y del contrato de alquiler.",
+      "apartados": [
+        {
+          "id": "a",
+          "pregunta": "Propón una arquitectura para el servicio que soporte los picos de demanda.",
+          "pasos": [
+            {
+              "etiqueta": "Requisitos no funcionales",
+              "texto": "Estimar la carga (200.000 solicitudes en un mes, con picos al abrir el plazo) y fijar disponibilidad, tiempos de respuesta y seguridad exigidos.",
+              "porque": "Sin cifras de carga no se puede justificar ninguna decisión de arquitectura: el tribunal valora que partas del enunciado."
+            },
+            {
+              "etiqueta": "Arquitectura en capas",
+              "texto": "Separar presentación (formulario web), lógica de negocio (servicios o API) y datos (base de datos relacional), comunicadas mediante interfaces bien definidas.",
+              "porque": "Las capas permiten escalar y mantener cada parte por separado."
+            },
+            {
+              "etiqueta": "Escalabilidad horizontal",
+              "texto": "Varias instancias de los servidores de aplicación detrás de un balanceador de carga, que se pueden añadir en los días de más demanda.",
+              "porque": "Responde directamente al problema de los picos: se añade capacidad sin cambiar el diseño."
+            },
+            {
+              "etiqueta": "Alta disponibilidad de los datos",
+              "texto": "Base de datos con réplica y conmutación automática, y copias de seguridad periódicas fuera del sistema principal.",
+              "porque": "Un solo servidor de base de datos sería un punto único de fallo."
+            },
+            {
+              "etiqueta": "Seguridad según el ENS",
+              "texto": "Categorizar el sistema según el Esquema Nacional de Seguridad (Real Decreto 311/2022) y aplicar las medidas de su categoría: probablemente MEDIA, por los datos de renta.",
+              "porque": "En la Administración, la seguridad no es opcional: el ENS es la referencia que espera el tribunal."
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "pregunta": "¿Qué servicios comunes de la Administración utilizarías para identificar a la persona, registrar la solicitud y notificar la resolución?",
+          "pasos": [
+            {
+              "etiqueta": "Identificación",
+              "texto": "Integrar Cl@ve para que la persona se identifique con certificado electrónico, DNIe o Cl@ve PIN/permanente.",
+              "porque": "Reutilizar los servicios comunes evita desarrollar sistemas propios de identificación."
+            },
+            {
+              "etiqueta": "Registro electrónico",
+              "texto": "Dar entrada a cada solicitud en el registro electrónico, con número y fecha y hora de presentación, como exige el artículo 16 de la Ley 39/2015.",
+              "porque": "La fecha de registro decide si la solicitud entra en plazo."
+            },
+            {
+              "etiqueta": "No pedir lo que ya tiene la Administración",
+              "texto": "Consultar los datos de identidad y de renta a través de la Plataforma de Intermediación de Datos, en lugar de pedir documentos, conforme al artículo 28 de la Ley 39/2015.",
+              "porque": "Simplifica la solicitud y cumple el derecho a no aportar documentos que ya obran en poder de la Administración."
+            },
+            {
+              "etiqueta": "Notificación electrónica",
+              "texto": "Notificar la resolución a través de la Dirección Electrónica Habilitada única (DEHú), accesible también desde Carpeta Ciudadana.",
+              "porque": "La notificación es el último paso del procedimiento y tiene sus propias reglas en la Ley 39/2015."
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "pregunta": "¿Cómo garantizarías la protección de los datos personales de las personas solicitantes?",
+          "pasos": [
+            {
+              "etiqueta": "Base jurídica",
+              "texto": "El tratamiento se basa en el cumplimiento de una misión realizada en interés público o en el ejercicio de poderes públicos (artículo 6.1.e del RGPD).",
+              "porque": "Todo tratamiento necesita una base que lo legitime; aquí no hace falta pedir consentimiento."
+            },
+            {
+              "etiqueta": "Minimización",
+              "texto": "Recoger solo los datos necesarios para resolver la ayuda y fijar cuánto tiempo se conservan.",
+              "porque": "Es uno de los principios del artículo 5 del RGPD y reduce el riesgo si hay una brecha."
+            },
+            {
+              "etiqueta": "Evaluación de impacto",
+              "texto": "Hacer una evaluación de impacto (EIPD) por el volumen de personas y el tipo de datos, y registrar el tratamiento.",
+              "porque": "Un tratamiento a gran escala con datos económicos tiene un riesgo alto para los derechos de las personas."
+            },
+            {
+              "etiqueta": "Medidas técnicas",
+              "texto": "Cifrado en tránsito y en reposo, control de accesos por perfiles, registro de quién consulta cada expediente y copias de seguridad protegidas.",
+              "porque": "Concretar medidas técnicas demuestra que sabes llevar la norma a la práctica."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-ransomware",
+      "titulo": "Ataque de ransomware en un ministerio",
+      "minutos": 10,
+      "enunciado": "Un lunes a primera hora, el equipo de sistemas de un ministerio (inventado) detecta que varios servidores de ficheros tienen los archivos cifrados y aparece un mensaje pidiendo un rescate. Entre los ficheros afectados hay expedientes con datos personales de la ciudadanía. Eres la persona responsable de sistemas de guardia.",
+      "apartados": [
+        {
+          "id": "a",
+          "pregunta": "Describe la respuesta inmediata al incidente.",
+          "pasos": [
+            {
+              "etiqueta": "Contener",
+              "texto": "Aislar de la red los equipos afectados para frenar la propagación, sin apagarlos si se pueden conservar evidencias.",
+              "porque": "Lo primero es que el daño no crezca."
+            },
+            {
+              "etiqueta": "Avisar y escalar",
+              "texto": "Activar el procedimiento de gestión de incidentes, avisar a la persona responsable de seguridad y notificar al CCN-CERT.",
+              "porque": "En el sector público el CCN-CERT es el centro de respuesta de referencia y el ENS obliga a gestionar los incidentes."
+            },
+            {
+              "etiqueta": "Analizar",
+              "texto": "Identificar el alcance: qué sistemas y datos están afectados, cómo entró el atacante y desde cuándo.",
+              "porque": "Sin conocer el alcance no se puede recuperar con seguridad ni informar bien."
+            },
+            {
+              "etiqueta": "Brecha de datos personales",
+              "texto": "Como hay datos personales, notificar la brecha a la Agencia Española de Protección de Datos en un máximo de 72 horas (artículo 33 del RGPD).",
+              "porque": "Es un plazo legal con fecha y hora: el tribunal suele preguntarlo."
+            },
+            {
+              "etiqueta": "No pagar el rescate",
+              "texto": "No pagar: no garantiza recuperar los datos y financia nuevos ataques. Se recupera desde las copias de seguridad.",
+              "porque": "Es la recomendación de los organismos de ciberseguridad."
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "pregunta": "¿Cómo recuperarías el servicio y qué cambiarías para que no se repita?",
+          "pasos": [
+            {
+              "etiqueta": "Recuperar desde copias",
+              "texto": "Restaurar desde una copia de seguridad limpia, comprobando antes que no está infectada, en el orden de prioridad del plan de continuidad.",
+              "porque": "Restaurar una copia infectada repetiría el incidente."
+            },
+            {
+              "etiqueta": "Objetivos RTO y RPO",
+              "texto": "Revisar si se cumplieron el tiempo máximo de recuperación (RTO) y la pérdida máxima de datos aceptable (RPO) del plan.",
+              "porque": "Son las dos métricas clave de cualquier plan de continuidad."
+            },
+            {
+              "etiqueta": "Copias 3-2-1",
+              "texto": "Aplicar la regla 3-2-1: tres copias, en dos soportes distintos y una fuera de línea o inmutable.",
+              "porque": "La copia fuera de línea es la que el ransomware no puede cifrar."
+            },
+            {
+              "etiqueta": "Lecciones aprendidas",
+              "texto": "Corregir la vía de entrada (parches, doble factor, segmentación de red), formar al personal y documentar el incidente.",
+              "porque": "Cerrar el incidente sin aprender de él deja la puerta abierta al siguiente."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
