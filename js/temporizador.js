@@ -18,13 +18,15 @@ export function pararTemporizador() {
 
 export function actualizarAnillo() {
   const anillo = document.getElementById('anillo');
-  if (!ctx.sesion || !anillo) return;
-  const frac = Math.min(1, (Date.now() - ctx.sesion.inicio) / (CONFIG.minutosSesion * 60 * 1000));
+  const s = ctx.vista.pantalla === 'caso' ? ctx.caso : ctx.sesion;
+  if (!s || !anillo) return;
+  const minutos = s.minutos || CONFIG.minutosSesion;
+  const frac = Math.min(1, (Date.now() - s.inicio) / (minutos * 60 * 1000));
   anillo.setAttribute('stroke-dashoffset', (CIRCUNFERENCIA * (1 - frac)).toFixed(1));
-  if (frac >= 1 && !ctx.sesion.avisado) {
-    ctx.sesion.avisado = true;
+  if (frac >= 1 && !s.avisado) {
+    s.avisado = true;
     const aviso = document.getElementById('aviso-tiempo');
-    if (aviso) aviso.innerHTML = `<div class="aviso-tiempo" role="status">${T.leccion.avisoTiempo}</div>`;
+    if (aviso) aviso.innerHTML = `<div class="aviso-tiempo" role="status">${T.leccion.avisoTiempoDe(minutos)}</div>`;
   }
 }
 

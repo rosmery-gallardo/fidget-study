@@ -10,6 +10,9 @@ export const CONFIG = {
   metaXPDiaDificil: 20,
   minimoDiaDificil: 5,
   preguntasModoEscuchar: 15,
+  minutosSupuesto: 10,
+  xpSupuesto: 10,
+  xpPaso: 2,
 };
 
 export const AJUSTES_INICIALES = {

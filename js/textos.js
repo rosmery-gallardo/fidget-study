@@ -1,4 +1,5 @@
 import { CONFIG } from './config.js';
+import { TS } from './textos-supuestos.js';
 import { plural } from './utilidades.js';
 
 export const T = {
@@ -59,7 +60,7 @@ export const T = {
     truco: 'Truco:',
     volvera: 'Te la volveré a preguntar más tarde.',
     continuar: 'Continuar',
-    avisoTiempo: `¡Ya van ${CONFIG.minutosSesion} minutos! Puedes salir aquí (lo hecho cuenta) o seguir.`,
+    avisoTiempoDe: (min) => `¡Ya van ${min} minutos! Puedes salir aquí (lo hecho cuenta) o seguir.`,
     anuncioPregunta: (i, total) => `Pregunta ${i} de ${total}`,
     anuncioBien: `Correcto. Más ${CONFIG.xpAcierto} XP.`,
     anuncioMal: (letra) => `Incorrecto.${letra ? ` La correcta es la ${letra}.` : ''}`,
@@ -97,7 +98,7 @@ export const T = {
     seDivide: `Se divide sola en lecciones cortas de ${CONFIG.preguntasPorLeccion} preguntas`,
     nombreUnidad: 'Nombre del tema',
     crear: 'Crear tema',
-    consejo: '¿Tienes un PDF? Pásaselo a Claude y pídele: «conviértelo en preguntas para Fidget Study con el formato del README».',
+    consejo: '¿Tienes un PDF? Pásaselo a tu IA de confianza y pídele: «conviértelo en preguntas para Fidget Study con el formato del README».',
     ejemplo: 'Descargar archivo de ejemplo',
     tusTemas: 'Tus temas subidos',
     preguntas: (n) => plural(n, 'pregunta', 'preguntas'),
@@ -138,6 +139,8 @@ export const T = {
     frasePrueba: 'Hola, soy Fidget. Así sonará el modo escuchar.',
     nota: 'Los ajustes se guardan solo en este móvil.',
   },
+
+  supuestos: TS,
 
   escuchar: {
     titulo: 'Modo escuchar',

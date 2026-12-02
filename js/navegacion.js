@@ -3,12 +3,14 @@ import { ctx } from './estado.js';
 import { pantallas } from './pantallas/index.js';
 import { actualizarAnillo } from './temporizador.js';
 
+export const CON_TEMPORIZADOR = ['leccion', 'caso'];
+
 const contenedor = () => document.getElementById('app');
 
 export function render() {
   const app = contenedor();
   app.innerHTML = pantallas[ctx.vista.pantalla]();
-  if (ctx.vista.pantalla === 'leccion') { actualizarAnillo(); mostrarPanel(app); }
+  if (CON_TEMPORIZADOR.includes(ctx.vista.pantalla)) { actualizarAnillo(); mostrarPanel(app); }
   moverFoco(app);
 }
 

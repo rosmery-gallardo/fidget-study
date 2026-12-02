@@ -2,7 +2,8 @@ import { acciones, cambiarAjuste, cambios } from './acciones.js';
 import { aplicarAjustes, vigilarTemaDelMovil } from './accesibilidad.js';
 import { ctx, iniciarEstado } from './estado.js';
 import { procesar } from './importar.js';
-import { alSalir, ir, render } from './navegacion.js';
+import { CON_TEMPORIZADOR, alSalir, ir, render } from './navegacion.js';
+import { montarSupuestos } from './supuestos.js';
 import { montarUnidades } from './temas.js';
 import { pararTemporizador } from './temporizador.js';
 import { pararEscucha } from './voz.js';
@@ -36,12 +37,13 @@ export async function arrancar() {
   aplicarAjustes();
   vigilarTemaDelMovil();
   conectarEventos();
-  alSalir((destino) => { if (destino !== 'leccion') pararTemporizador(); });
+  alSalir((destino) => { if (!CON_TEMPORIZADOR.includes(destino)) pararTemporizador(); });
   alSalir((destino) => { if (destino !== 'escuchar') pararEscucha(); });
   render();
   await cargarTemasIncluidos();
   montarUnidades();
-  ir(ctx.unidades.length ? 'inicio' : 'subir', {}, { enfocar: false });
+  montarSupuestos();
+  ir(ctx.unidades.length || ctx.supuestos.length ? 'inicio' : 'subir', {}, { enfocar: false });
 }
 
 globalThis.__fidget = { ctx };

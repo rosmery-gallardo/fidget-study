@@ -1,3 +1,5 @@
+import { revisarSupuestos } from './importar-supuestos.js';
+
 export const LETRAS = ['A', 'B', 'C', 'D', 'E', 'F'];
 
 function lineaDe(texto, posicion) {
@@ -41,10 +43,11 @@ function revisar(datos) {
   const errores = [];
   if (!datos || typeof datos !== 'object') return { errores: ['El archivo está vacío.'] };
   const meta = datos.meta || {};
-  const lista = datos.preguntas || datos.cards;
+  const lista = datos.preguntas || datos.cards || [];
   if (!meta.nombre) errores.push('Falta "meta.nombre": el nombre del tema.');
-  if (!Array.isArray(lista) || lista.length === 0) {
-    errores.push('Falta la lista "preguntas" o está vacía.');
+  const supuestos = datos.supuestos ? revisarSupuestos(datos.supuestos, errores) : [];
+  if (!Array.isArray(lista) || (lista.length === 0 && supuestos.length === 0)) {
+    errores.push('Falta la lista "preguntas" (o "supuestos") o está vacía.');
     return { errores };
   }
 
@@ -90,6 +93,7 @@ function revisar(datos) {
       id: (meta.nombre).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-'),
       meta,
       preguntas,
+      supuestos,
     },
   };
 }

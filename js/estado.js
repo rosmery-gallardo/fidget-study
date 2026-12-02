@@ -7,13 +7,15 @@ export const ctx = {
   sesion: null,
   incluidas: [],
   unidades: [],
+  supuestos: [],
+  caso: null,
   almacen: null,
 };
 
 export function estadoInicial() {
   return {
     version: VERSION_DATOS,
-    importadas: [], hechas: {}, tarjetas: {}, errores: [], xp: 0, dias: {},
+    importadas: [], hechas: {}, tarjetas: {}, errores: [], xp: 0, dias: {}, supuestos: {},
     unidadActiva: null, ajustes: { ...AJUSTES_INICIALES },
   };
 }

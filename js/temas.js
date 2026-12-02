@@ -2,7 +2,7 @@ import { CONFIG } from './config.js';
 import { ctx } from './estado.js';
 
 export function montarUnidades() {
-  ctx.unidades = [...ctx.incluidas, ...ctx.estado.importadas];
+  ctx.unidades = [...ctx.incluidas, ...ctx.estado.importadas].filter((u) => u.preguntas.length > 0);
 }
 
 export function leccionesDe(unidad) {

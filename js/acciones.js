@@ -1,9 +1,11 @@
+import { accionesSupuestos } from './acciones-supuestos.js';
 import { anunciar, aplicarAjustes, enfocarDespues } from './accesibilidad.js';
 import { ctx, diaDeHoy, guardar, restaurar } from './estado.js';
 import { LETRAS, procesar } from './importar.js';
 import { textoPregunta } from './lectura.js';
 import { ir, render } from './navegacion.js';
 import { avanzar, crearSesion, preguntaActual, registrar, siguienteRecomendada } from './sesion.js';
+import { montarSupuestos } from './supuestos.js';
 import { montarUnidades } from './temas.js';
 import { girarEspiral, iniciarTemporizador, pararTemporizador } from './temporizador.js';
 import { T } from './textos.js';
@@ -28,7 +30,9 @@ function responder(correcta, elegida) {
 }
 
 export const acciones = {
+  ...accionesSupuestos,
   ir: (valor) => ir(valor),
+  'prueba-escrita': () => ir('supuestos'),
   leccion: (valor) => empezar('leccion', valor),
   una: () => empezar('una'),
   repaso: () => empezar('repaso'),
@@ -64,13 +68,14 @@ export const acciones = {
     ctx.estado.unidadActiva = u.id;
     guardar();
     montarUnidades();
-    ir('inicio');
+    montarSupuestos();
+    ir(u.preguntas.length ? 'inicio' : 'supuestos');
   },
   'quitar-unidad': (valor) => {
     if (ctx.vista.confirmarQuitar !== valor) { ctx.vista.confirmarQuitar = valor; render(); return; }
     ctx.estado.importadas = ctx.estado.importadas.filter((x) => x.id !== valor);
     if (ctx.estado.unidadActiva === valor) ctx.estado.unidadActiva = null;
-    guardar(); montarUnidades(); ctx.vista.confirmarQuitar = null; render();
+    guardar(); montarUnidades(); montarSupuestos(); ctx.vista.confirmarQuitar = null; render();
   },
   exportar: () => exportar(),
 
@@ -120,6 +125,7 @@ export const cambios = {
     try {
       restaurar(JSON.parse(texto));
       montarUnidades();
+      montarSupuestos();
       aplicarAjustes();
       ctx.vista.mensaje = T.subir.restaurada;
     } catch {
