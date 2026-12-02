@@ -33,14 +33,17 @@ globalThis.matchMedia = () => ({ matches: false, addEventListener() {} });
 const { ctx, iniciarEstado } = await import('../js/estado.js');
 const { procesar } = await import('../js/importar.js');
 const { montarUnidades } = await import('../js/temas.js');
+const { montarSupuestos } = await import('../js/supuestos.js');
 
 export function reiniciar(almacen = crearAlmacen()) {
   iniciarEstado(almacen);
   ctx.vista = { pantalla: 'inicio' };
   ctx.sesion = null;
+  ctx.caso = null;
   const indice = JSON.parse(leerArchivo('preguntas/indice.json'));
   ctx.incluidas = indice.unidades.map((f) => procesar(leerArchivo(`preguntas/${f}`), f).unidad);
   montarUnidades();
+  montarSupuestos();
   return { ctx, almacen, contenedor, anuncios, raiz: globalThis.document.documentElement };
 }
 

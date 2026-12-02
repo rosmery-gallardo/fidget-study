@@ -7,6 +7,7 @@ import { acciones } from '../js/acciones.js';
 import { ctx } from '../js/estado.js';
 import { pantallas } from '../js/pantallas/index.js';
 import { crearSesion } from '../js/sesion.js';
+import { crearCaso } from '../js/supuestos.js';
 
 const modulos = archivosDelProyecto().filter((f) => f.startsWith('js/') && f.endsWith('.js'));
 
@@ -26,7 +27,7 @@ describe('Arquitectura escalable', () => {
 
   test('todas las pantallas del registro se dibujan sin errores', () => {
     reiniciar();
-    for (const nombre of Object.keys(pantallas).filter((p) => !['leccion', 'fin'].includes(p))) {
+    for (const nombre of Object.keys(pantallas).filter((p) => !['leccion', 'fin', 'caso'].includes(p))) {
       ctx.vista = { pantalla: nombre };
       assert.ok(pantallas[nombre]().length > 50, nombre);
     }
@@ -34,11 +35,16 @@ describe('Arquitectura escalable', () => {
     assert.match(pantallas.leccion(), /class="pregunta"/);
     ctx.vista = { pantalla: 'fin', resumen: { tipo: 'leccion', xp: 10, aciertos: 1, total: 1, segundos: 60 } };
     assert.match(pantallas.fin(), /celebracion/);
+    for (const nivel of ['ver', 'ordenar', 'completar', 'resolver']) {
+      assert.ok(crearCaso('sp-ayudas/a', nivel));
+      ctx.vista = { pantalla: 'caso' };
+      assert.equal((pantallas.caso().match(/<h1[\s>]/g) || []).length, 1, nivel);
+    }
   });
 
   test('cada pantalla tiene un único título h1 (para orientarse con lector de pantalla)', () => {
     reiniciar();
-    for (const nombre of ['inicio', 'subir', 'ajustes', 'escuchar']) {
+    for (const nombre of ['inicio', 'subir', 'ajustes', 'escuchar', 'supuestos']) {
       ctx.vista = { pantalla: nombre };
       assert.equal((pantallas[nombre]().match(/<h1[\s>]/g) || []).length, 1, nombre);
     }

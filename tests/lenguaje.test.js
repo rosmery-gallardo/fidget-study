@@ -33,7 +33,7 @@ const REGLAS = {
 const frases = (codigo) => [...codigo.matchAll(/'([^'\n]*)'|`([^`]*)`|"([^"\n]*)"/g)].map((m) => m[1] ?? m[2] ?? m[3]);
 
 const archivosDeTexto = [
-  'js/textos.js', 'js/importar.js',
+  'js/textos.js', 'js/textos-supuestos.js', 'js/importar.js', 'js/importar-supuestos.js',
   ...fs.readdirSync(new URL('../js/pantallas/', import.meta.url)).map((f) => `js/pantallas/${f}`),
 ];
 
@@ -51,8 +51,9 @@ describe('Lenguaje inclusivo en la interfaz', () => {
   test('el README y las explicaciones de las preguntas tampoco usan lenguaje capacitista, condescendiente ni de culpa', () => {
     const textos = [['README.md', leerArchivo('README.md')]];
     for (const f of JSON.parse(leerArchivo('preguntas/indice.json')).unidades) {
-      const { preguntas } = JSON.parse(leerArchivo(`preguntas/${f}`));
+      const { preguntas = [], supuestos = [] } = JSON.parse(leerArchivo(`preguntas/${f}`));
       textos.push([f, preguntas.map((q) => `${q.explicacion || ''} ${q.truco || ''}`).join('\n')]);
+      textos.push([f, supuestos.flatMap((sp) => [sp.enunciado, ...sp.apartados.flatMap((a) => [a.pregunta, ...a.pasos.map((x) => `${x.texto} ${x.porque}`)])]).join('\n')]);
     }
     for (const [archivo, texto] of textos) {
       for (const regla of ['condescendencia (da por hecho que es fácil)', 'lenguaje capacitista', 'culpa o castigo', 'trato infantil o paternalista']) {
