@@ -15,9 +15,10 @@ function resultado(p) {
   return `<div class="tarjeta" style="margin-top:12px">
       <p class="nota" style="margin:0;font-weight:800">${T.subir.detectado}</p>
       <p class="dato" style="margin:6px 0 0">${esc(p.archivo)}</p>
-      <p class="nota" style="margin-top:2px">${T.subir.encontradas(p.unidad.preguntas.length)}</p>
-      <div class="pildoras">${leccionesDe(p.unidad).map((g, i) => `<span class="pildora">${T.subir.leccion(i + 1, g.length)}</span>`).join('')}</div>
-      <p class="nota">${T.subir.seDivide}</p>
+      ${p.unidad.preguntas.length ? `<p class="nota" style="margin-top:2px">${T.subir.encontradas(p.unidad.preguntas.length)}</p>` : ''}
+      ${p.unidad.supuestos.length ? `<p class="nota" style="margin-top:2px">${T.supuestos.subirEncontrados(p.unidad.supuestos.length)}</p>` : ''}
+      ${p.unidad.preguntas.length ? `<div class="pildoras">${leccionesDe(p.unidad).map((g, i) => `<span class="pildora">${T.subir.leccion(i + 1, g.length)}</span>`).join('')}</div>
+      <p class="nota">${T.subir.seDivide}</p>` : ''}
     </div>
     <label class="campo" for="nombre-unidad">${T.subir.nombreUnidad}</label>
     <input class="texto" id="nombre-unidad" value="${esc(p.unidad.meta.nombre)}">
@@ -38,7 +39,7 @@ export function cuerpoSubir() {
     <a class="boton boton-secundario" href="preguntas/constitucion.json" download="ejemplo-fidget-study.json">${T.subir.ejemplo}</a>
 
     ${propias.length ? `<h2 class="seccion">${T.subir.tusTemas}</h2><div class="lista-unidades">${propias.map((u) => `
-      <div class="fila-unidad"><span>${esc(u.meta.nombre)} · ${T.subir.preguntas(u.preguntas.length)}</span>
+      <div class="fila-unidad"><span>${esc(u.meta.nombre)} · ${u.preguntas.length ? T.subir.preguntas(u.preguntas.length) : T.supuestos.subirEncontrados((u.supuestos || []).length)}</span>
       <button data-accion="quitar-unidad" data-valor="${esc(u.id)}">${vista.confirmarQuitar === u.id ? T.subir.confirmarQuitar : T.subir.quitar}</button></div>`).join('')}</div>` : ''}
 
     <h2 class="seccion">${T.subir.copia}</h2>

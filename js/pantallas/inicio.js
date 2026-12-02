@@ -78,6 +78,7 @@ export function inicio() {
 
     <section class="zona-acciones" aria-label="${T.inicio.zonaAtajos}">
       ${botonAccion('una', 'accion-una', 'rayo', T.inicio.una, T.inicio.unaSub)}
+      ${ctx.supuestos.length ? botonAccion('prueba-escrita', 'accion-escrita', 'lapiz', T.supuestos.accion, T.supuestos.accionSub) : ''}
       ${repaso ? botonAccion('repaso', 'accion-repaso', 'repetir', T.inicio.repaso, T.inicio.repasoSub(repaso)) : ''}
       ${errores ? botonAccion('errores', 'accion-errores', 'repetir', T.inicio.errores, T.inicio.erroresSub(errores)) : ''}
     </section>
