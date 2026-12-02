@@ -91,6 +91,17 @@ Lo haces una sola vez. Son 4 partes y tardas unos 15 minutos.
 - Si fallas una pregunta, vuelve a salir al final de la lección.
 - **La X** te saca de la lección cuando quieras. Lo que hayas respondido ya cuenta.
 
+### Prueba escrita ✍️
+
+En el inicio, pulsa **Prueba escrita**. Cada supuesto práctico tiene varios apartados y cada apartado se practica en **4 niveles**, de más ayuda a menos:
+
+1. **Ver:** lees la solución paso a paso. Antes de ver el porqué de cada paso, piensa tú por qué va ahí.
+2. **Ordenar:** los pasos salen desordenados. Muévelos con las flechas y pulsa **Comprobar el orden**.
+3. **Completar:** faltan algunos pasos y los escribes tú. Cada vez faltan más, empezando por el final.
+4. **Resolver:** escribes la solución entera, con temporizador de 10 minutos. Vale un esquema con palabras clave.
+
+En Completar y Resolver comparas lo que escribiste con una buena respuesta y marcas cada punto: **Lo tengo**, **A medias** o **Me faltó**. Lo que te faltó vuelve más tarde para repasarlo. Si no sabes por dónde empezar, pulsa **Siguiente recomendado**.
+
 ### Modo escuchar 🎧
 
 Pulsa **Escuchar** en la barra de abajo y luego **Empezar**. Fidget lee la pregunta, espera 4 segundos para que pienses y luego lee la respuesta con el truco. Puedes guardar el móvil en el bolsillo.
@@ -188,11 +199,56 @@ pregunta;A;B;C;D;correcta;explicacion;truco
 
 Si dejas vacías las columnas A, B, C y D, la fila se convierte en una **tarjeta** y su respuesta es la columna `explicacion`. El nombre del tema será el nombre del archivo.
 
-### Convertir un PDF en preguntas con Claude
+### Supuestos prácticos para la prueba escrita
 
-Sube el PDF del tema a un chat con Claude y escribe:
+Un archivo puede llevar, además de `preguntas` (o en vez de ellas), una lista `supuestos`:
+
+```json
+{
+  "meta": { "nombre": "Supuestos de seguridad" },
+  "supuestos": [
+    {
+      "id": "sp-copias",
+      "titulo": "Copias de seguridad de un organismo",
+      "minutos": 10,
+      "enunciado": "El organismo X no tiene copias fuera de línea y…",
+      "apartados": [
+        {
+          "id": "a",
+          "pregunta": "Propón una política de copias de seguridad.",
+          "pasos": [
+            { "etiqueta": "Inventario", "texto": "Qué sistemas y datos hay que copiar y con qué prioridad.", "porque": "No se puede proteger lo que no se conoce." },
+            { "etiqueta": "RPO y RTO", "texto": "Cuántos datos se pueden perder y en cuánto tiempo hay que recuperar.", "porque": "Deciden cada cuánto copiar." },
+            { "etiqueta": "Regla 3-2-1", "texto": "Tres copias, en dos soportes y una fuera de línea.", "porque": "La copia fuera de línea resiste al ransomware." }
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
+
+| Campo | ¿Obligatorio? | Qué poner |
+|---|---|---|
+| `titulo` | ✅ | El nombre corto del caso |
+| `enunciado` | ✅ | El caso tal y como lo plantearía el tribunal |
+| `minutos` | No | El tiempo del nivel Resolver (si no, 10) |
+| `apartados` | ✅ | Las preguntas del caso; cada una con su `pregunta` y sus `pasos` |
+| `pasos` | ✅ (de 3 a 8) | La solución, en orden. Cada paso con `etiqueta` (nombre corto), `texto` y, opcional, `porque` |
+
+El orden de los pasos en el archivo es el orden correcto: la app los desordena sola en el nivel Ordenar.
+
+### Convertir un PDF en preguntas con tu IA de confianza
+
+Sube el PDF del tema a un chat con tu IA de confianza y escribe:
 
 > Convierte este tema en 20 preguntas para Fidget Study, en el formato JSON del README (meta + preguntas). Mezcla tests de 4 opciones y algunas tarjetas. Pon una explicación corta y un truco para memorizar en cada una. La legislación es la vigente a fecha de hoy.
+
+Para un supuesto práctico:
+
+> Escribe la solución de este supuesto en el formato "supuestos" del README de Fidget Study: un apartado por pregunta, de 3 a 6 pasos por apartado, cada paso con una etiqueta corta, el texto y el porqué. Cita las leyes con su artículo.
+
+Revisa siempre lo que te devuelva antes de estudiarlo: una IA también se equivoca.
 
 Guarda lo que te devuelva en un archivo `.json` y súbelo en **Subir**.
 
@@ -259,17 +315,22 @@ fidget-study/
 │   ├── sesion.js         una ronda de estudio: preguntas, aciertos, XP
 │   ├── repaso.js         el repaso espaciado (usa ts-fsrs)
 │   ├── importar.js       lee y revisa tus archivos .json y .csv
+│   ├── importar-supuestos.js  revisa los supuestos prácticos de un archivo
+│   ├── supuestos.js      la prueba escrita: los 4 niveles, el progreso y el repaso
+│   ├── textos-supuestos.js    las frases de la prueba escrita
 │   ├── acciones.js       qué hace cada botón
+│   ├── acciones-supuestos.js  qué hace cada botón de la prueba escrita
 │   ├── navegacion.js     dibujar la pantalla y cambiar de pantalla
 │   ├── accesibilidad.js  ajustes visuales, foco y avisos para lectores de pantalla
 │   ├── temporizador.js   la espiral que se llena y gira
 │   ├── voz.js            el modo escuchar
 │   ├── lectura.js        cómo se lee en voz alta una pregunta
 │   ├── dibujos.js        Fidget, los iconos y la espiral
-│   └── pantallas/        una pantalla por archivo (inicio, lección, fin, subir, ajustes, escuchar)
+│   └── pantallas/        una pantalla por archivo (inicio, lección, fin, subir, ajustes, escuchar, supuestos y caso)
 ├── preguntas/
 │   ├── indice.json       la lista de temas incluidos
-│   └── constitucion.json 25 preguntas de la Constitución Española
+│   ├── constitucion.json 25 preguntas de la Constitución Española
+│   └── supuestos.json    2 supuestos prácticos de ejemplo (organismos inventados)
 ├── vendor/
 │   └── ts-fsrs.umd.js    el algoritmo de repaso espaciado (FSRS)
 ├── fuentes/              la tipografía Nunito, para no depender de Google Fonts
@@ -297,16 +358,17 @@ Está hecha con HTML, CSS y JavaScript normal, con módulos del propio navegador
 
 ## 6. Pruebas
 
-Hay **103 pruebas automáticas**:
+Hay **126 pruebas automáticas**:
 
 | Qué comprueban | Archivo | Cuántas |
 |---|---|---|
-| **Lógica:** racha, protector, día difícil, XP, errores, repaso espaciado, importar JSON y CSV, copias de seguridad y preguntas incluidas | `tests/unitarios.test.js` | 28 |
+| **Lógica:** racha, protector, día difícil, XP, errores, repaso espaciado, importar JSON y CSV, copias de seguridad y preguntas incluidas | `tests/unitarios.test.js` | 29 |
 | **Seguridad y privacidad:** nada sale del móvil, el código malicioso de un archivo no se ejecuta, y no hay DNI, tarjetas, teléfonos, correos, claves, copias ni exámenes del INAP en el repositorio | `tests/seguridad.test.js` | 22 |
 | **Lenguaje inclusivo:** sin masculino genérico, paternalismo, condescendencia, lenguaje capacitista ni culpa | `tests/lenguaje.test.js` | 8 |
+| **Prueba escrita:** formato de los supuestos, los 4 niveles, cuándo se desbloquea cada uno, que lo que te faltó vuelva al repaso, el intercalado y que lo que escribes no pueda inyectar código | `tests/supuestos.test.js` | 14 |
 | **Arquitectura:** módulos pequeños, cada botón con su acción, cada pantalla con su título, lista para usar sin internet al día, sin colores sueltos | `tests/arquitectura.test.js` | 8 |
-| **Accesibilidad WCAG 2.2 AA (axe-core)** en todas las pantallas, con 5 combinaciones de colores y letra, más teclado, foco, lector de pantalla, botones de 44 px y letra al 200 % | `tests/e2e/accesibilidad.spec.js` | 21 |
-| **La app en un navegador:** lección completa, subir archivos, sin internet y responsive en 320, 390, 768 y 1280 px | `tests/e2e/app.spec.js` | 16 |
+| **Accesibilidad WCAG 2.2 AA (axe-core)** en todas las pantallas, con 5 combinaciones de colores y letra, más teclado, foco, lector de pantalla, botones de 44 px y letra al 200 %, incluida la prueba escrita | `tests/e2e/accesibilidad.spec.js` | 26 |
+| **La app en un navegador:** lección completa, los 4 niveles de un supuesto, ordenar solo con teclado, subir archivos, sin internet y responsive en 320, 390, 768 y 1280 px | `tests/e2e/app.spec.js` | 19 |
 
 Para ejecutarlas necesitas Node.js 20 o superior:
 

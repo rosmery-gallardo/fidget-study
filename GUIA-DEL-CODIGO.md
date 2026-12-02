@@ -52,6 +52,7 @@ Cada archivo de `js/` hace **una sola cosa** y tiene menos de 200 líneas. Una p
   │ sola con Node)                   │     └──────────────┘
   │ sesion.js  racha.js  temas.js    │
   │ repaso.js  importar.js           │
+  │ supuestos.js (prueba escrita)    │
   └────────────────┬─────────────────┘
                    ▼
             ┌──────────────┐      ┌──────────────┐
@@ -62,11 +63,11 @@ Cada archivo de `js/` hace **una sola cosa** y tiene menos de 200 líneas. Una p
 
 | Capa | Archivos | Regla |
 |---|---|---|
-| **Configuración** | `config.js`, `textos.js` | Solo datos. Cambiar un número o una frase no rompe nada |
+| **Configuración** | `config.js`, `textos.js`, `textos-supuestos.js` | Solo datos. Cambiar un número o una frase no rompe nada |
 | **Datos** | `estado.js` | El único sitio que lee y escribe en el móvil (`localStorage`) |
-| **Lógica** | `sesion.js`, `racha.js`, `temas.js`, `repaso.js`, `importar.js`, `utilidades.js`, `lectura.js` | No tocan la pantalla. Por eso se prueban en un segundo con Node |
+| **Lógica** | `sesion.js`, `racha.js`, `temas.js`, `repaso.js`, `importar.js`, `importar-supuestos.js`, `supuestos.js`, `utilidades.js`, `lectura.js` | No tocan la pantalla. Por eso se prueban en un segundo con Node |
 | **Pantalla** | `pantallas/*.js`, `dibujos.js` | Solo devuelven HTML a partir de los datos. No cambian nada |
-| **Conexión** | `acciones.js`, `navegacion.js`, `accesibilidad.js`, `temporizador.js`, `voz.js`, `app.js` | Unen la pantalla con la lógica |
+| **Conexión** | `acciones.js`, `acciones-supuestos.js`, `navegacion.js`, `accesibilidad.js`, `temporizador.js`, `voz.js`, `app.js` | Unen la pantalla con la lógica |
 
 **Por qué así:** si mañana cambias el diseño, la lógica no se toca; si cambias cómo se calcula la racha, las pantallas no se tocan. Cada cambio queda en uno o dos archivos.
 
@@ -148,6 +149,15 @@ La prueba "todos los botones tienen su acción" te avisa si te olvidas del paso 
 2. Su título en `T.leccion.titulo` (`textos.js`).
 3. Un botón con `data-accion` y su acción, que llame a `empezar('simulacro')`.
 
+### Un supuesto práctico nuevo
+Añádelo a la lista `"supuestos"` de `preguntas/supuestos.json` (o de un archivo nuevo, listado en `indice.json`). Cada apartado necesita entre 3 y 8 pasos con `etiqueta` y `texto`; `porque` es opcional pero muy recomendable para el nivel Ver.
+
+### Un nivel nuevo en la prueba escrita
+1. Su nombre en `NIVELES` (`supuestos.js`), en el orden que toque.
+2. Su función de dibujo en `pantallas/caso-niveles.js` y su entrada en `NIVEL_PANTALLA`.
+3. Sus textos en `textos-supuestos.js` (`niveles` y `nivelesAyuda`).
+4. Qué pasa al terminarlo, en `terminarCaso()`.
+
 ### Cambiar los datos guardados
 Sube `VERSION_DATOS` en `config.js` y añade la conversión en `normalizar()` (`estado.js`). Así los datos antiguos del móvil se convierten solos y nadie pierde su progreso.
 
@@ -169,6 +179,12 @@ Ejecuta `npm run preparar`. Si te olvidas, la prueba "archivos-offline.json est�
 | "Una más" elige por ti | `siguienteRecomendada()` | Una decisión menos |
 | Respuesta al momento con truco | `pantallas/leccion.js` | El refuerzo inmediato mantiene la motivación |
 | "Terminar por hoy" igual de grande | `pantallas/fin.js` | Parar es válido |
+| Prueba escrita en 4 niveles (ver, ordenar, completar, resolver) | `supuestos.js`, `pantallas/caso-niveles.js` | Ejemplos resueltos que se van desvaneciendo: menos carga para la memoria de trabajo al principio |
+| Pasos con nombre corto | `etiqueta` en cada paso | Los nombres de los pasos ayudan a ver la estructura de la solución |
+| Ordenar con flechas, no arrastrando | `mover()` | Funciona con teclado, lector de pantalla y poca precisión (WCAG 2.5.7) |
+| Vale un esquema en vez de un texto entero | `textos-supuestos.js` | Escribir mucho bloquea; recordar la idea es lo importante |
+| Lo que te faltó vuelve al repaso | `terminarCaso()`, `pendientesSupuestos()` | Recordar con corrección y espaciar son las técnicas con más evidencia |
+| "Siguiente recomendado" intercala casos | `recomendado()` | Mezclar casos ayuda a distinguir cuándo usar cada solución, y es una decisión menos |
 
 La perspectiva de género y el vocabulario están en [LINEAMIENTOS.md](LINEAMIENTOS.md).
 
@@ -208,12 +224,13 @@ Los temas (claro, oscuro, alto contraste) son **solo variables de CSS**: `accesi
 
 | Archivo | Qué comprueba | Cuántas | Necesita |
 |---|---|---|---|
-| `tests/unitarios.test.js` | La lógica: racha, día difícil, importar, XP, errores, repaso espaciado, copias de seguridad | 28 | Solo Node.js |
+| `tests/unitarios.test.js` | La lógica: racha, día difícil, importar, XP, errores, repaso espaciado, copias de seguridad | 29 | Solo Node.js |
 | `tests/seguridad.test.js` | Privacidad, XSS y datos sensibles en el repositorio | 22 | Solo Node.js |
 | `tests/lenguaje.test.js` | El vocabulario de LINEAMIENTOS.md y que no haya frases fuera de `textos.js` | 8 | Solo Node.js |
+| `tests/supuestos.test.js` | La prueba escrita: formato del archivo, los 4 niveles, desbloqueo, repaso de lo que faltó, intercalado y pantallas | 14 | Solo Node.js |
 | `tests/arquitectura.test.js` | Que siga siendo escalable: módulos pequeños, botones con su acción, un `h1` por pantalla, lista sin internet al día, sin colores sueltos | 8 | Solo Node.js |
-| `tests/e2e/accesibilidad.spec.js` | WCAG 2.2 AA con axe-core en 5 combinaciones, más teclado, foco, lector de pantalla, 44 px, zoom al 200 %, animaciones y forced-colors | 21 | Node.js + Playwright |
-| `tests/e2e/app.spec.js` | La app completa en un navegador: lección, subir, sin internet, responsive | 16 | Node.js + Playwright |
+| `tests/e2e/accesibilidad.spec.js` | WCAG 2.2 AA con axe-core en 5 combinaciones, más teclado, foco, lector de pantalla, 44 px, zoom al 200 %, animaciones y forced-colors (también en las pantallas de la prueba escrita) | 26 | Node.js + Playwright |
+| `tests/e2e/app.spec.js` | La app completa en un navegador: lección, prueba escrita, subir, sin internet, responsive | 19 | Node.js + Playwright |
 
 ### Cómo ejecutarlas
 
@@ -221,7 +238,7 @@ Los temas (claro, oscuro, alto contraste) son **solo variables de CSS**: `accesi
 npm install                          # solo la primera vez
 npx playwright install chromium      # solo la primera vez
 npm test                             # lógica, seguridad, lenguaje y arquitectura (1 segundo)
-npm run test:e2e                     # accesibilidad y navegador (unos 35 segundos)
+npm run test:e2e                     # accesibilidad y navegador (algo más de un minuto)
 npm run test:todo                    # todas
 npm start                            # abre la app en http://localhost:4173
 npm run preparar                     # actualiza archivos-offline.json
@@ -285,6 +302,7 @@ globalThis.matchMedia = () => ({ matches: false, addEventListener() {} });
 const { ctx, iniciarEstado } = await import('../js/estado.js');
 const { procesar } = await import('../js/importar.js');
 const { montarUnidades } = await import('../js/temas.js');
+const { montarSupuestos } = await import('../js/supuestos.js');
 ```
 
 Deja la app como recién abierta: progreso vacío y los temas incluidos cargados.
@@ -294,9 +312,11 @@ export function reiniciar(almacen = crearAlmacen()) {
   iniciarEstado(almacen);
   ctx.vista = { pantalla: 'inicio' };
   ctx.sesion = null;
+  ctx.caso = null;
   const indice = JSON.parse(leerArchivo('preguntas/indice.json'));
   ctx.incluidas = indice.unidades.map((f) => procesar(leerArchivo(`preguntas/${f}`), f).unidad);
   montarUnidades();
+  montarSupuestos();
   return { ctx, almacen, contenedor, anuncios, raiz: globalThis.document.documentElement };
 }
 ```
@@ -559,7 +579,7 @@ describe('Tus datos no salen del móvil', () => {
 
   test('la copia de seguridad solo guarda tu progreso y tus ajustes', () => {
     reiniciar();
-    assert.deepEqual(Object.keys(ctx.estado).sort(), ['ajustes', 'dias', 'errores', 'hechas', 'importadas', 'tarjetas', 'unidadActiva', 'version', 'xp']);
+    assert.deepEqual(Object.keys(ctx.estado).sort(), ['ajustes', 'dias', 'errores', 'hechas', 'importadas', 'supuestos', 'tarjetas', 'unidadActiva', 'version', 'xp']);
   });
 });
 ```
@@ -697,7 +717,7 @@ const frases = (codigo) => [...codigo.matchAll(/'([^'\n]*)'|`([^`]*)`|"([^"\n]*)
 
 ```js
 const archivosDeTexto = [
-  'js/textos.js', 'js/importar.js',
+  'js/textos.js', 'js/textos-supuestos.js', 'js/importar.js', 'js/importar-supuestos.js',
   ...fs.readdirSync(new URL('../js/pantallas/', import.meta.url)).map((f) => `js/pantallas/${f}`),
 ];
 ```
@@ -717,8 +737,9 @@ describe('Lenguaje inclusivo en la interfaz', () => {
   test('el README y las explicaciones de las preguntas tampoco usan lenguaje capacitista, condescendiente ni de culpa', () => {
     const textos = [['README.md', leerArchivo('README.md')]];
     for (const f of JSON.parse(leerArchivo('preguntas/indice.json')).unidades) {
-      const { preguntas } = JSON.parse(leerArchivo(`preguntas/${f}`));
+      const { preguntas = [], supuestos = [] } = JSON.parse(leerArchivo(`preguntas/${f}`));
       textos.push([f, preguntas.map((q) => `${q.explicacion || ''} ${q.truco || ''}`).join('\n')]);
+      textos.push([f, supuestos.flatMap((sp) => [sp.enunciado, ...sp.apartados.flatMap((a) => [a.pregunta, ...a.pasos.map((x) => `${x.texto} ${x.porque}`)])]).join('\n')]);
     }
     for (const [archivo, texto] of textos) {
       for (const regla of ['condescendencia (da por hecho que es fácil)', 'lenguaje capacitista', 'culpa o castigo', 'trato infantil o paternalista']) {
@@ -751,6 +772,7 @@ import { acciones } from '../js/acciones.js';
 import { ctx } from '../js/estado.js';
 import { pantallas } from '../js/pantallas/index.js';
 import { crearSesion } from '../js/sesion.js';
+import { crearCaso } from '../js/supuestos.js';
 ```
 
 Pruebas que vigilan que el proyecto siga siendo fácil de cambiar: que cada pieza esté conectada y que nada se quede descolgado.
@@ -776,7 +798,7 @@ describe('Arquitectura escalable', () => {
 
   test('todas las pantallas del registro se dibujan sin errores', () => {
     reiniciar();
-    for (const nombre of Object.keys(pantallas).filter((p) => !['leccion', 'fin'].includes(p))) {
+    for (const nombre of Object.keys(pantallas).filter((p) => !['leccion', 'fin', 'caso'].includes(p))) {
       ctx.vista = { pantalla: nombre };
       assert.ok(pantallas[nombre]().length > 50, nombre);
     }
@@ -784,11 +806,16 @@ describe('Arquitectura escalable', () => {
     assert.match(pantallas.leccion(), /class="pregunta"/);
     ctx.vista = { pantalla: 'fin', resumen: { tipo: 'leccion', xp: 10, aciertos: 1, total: 1, segundos: 60 } };
     assert.match(pantallas.fin(), /celebracion/);
+    for (const nivel of ['ver', 'ordenar', 'completar', 'resolver']) {
+      assert.ok(crearCaso('sp-ayudas/a', nivel));
+      ctx.vista = { pantalla: 'caso' };
+      assert.equal((pantallas.caso().match(/<h1[\s>]/g) || []).length, 1, nivel);
+    }
   });
 
   test('cada pantalla tiene un único título h1 (para orientarse con lector de pantalla)', () => {
     reiniciar();
-    for (const nombre of ['inicio', 'subir', 'ajustes', 'escuchar']) {
+    for (const nombre of ['inicio', 'subir', 'ajustes', 'escuchar', 'supuestos']) {
       ctx.vista = { pantalla: nombre };
       assert.equal((pantallas[nombre]().match(/<h1[\s>]/g) || []).length, 1, nombre);
     }
@@ -812,6 +839,186 @@ describe('Arquitectura escalable', () => {
     const css = leerArchivo('estilos.css').replace(/:root[^{]*\{[^}]*\}/g, '').replace(/@media \(prefers-contrast[^]*?\n\}/, '');
     const sueltos = (css.match(/#[0-9a-f]{3,6}\b/gi) || []).filter((c) => !['#0E5E3E', '#8E1B2E'].includes(c.toUpperCase()));
     assert.deepEqual(sueltos, []);
+  });
+});
+```
+
+#### `tests/supuestos.test.js`
+
+```js
+import assert from 'node:assert/strict';
+import { describe, test } from 'node:test';
+import { leerArchivo, reiniciar } from './entorno.js';
+import { CONFIG } from '../js/config.js';
+import { ctx } from '../js/estado.js';
+import { procesar } from '../js/importar.js';
+import {
+  NIVELES, NOTA, comprobarOrden, crearCaso, mover, nivelSiguiente, ocultosPara,
+  pendientesSupuestos, progresoDe, recomendado, terminarCaso, todosLosApartados,
+} from '../js/supuestos.js';
+import { pantallas } from '../js/pantallas/index.js';
+```
+
+Pruebas de la prueba escrita: el formato del archivo, los 4 niveles y sus pantallas. K es el apartado A del supuesto de ejemplo.
+
+```js
+const K = 'sp-ayudas/a';
+const ordenar = () => { ctx.caso.orden.sort((a, b) => a - b); };
+const marcarTodo = (nota) => { for (const i of ctx.caso.ap.pasos.keys()) ctx.caso.evaluacion[i] = nota; };
+```
+
+Que el archivo de ejemplo se lea y que los errores se expliquen.
+
+```js
+describe('Supuestos: formato del archivo', () => {
+  test('el archivo de ejemplo se lee sin errores y no se mezcla con los temas de test', () => {
+    const r = procesar(leerArchivo('preguntas/supuestos.json'), 'supuestos.json');
+    assert.equal(r.errores, undefined);
+    assert.equal(r.unidad.supuestos.length, 2);
+    reiniciar();
+    assert.ok(ctx.unidades.every((u) => u.preguntas.length > 0));
+    assert.equal(todosLosApartados().length, 5);
+  });
+
+  test('explica en lenguaje claro lo que falta', () => {
+    const malo = { meta: { nombre: 'x' }, supuestos: [{ id: 's', apartados: [{ pregunta: '¿?', pasos: [{ etiqueta: 'a', texto: 't' }] }] }] };
+    const r = procesar(JSON.stringify(malo), 'x.json');
+    assert.ok(r.errores.some((e) => e.includes('"titulo"')));
+    assert.ok(r.errores.some((e) => e.includes('"enunciado"')));
+    assert.ok(r.errores.some((e) => e.includes('entre 3 y 8 "pasos"')));
+  });
+
+  test('ids repetidos de supuestos se detectan', () => {
+    const paso = { etiqueta: 'e', texto: 't' };
+    const sp = { id: 'x', titulo: 't', enunciado: 'e', apartados: [{ pregunta: 'p', pasos: [paso, paso, paso] }] };
+    const r = procesar(JSON.stringify({ meta: { nombre: 'n' }, supuestos: [sp, sp] }), 'n.json');
+    assert.ok(r.errores.some((e) => e.includes('repetido')));
+  });
+});
+```
+
+Que cada nivel se desbloquee solo cuando toca y que lo pendiente vuelva.
+
+```js
+describe('Supuestos: los 4 niveles', () => {
+  test('se empieza en Ver y los niveles se desbloquean en orden', () => {
+    reiniciar();
+    assert.equal(nivelSiguiente(K), 0);
+    crearCaso(K);
+    assert.equal(ctx.caso.nivel, 'ver');
+    terminarCaso();
+    assert.equal(progresoDe(K).nivel, 1);
+    assert.equal(NIVELES[nivelSiguiente(K)], 'ordenar');
+  });
+
+  test('Ordenar: los pasos empiezan desordenados y se pueden mover', () => {
+    reiniciar();
+    crearCaso(K, 'ordenar', () => 0);
+    assert.ok(ctx.caso.orden.some((v, i) => v !== i));
+    assert.equal(mover(0, -1), false);
+    const antes = [...ctx.caso.orden];
+    assert.equal(mover(0, 1), true);
+    assert.deepEqual(ctx.caso.orden, [antes[1], antes[0], ...antes.slice(2)]);
+  });
+
+  test('Ordenar: acertar desbloquea Completar; ver la solución no', () => {
+    reiniciar();
+    crearCaso(K, 'ordenar');
+    ordenar();
+    assert.equal(comprobarOrden(), true);
+    terminarCaso();
+    assert.equal(progresoDe(K).nivel, 2);
+
+    reiniciar();
+    crearCaso(K, 'ordenar');
+    ordenar();
+    ctx.caso.ordenVisto = true;
+    terminarCaso();
+    assert.equal(progresoDe(K).nivel, 0);
+  });
+
+  test('Completar: cada vez se ocultan más pasos, empezando por el final', () => {
+    assert.deepEqual(ocultosPara(5, 0), [4]);
+    assert.deepEqual(ocultosPara(5, 1), [3, 4]);
+    assert.deepEqual(ocultosPara(5, 9), [1, 2, 3, 4]);
+  });
+
+  test('Completar: lo marcado como "me faltó" queda pendiente de repaso', () => {
+    reiniciar();
+    crearCaso(K, 'completar');
+    const hueco = ctx.caso.ocultos[0];
+    ctx.caso.evaluacion[hueco] = NOTA.falta;
+    const r = terminarCaso();
+    assert.deepEqual(progresoDe(K).faltan, [hueco]);
+    assert.equal(r.faltan, 1);
+    assert.equal(pendientesSupuestos()[0].clave, K);
+    assert.equal(recomendado().clave, K);
+  });
+
+  test('Resolver: todo bien programa el repaso espaciado y no deja pendientes', () => {
+    reiniciar();
+    crearCaso(K, 'resolver');
+    assert.equal(ctx.caso.minutos, 10);
+    marcarTodo(NOTA.bien);
+    const xpAntes = ctx.estado.xp;
+    const r = terminarCaso();
+    const p = progresoDe(K);
+    assert.equal(p.nivel, NIVELES.length);
+    assert.deepEqual(p.faltan, []);
+    assert.ok(new Date(p.tarjeta.due).getTime() > Date.now());
+    assert.equal(r.xp, CONFIG.xpSupuesto + ctx.caso.ap.pasos.length * CONFIG.xpPaso);
+    assert.equal(ctx.estado.xp, xpAntes + r.xp);
+  });
+
+  test('el recomendado intercala supuestos: primero el apartado A de cada caso', () => {
+    reiniciar();
+    crearCaso(K, 'ver');
+    terminarCaso();
+    assert.equal(recomendado().clave, 'sp-ransomware/a');
+  });
+
+  test('el progreso se guarda en el móvil y sobrevive a recargar', () => {
+    const { almacen } = reiniciar();
+    crearCaso(K, 'ver');
+    terminarCaso();
+    reiniciar(almacen);
+    assert.equal(progresoDe(K).nivel, 1);
+  });
+});
+```
+
+Seguridad y accesibilidad de lo que se dibuja.
+
+```js
+describe('Supuestos: pantallas', () => {
+  test('lo que escribes se muestra escapado (sin inyectar HTML)', () => {
+    reiniciar();
+    crearCaso(K, 'resolver');
+    ctx.caso.escrito.todo = '<img src=x onerror=alert(1)>';
+    ctx.caso.comparando = true;
+    ctx.vista = { pantalla: 'caso' };
+    const html = pantallas.caso();
+    assert.ok(!html.includes('<img src=x'));
+    assert.ok(html.includes('&lt;img'));
+  });
+
+  test('Terminar está desactivado hasta marcar todos los puntos', () => {
+    reiniciar();
+    crearCaso(K, 'resolver');
+    ctx.caso.comparando = true;
+    ctx.vista = { pantalla: 'caso' };
+    assert.match(pantallas.caso(), /data-accion="caso-terminar" disabled/);
+    marcarTodo(NOTA.medias);
+    assert.doesNotMatch(pantallas.caso(), /data-accion="caso-terminar" disabled/);
+  });
+
+  test('las flechas tienen nombre accesible y no se puede salir de la lista', () => {
+    reiniciar();
+    crearCaso(K, 'ordenar');
+    ctx.vista = { pantalla: 'caso' };
+    const html = pantallas.caso();
+    assert.match(html, /aria-label="Subir «/);
+    assert.match(html, /data-valor="0\|-1"[^>]*disabled/);
   });
 });
 ```
@@ -883,6 +1090,26 @@ for (const [nombre, ajustes] of Object.entries(COMBINACIONES)) {
       await page.evaluate(() => { const s = __fidget.ctx.sesion; s.cola = s.cola.slice(0, s.indice + 1); });
       await page.click('[data-accion=siguiente]');
       await revisar(page, 'celebración');
+    });
+
+    test('prueba escrita: lista y los 4 niveles', async ({ page }) => {
+      await page.click('[data-accion=prueba-escrita]');
+      await revisar(page, 'lista de supuestos');
+      await page.click('[data-accion=caso-recomendado]');
+      await revisar(page, 'nivel ver');
+      await page.click('[data-accion=caso-porque]');
+      await revisar(page, 'nivel ver con el porqué');
+      await page.evaluate(() => { __fidget.ctx.estado.supuestos['sp-ayudas/a'] = { nivel: 3, faltan: [], completados: 0, tarjeta: null }; });
+      for (const nivel of ['1', '2', '3']) {
+        await page.click('[data-accion=salir-caso]');
+        await page.click(`[data-accion=caso][data-valor="sp-ayudas/a|${nivel}"]`);
+        await revisar(page, `nivel ${nivel}`);
+      }
+      await page.click('[data-accion=caso-comparar]');
+      await revisar(page, 'resolver comparando');
+      for (const b of await page.locator('[data-accion=caso-nota][data-valor$="|2"]').all()) await b.click();
+      await page.click('[data-accion=caso-terminar]');
+      await revisar(page, 'fin del apartado');
     });
   });
 }
@@ -1096,6 +1323,70 @@ test.describe('Funciona de principio a fin', () => {
 ```
 
 ```js
+test.describe('Prueba escrita', () => {
+  test('recorre los 4 niveles de un apartado y lo programa para repasar', async ({ page }) => {
+    const { errores } = vigilar(page);
+    await page.goto('/');
+    await page.click('[data-accion=prueba-escrita]');
+    await expect(page.locator('h1')).toHaveText('Prueba escrita');
+
+    await page.click('[data-accion=caso-recomendado]');
+    await expect(page.locator('h1')).toContainText('Ver');
+    while (await page.locator('[data-accion=caso-porque], [data-accion=caso-paso]').count()) {
+      await page.locator('[data-accion=caso-porque], [data-accion=caso-paso]').first().click();
+    }
+    await page.click('[data-accion=caso-terminar]');
+    await expect(page.locator('h1')).toHaveText('¡Apartado trabajado!');
+
+    await page.click('[data-accion=ir][data-valor=supuestos]');
+    await page.click('[data-accion=caso][data-valor="sp-ayudas/a|1"]');
+    const orden = await page.evaluate(() => __fidget.ctx.caso.orden);
+    for (let destino = 0; destino < orden.length; destino++) {
+      let pos = await page.evaluate((d) => __fidget.ctx.caso.orden.indexOf(d), destino);
+      while (pos > destino) { await page.click(`[data-accion=caso-mover][data-valor="${pos}|-1"]`); pos--; }
+    }
+    await page.click('[data-accion=caso-comprobar]');
+    await expect(page.locator('.panel h2')).toHaveText('¡Orden perfecto!');
+    await page.click('[data-accion=caso-terminar]');
+
+    await page.click('[data-accion=ir][data-valor=supuestos]');
+    await page.click('[data-accion=caso][data-valor="sp-ayudas/a|2"]');
+    await page.fill('textarea[data-escrito]', 'Mi respuesta');
+    await page.click('[data-accion=caso-comparar]');
+    await expect(page.locator('.escrito')).toContainText('Mi respuesta');
+    await page.click('[data-accion=caso-nota][data-valor$="|0"]');
+    await page.click('[data-accion=caso-terminar]');
+    await expect(page.locator('.celebracion')).toContainText('volverá en el repaso');
+
+    await page.click('[data-accion=ir][data-valor=supuestos]');
+    await expect(page.locator('.pildora-repaso')).toHaveCount(1);
+    const nivel = await page.evaluate(() => JSON.parse(localStorage.getItem('fidget-study-v1')).supuestos['sp-ayudas/a'].nivel);
+    expect(nivel).toBe(2);
+    expect(errores).toEqual([]);
+  });
+
+  test('se puede ordenar solo con el teclado y el foco sigue al paso', async ({ page }) => {
+    await page.goto('/');
+    await page.evaluate(() => localStorage.setItem('fidget-study-v1', JSON.stringify({ tarjetas: {}, supuestos: { 'sp-ayudas/a': { nivel: 1, faltan: [], completados: 0, tarjeta: null } } })));
+    await page.reload();
+    await page.click('[data-accion=prueba-escrita]');
+    await page.click('[data-accion=caso][data-valor="sp-ayudas/a|1"]');
+    await page.focus('[data-accion=caso-mover][data-valor="1|-1"]');
+    await page.keyboard.press('Enter');
+    await expect(page.locator('[data-accion=caso-mover][data-valor="0|1"]')).toBeFocused();
+  });
+
+  test('en un móvil pequeño los supuestos no se salen de la pantalla', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 568 });
+    await page.goto('/');
+    await page.click('[data-accion=prueba-escrita]');
+    await page.click('[data-accion=caso-recomendado]');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+  });
+});
+```
+
+```js
 test.describe('Subir contenido', () => {
   const temporal = (nombre, texto) => { const f = path.join(os.tmpdir(), nombre); fs.writeFileSync(f, texto); return f; };
 
@@ -1269,7 +1560,7 @@ export default defineConfig({
   "scripts": {
     "start": "node tests/servidor.js",
     "preparar": "node scripts/lista-offline.js",
-    "test": "node --test tests/unitarios.test.js tests/seguridad.test.js tests/lenguaje.test.js tests/arquitectura.test.js",
+    "test": "node --test tests/unitarios.test.js tests/seguridad.test.js tests/lenguaje.test.js tests/arquitectura.test.js tests/supuestos.test.js",
     "test:e2e": "playwright test",
     "test:todo": "npm test && npm run test:e2e"
   },
@@ -1992,6 +2283,68 @@ Si en los ajustes del móvil pides "reducir movimiento", quitamos las animacione
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+.accion-escrita { background: var(--melocoton); color: var(--melocoton-texto); }
+.supuesto { margin-top: 14px; }
+.supuesto .seccion { margin-top: 0; }
+.apartados, .pasos, .orden { list-style: none; margin: 0; padding: 0; }
+.apartado { padding: 10px 0; border-top: 1px solid var(--linea); }
+.apartado:first-child { border-top: none; }
+.apartado p { margin: 0 0 8px; font-size: 0.9375rem; line-height: 1.45; overflow-wrap: anywhere; }
+.niveles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.nivel {
+  min-height: 44px; border-radius: 14px; border: 2px solid var(--lavanda-borde); background: var(--blanco);
+  color: var(--lavanda-texto); font: inherit; font-size: 0.875rem; font-weight: 800;
+  display: flex; align-items: center; justify-content: center; gap: 6px; padding: 6px 8px;
+}
+.nivel svg { width: 18px; height: 18px; flex: none; }
+.nivel-hecho { background: var(--menta); border-color: var(--menta-borde); color: var(--menta-texto); }
+.nivel-actual { background: var(--boton); border-color: var(--boton); color: var(--sobre-boton); }
+.nivel-bloqueado { background: var(--bloqueado); border-color: var(--bloqueado); color: var(--texto-suave); }
+.pildora-repaso { background: var(--rosa); color: var(--rosa-texto); min-height: 24px; padding: 2px 10px; }
+.nivel-chip { flex: 1; margin: 0; font-weight: 800; color: var(--lavanda-texto); }
+.enunciado { margin-top: 12px; background: var(--blanco); border: 1px solid var(--linea); border-radius: var(--radio); padding: 4px 14px; }
+.enunciado summary { min-height: 44px; display: flex; align-items: center; font-weight: 800; cursor: pointer; color: var(--boton-oscuro); }
+.enunciado p { margin: 0 0 12px; line-height: 1.5; overflow-wrap: anywhere; }
+.pasos { margin-top: 12px; display: grid; gap: 10px; }
+.paso { background: var(--blanco); border: 1px solid var(--linea); border-radius: var(--radio); padding: 12px 14px; overflow-wrap: anywhere; }
+.paso p { margin: 4px 0 0; line-height: 1.5; }
+.paso-actual { border: 2px solid var(--boton); }
+.paso-hueco { border: 2px dashed var(--lavanda-borde); }
+.etiqueta-paso { display: block; font-weight: 800; color: var(--lavanda-texto); }
+.porque { color: var(--texto-suave); }
+.escrito { background: var(--zona-archivo); border-radius: 12px; padding: 10px 12px; margin: 8px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+textarea.texto {
+  width: 100%; margin-top: 8px; border-radius: 14px; border: 2px solid var(--linea); background: var(--blanco);
+  padding: 10px 14px; font: inherit; font-size: 0.9375rem; color: var(--texto); line-height: 1.5; resize: vertical;
+}
+textarea.texto:focus { border-color: var(--boton); }
+.orden { margin-top: 10px; display: grid; gap: 8px; }
+.fila-orden {
+  display: flex; align-items: center; gap: 8px; background: var(--blanco); border: 2px solid var(--linea);
+  border-radius: var(--radio); padding: 8px 6px 8px 10px;
+}
+.fila-orden .numero { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--lavanda); color: var(--lavanda-texto); font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.contenido-orden { flex: 1; min-width: 0; display: grid; gap: 2px; overflow-wrap: anywhere; }
+.flechas { display: flex; flex-direction: column; flex: none; }
+.flechas .boton-icono[disabled] { opacity: .35; }
+.orden-bien { border-color: var(--menta-borde); background: var(--menta); color: var(--menta-texto); }
+.orden-mal { border-color: var(--fallo-borde); border-style: dashed; }
+.grupo-nota { border: none; margin: 10px 0 0; padding: 0; }
+.grupo-nota legend { font-size: 0.875rem; font-weight: 700; padding: 0; margin-bottom: 2px; }
+.notas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.notas .boton { margin-top: 4px; padding: 6px 4px; background: var(--blanco); color: var(--texto); border: 2px solid var(--linea); }
+.notas .nota-bien[aria-pressed="true"] { background: var(--menta); border-color: var(--menta-borde); color: var(--menta-texto); }
+.notas .nota-medias[aria-pressed="true"] { background: var(--melocoton); border-color: var(--melocoton-borde); color: var(--melocoton-texto); }
+.notas .nota-falta[aria-pressed="true"] { background: var(--rosa); border-color: var(--fallo-borde); color: var(--rosa-texto); }
+.notas .boton[aria-pressed="true"]::before { content: "✓ "; }
+.boton[disabled] { opacity: .5; cursor: default; }
+@media (min-width: 600px) { .niveles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (forced-colors: active) {
+  .nivel, .paso, .fila-orden, .enunciado, .notas .boton { border: 2px solid ButtonText; }
+  .nivel-actual, .orden-bien, .notas .boton[aria-pressed="true"] { border: 4px solid Highlight; }
+  .orden-mal { border: 4px dashed ButtonText; }
+}
 ```
 
 ### Configuración y textos
@@ -2013,6 +2366,11 @@ export const CONFIG = {
   metaXPDiaDificil: 20,       // meta reducida en un día difícil
   minimoDiaDificil: 5,        // preguntas para que cuente la racha en un día difícil
   preguntasModoEscuchar: 15,
+  // Prueba escrita: minutos del nivel Resolver (si el supuesto no dice otros)
+  // y XP por sesión de supuesto y por cada paso que te sale bien.
+  minutosSupuesto: 10,
+  xpSupuesto: 10,
+  xpPaso: 2,
 };
 ```
 
@@ -2044,6 +2402,7 @@ export const VERSION_DATOS = 2;
 
 ```js
 import { CONFIG } from './config.js';
+import { TS } from './textos-supuestos.js';
 import { plural } from './utilidades.js';
 ```
 
@@ -2113,7 +2472,7 @@ export const T = {
     truco: 'Truco:',
     volvera: 'Te la volveré a preguntar más tarde.',
     continuar: 'Continuar',
-    avisoTiempo: `¡Ya van ${CONFIG.minutosSesion} minutos! Puedes salir aquí (lo hecho cuenta) o seguir.`,
+    avisoTiempoDe: (min) => `¡Ya van ${min} minutos! Puedes salir aquí (lo hecho cuenta) o seguir.`,
     anuncioPregunta: (i, total) => `Pregunta ${i} de ${total}`,
     anuncioBien: `Correcto. Más ${CONFIG.xpAcierto} XP.`,
     anuncioMal: (letra) => `Incorrecto.${letra ? ` La correcta es la ${letra}.` : ''}`,
@@ -2151,7 +2510,7 @@ export const T = {
     seDivide: `Se divide sola en lecciones cortas de ${CONFIG.preguntasPorLeccion} preguntas`,
     nombreUnidad: 'Nombre del tema',
     crear: 'Crear tema',
-    consejo: '¿Tienes un PDF? Pásaselo a Claude y pídele: «conviértelo en preguntas para Fidget Study con el formato del README».',
+    consejo: '¿Tienes un PDF? Pásaselo a tu IA de confianza y pídele: «conviértelo en preguntas para Fidget Study con el formato del README».',
     ejemplo: 'Descargar archivo de ejemplo',
     tusTemas: 'Tus temas subidos',
     preguntas: (n) => plural(n, 'pregunta', 'preguntas'),
@@ -2193,6 +2552,8 @@ export const T = {
     nota: 'Los ajustes se guardan solo en este móvil.',
   },
 
+  supuestos: TS,
+
   escuchar: {
     titulo: 'Modo escuchar',
     explicacion: 'Fidget te lee las preguntas y, unos segundos después, la respuesta. Ideal para el bus.',
@@ -2207,6 +2568,97 @@ export const T = {
     fin: 'Fin de la ronda. ¡Muy bien!',
     sinVoz: 'Este navegador no puede leer en voz alta.',
   },
+};
+```
+
+#### `js/textos-supuestos.js`
+
+```js
+import { plural } from './utilidades.js';
+```
+
+Todos los textos de la prueba escrita. Están aparte para que textos.js no crezca demasiado; textos.js los incluye como T.supuestos. Mismo estilo que el resto: tú, sin adjetivos con género, sin culpa (ver LINEAMIENTOS.md).
+
+```js
+export const TS = {
+  accion: 'Prueba escrita',
+  accionSub: 'Supuestos prácticos en 4 niveles',
+  titulo: 'Prueba escrita',
+  intro: 'Cada apartado se practica en 4 niveles: primero lo ves resuelto y, poco a poco, lo resuelves tú.',
+  // Los 4 niveles, de más ayuda a menos ayuda.
+  niveles: { ver: 'Ver', ordenar: 'Ordenar', completar: 'Completar', resolver: 'Resolver' },
+  nivelesAyuda: {
+    ver: 'Lee la solución paso a paso y piensa por qué va cada paso.',
+    ordenar: 'Coloca los pasos de la solución en orden.',
+    completar: 'Escribe los pasos que faltan.',
+    resolver: 'Escribe la solución entera o solo un esquema.',
+  },
+  recomendado: 'Siguiente recomendado',
+  recomendadoSub: (titulo, nivel) => `${titulo} · ${nivel}`,
+  pendientes: (n) => `${plural(n, 'apartado para repasar', 'apartados para repasar')}`,
+  sinSupuestos: 'Todavía no hay supuestos. Sube un archivo con una lista "supuestos" desde Subir.',
+  apartado: (letra) => `Apartado ${letra}`,
+  nivelBloqueado: (nivel) => `${nivel}: se desbloquea al terminar el nivel anterior`,
+  empezarNivel: (nivel, apartado) => `${nivel} · apartado ${apartado}`,
+  hecho: 'hecho',
+  aRepasar: 'a repasar',
+
+  // Pantalla de una sesión.
+  salir: 'Salir del supuesto',
+  contexto: (nivel, titulo) => `${nivel} · ${titulo}`,
+  verCaso: 'Ver el caso',
+  escuchar: 'Escuchar en voz alta',
+  temporizador: (min) => `Temporizador de ${min} minutos. Toca para girar la espiral`,
+
+  // Nivel Ver: pensar el porqué antes de leerlo es la autoexplicación,
+  // una técnica que ayuda a entender y no solo a copiar.
+  pasoDe: (i, total) => `Paso ${i} de ${total}`,
+  piensaPorque: '¿Por qué crees que va este paso? Piénsalo antes de mirar.',
+  verPorque: 'Ver por qué',
+  porque: 'Por qué:',
+  siguientePaso: 'Siguiente paso',
+  terminarVer: 'Ya lo he visto entero',
+
+  // Nivel Ordenar.
+  ordenarAyuda: 'Usa las flechas para mover cada paso. Cuando creas que está bien, comprueba.',
+  subir: (etiqueta) => `Subir «${etiqueta}»`,
+  bajar: (etiqueta) => `Bajar «${etiqueta}»`,
+  posicion: (i) => `Posición ${i}`,
+  comprobar: 'Comprobar el orden',
+  enSuSitio: '(en su sitio)',
+  fueraDeSitio: (i) => `(va en la posición ${i})`,
+  ordenBien: '¡Orden perfecto!',
+  ordenMal: (n, total) => `${n} de ${total} en su sitio. Mira las marcas y prueba otra vez.`,
+  verOrden: 'Ver el orden correcto',
+  ordenVisto: 'Este es el orden correcto. Lo volverás a ordenar la próxima vez.',
+  anuncioOrden: (n, total) => `${n} de ${total} pasos en su sitio.`,
+
+  // Niveles Completar y Resolver. La autoevaluación es privada: nadie más la ve.
+  tuTurno: 'Tu turno: escribe este paso',
+  escribeAqui: (etiqueta) => `Tu respuesta para «${etiqueta}»`,
+  esquemaAyuda: 'Vale con 3 a 5 palabras clave. Lo importante es recordar la idea.',
+  resolverAyuda: 'Escribe tu solución. Si hoy cuesta, un esquema con palabras clave también cuenta.',
+  tuSolucion: 'Tu solución',
+  comparar: 'Comparar con la solución',
+  comparaAyuda: 'Compara con lo que escribiste y marca cada punto con sinceridad: nadie más lo ve.',
+  modelo: 'Una buena respuesta diría:',
+  loQueEscribiste: 'Lo que escribiste:',
+  nada: '(en blanco)',
+  notas: { bien: 'Lo tengo', medias: 'A medias', falta: 'Me faltó' },
+  grupoNota: (etiqueta) => `¿Cómo te salió «${etiqueta}»?`,
+  terminar: 'Terminar',
+  faltaEvaluar: 'Marca todos los puntos para terminar.',
+
+  // Final de la sesión.
+  finTitulo: '¡Apartado trabajado!',
+  finXP: (xp) => `+${xp} XP`,
+  finAciertos: (a, total) => `${a} de ${total} puntos bien`,
+  finFaltan: (n) => `${plural(n, 'punto volverá', 'puntos volverán')} en el repaso.`,
+  finSinFaltas: 'Nada pendiente en este apartado.',
+  otroApartado: 'Siguiente apartado',
+  volverLista: 'Volver a la prueba escrita',
+  subirEncontrados: (n) => plural(n, 'supuesto práctico para la prueba escrita', 'supuestos prácticos para la prueba escrita'),
+  anuncioFin: (xp) => `Apartado terminado. Más ${xp} XP.`,
 };
 ```
 
@@ -2233,6 +2685,9 @@ export const ctx = {
   sesion: null,
   incluidas: [],
   unidades: [],
+  // Lista de supuestos de todos los temas y la sesión de supuesto abierta.
+  supuestos: [],
+  caso: null,
   almacen: null,
 };
 ```
@@ -2241,7 +2696,7 @@ export const ctx = {
 export function estadoInicial() {
   return {
     version: VERSION_DATOS,
-    importadas: [], hechas: {}, tarjetas: {}, errores: [], xp: 0, dias: {},
+    importadas: [], hechas: {}, tarjetas: {}, errores: [], xp: 0, dias: {}, supuestos: {},
     unidadActiva: null, ajustes: { ...AJUSTES_INICIALES },
   };
 }
@@ -2386,7 +2841,8 @@ Todo lo que se pregunta sobre los temas y sus preguntas. Las pantallas leen de a
 
 ```js
 export function montarUnidades() {
-  ctx.unidades = [...ctx.incluidas, ...ctx.estado.importadas];
+  // Un tema que solo trae supuestos no sale en el camino de lecciones.
+  ctx.unidades = [...ctx.incluidas, ...ctx.estado.importadas].filter((u) => u.preguntas.length > 0);
 }
 ```
 
@@ -2568,7 +3024,13 @@ export function siguienteRecomendada(tipoAnterior) {
 
 Lee un archivo de preguntas (.json o .csv), lo revisa y devuelve un tema listo para usar o una lista de errores explicados en español. Exporta `procesar()` y `LETRAS`.
 
-Lee un archivo de preguntas (.json o .csv), lo revisa y devuelve un tema listo para usar o una lista de errores explicados en español. Se usa para tus archivos y también para los temas incluidos en la app. En el archivo la respuesta correcta es una letra (más fácil de escribir a mano), pero por dentro usamos su posición: A=0, B=1... porque así se buscan las opciones.
+Lee un archivo de preguntas (.json o .csv), lo revisa y devuelve un tema listo para usar o una lista de errores explicados en español. Se usa para tus archivos y también para los temas incluidos en la app. Los supuestos prácticos (prueba escrita) se revisan en su propio módulo.
+
+```js
+import { revisarSupuestos } from './importar-supuestos.js';
+```
+
+En el archivo la respuesta correcta es una letra (más fácil de escribir a mano), pero por dentro usamos su posición: A=0, B=1... porque así se buscan las opciones.
 
 ```js
 export const LETRAS = ['A', 'B', 'C', 'D', 'E', 'F'];
@@ -2632,10 +3094,13 @@ function revisar(datos) {
   const errores = [];
   if (!datos || typeof datos !== 'object') return { errores: ['El archivo está vacío.'] };
   const meta = datos.meta || {};
-  const lista = datos.preguntas || datos.cards; // también acepta el formato de mamrehn/flashcards
+  // También acepta el formato de mamrehn/flashcards ("cards"). Un archivo puede
+  // tener solo "supuestos" (para la prueba escrita), por eso la lista puede estar vacía.
+  const lista = datos.preguntas || datos.cards || [];
   if (!meta.nombre) errores.push('Falta "meta.nombre": el nombre del tema.');
-  if (!Array.isArray(lista) || lista.length === 0) {
-    errores.push('Falta la lista "preguntas" o está vacía.');
+  const supuestos = datos.supuestos ? revisarSupuestos(datos.supuestos, errores) : [];
+  if (!Array.isArray(lista) || (lista.length === 0 && supuestos.length === 0)) {
+    errores.push('Falta la lista "preguntas" (o "supuestos") o está vacía.');
     return { errores };
   }
 
@@ -2681,6 +3146,7 @@ function revisar(datos) {
       id: (meta.nombre).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-'),
       meta,
       preguntas,
+      supuestos,
     },
   };
 }
@@ -2694,6 +3160,292 @@ export function procesar(texto, nombreArchivo = 'archivo.json') {
   const leido = esCSV ? leerCSV(texto, nombreArchivo) : leerJSON(texto.replace(/^\uFEFF/, ''));
   if (leido.error) return { errores: [leido.error] };
   return revisar(leido.datos);
+}
+```
+
+#### `js/importar-supuestos.js`
+
+Revisa la parte "supuestos" de un archivo: la prueba escrita. Cada supuesto es un caso (enunciado) con varios apartados, y cada apartado es una solución modelo partida en pasos con nombre ("etiqueta"). Ponerle nombre a cada paso es una técnica con evidencia (subgoal labels): ayuda a ver la estructura de la solución y reduce la carga de memoria. Entre 3 y 8 pasos: con menos no hay nada que ordenar y con más el apartado se vuelve largo para una sesión corta.
+
+```js
+export const MIN_PASOS = 3;
+export const MAX_PASOS = 8;
+```
+
+Un paso necesita su nombre corto y su contenido. "porque" es opcional: es la explicación que aparece en el nivel Ver para pensar por qué va ahí.
+
+```js
+function revisarPaso(p, donde, errores) {
+  const texto = p?.texto || p?.text;
+  if (!p?.etiqueta) errores.push(`${donde}: falta "etiqueta" (el nombre corto del paso).`);
+  if (!texto) errores.push(`${donde}: falta "texto" (lo que diría una buena respuesta).`);
+  return { etiqueta: String(p?.etiqueta || ''), texto: String(texto || ''), porque: String(p?.porque || '') };
+}
+```
+
+Si el apartado no trae id, se le pone una letra: a, b, c...
+
+```js
+function revisarApartado(a, i, donde, errores) {
+  const aqui = `${donde}, apartado ${i + 1}`;
+  if (!a?.pregunta) errores.push(`${aqui}: falta "pregunta".`);
+  const pasos = Array.isArray(a?.pasos) ? a.pasos : [];
+  if (pasos.length < MIN_PASOS || pasos.length > MAX_PASOS) {
+    errores.push(`${aqui}: necesita entre ${MIN_PASOS} y ${MAX_PASOS} "pasos" (tiene ${pasos.length}).`);
+  }
+  return {
+    id: String(a?.id || String.fromCharCode(97 + i)),
+    pregunta: String(a?.pregunta || ''),
+    pasos: pasos.map((p, j) => revisarPaso(p, `${aqui}, paso ${j + 1}`, errores)),
+  };
+}
+```
+
+Devuelve los supuestos limpios y va añadiendo los errores a la misma lista que usan las preguntas, para enseñarlos todos juntos en la pantalla Subir.
+
+```js
+export function revisarSupuestos(lista, errores) {
+  if (!Array.isArray(lista)) {
+    errores.push('"supuestos" tiene que ser una lista de casos entre corchetes [ ].');
+    return [];
+  }
+  const ids = new Set();
+  return lista.map((s, i) => {
+    const donde = `Supuesto ${i + 1}`;
+    const id = String(s?.id || `supuesto-${i + 1}`);
+    if (ids.has(id)) errores.push(`${donde}: el id "${id}" está repetido.`);
+    ids.add(id);
+    if (!s?.titulo) errores.push(`${donde}: falta "titulo".`);
+    if (!s?.enunciado) errores.push(`${donde}: falta "enunciado" (el caso que se plantea).`);
+    const apartados = Array.isArray(s?.apartados) ? s.apartados : [];
+    if (!apartados.length) errores.push(`${donde}: falta la lista "apartados".`);
+    return {
+      id,
+      titulo: String(s?.titulo || ''),
+      enunciado: String(s?.enunciado || ''),
+      // Minutos del temporizador en el nivel Resolver (si no se indica, los de config.js).
+      minutos: Number(s?.minutos) > 0 ? Number(s.minutos) : null,
+      apartados: apartados.map((a, j) => revisarApartado(a, j, donde, errores)),
+    };
+  });
+}
+```
+
+#### `js/supuestos.js`
+
+```js
+import { CONFIG } from './config.js';
+import { ctx, diaDeHoy, guardar } from './estado.js';
+import { siguienteTarjeta } from './repaso.js';
+```
+
+La lógica de la prueba escrita, sin pantalla (por eso se puede probar en Node). Cada apartado se practica en 4 niveles que van quitando ayuda poco a poco, como recomienda la investigación sobre ejemplos resueltos:
+`ver        → ejemplo resuelto: lees la solución y piensas por qué va cada paso`
+`ordenar    → problema de Parsons: colocas los pasos desordenados`
+`completar  → ejemplo que se desvanece: escribes los pasos que faltan`
+`resolver   → lo escribes todo, con temporizador, como en el examen`
+
+```js
+export const NIVELES = ['ver', 'ordenar', 'completar', 'resolver'];
+```
+
+Las tres respuestas de la autoevaluación: lo tengo, a medias, me faltó.
+
+```js
+export const NOTA = { bien: 2, medias: 1, falta: 0 };
+```
+
+Junta los supuestos de todos los temas (incluidos y subidos) en una lista. Se guarda de qué tema viene cada uno, por si hace falta.
+
+```js
+export function montarSupuestos() {
+  ctx.supuestos = [...ctx.incluidas, ...ctx.estado.importadas]
+    .flatMap((u) => (u.supuestos || []).map((s) => ({ ...s, unidadId: u.id })));
+}
+```
+
+Cada apartado se identifica como "supuesto/apartado", por ejemplo "sp-ayudas/a". Con esa clave se guarda su progreso en estado.supuestos.
+
+```js
+export const clave = (sup, ap) => `${sup.id}/${ap.id}`;
+```
+
+Lista plana de apartados con su posición (s = supuesto, a = apartado), que sirve para ordenar y para intercalar.
+
+```js
+export function todosLosApartados() {
+  const filas = [];
+  ctx.supuestos.forEach((sup, s) => sup.apartados.forEach((ap, a) => filas.push({ sup, ap, clave: clave(sup, ap), s, a })));
+  return filas;
+}
+```
+
+Progreso de un apartado. Si nunca se ha tocado, empieza en el nivel 0.
+`nivel       → cuántos niveles están superados (4 = todos)`
+`faltan      → pasos que marcaste como "me faltó" la última vez`
+`completados → veces que hiciste Completar (para ocultar más pasos cada vez)`
+`tarjeta     → repaso espaciado con FSRS, como las preguntas`
+
+```js
+export const progresoDe = (k) => ctx.estado.supuestos[k] || { nivel: 0, faltan: [], completados: 0, tarjeta: null };
+```
+
+El nivel que toca. Con todo superado se queda en Resolver para repasar.
+
+```js
+export function nivelSiguiente(k) {
+  return Math.min(progresoDe(k).nivel, NIVELES.length - 1);
+}
+```
+
+Apartados que toca repasar: tienen pasos pendientes o su fecha de repaso ya llegó.
+
+```js
+export function pendientesSupuestos(ahora = Date.now()) {
+  return todosLosApartados().filter(({ clave: k }) => {
+    const p = progresoDe(k);
+    return p.faltan.length > 0 || (p.tarjeta && new Date(p.tarjeta.due).getTime() <= ahora);
+  });
+}
+```
+
+El "siguiente recomendado". Primero lo pendiente de repaso. Si no hay, el apartado con menos niveles hechos. A igualdad, el orden mira antes la posición del apartado que la del supuesto: así salen el A de cada caso, luego el B de cada caso... Practicar intercalando casos ayuda a distinguir cuándo usar cada solución (práctica intercalada).
+
+```js
+export function recomendado() {
+  const pendiente = pendientesSupuestos()[0];
+  if (pendiente) return pendiente;
+  const filas = todosLosApartados();
+  const sinTerminar = filas.filter((f) => progresoDe(f.clave).nivel < NIVELES.length);
+  const orden = (f) => progresoDe(f.clave).nivel * 1000 + f.a * 100 + f.s;
+  return [...(sinTerminar.length ? sinTerminar : filas)].sort((x, y) => orden(x) - orden(y))[0] || null;
+}
+```
+
+Baraja los pasos (Fisher-Yates) asegurando que no salgan ya en orden. "azar" se puede cambiar en las pruebas para que el resultado sea fijo.
+
+```js
+function desordenar(n, azar = Math.random) {
+  const base = [...Array(n).keys()];
+  for (let intento = 0; intento < 10; intento++) {
+    const o = [...base];
+    for (let i = o.length - 1; i > 0; i--) {
+      const j = Math.floor(azar() * (i + 1));
+      [o[i], o[j]] = [o[j], o[i]];
+    }
+    if (o.some((v, i) => v !== i)) return o;
+  }
+  return [...base.slice(1), base[0]];
+}
+```
+
+Completar: cuántos pasos se ocultan. La primera vez solo el último; cada vez que lo haces, uno más, empezando por el final (desvanecimiento hacia atrás). El primer paso siempre se queda visible como punto de partida.
+
+```js
+export function ocultosPara(totalPasos, vecesCompletado) {
+  const cuantos = Math.min(totalPasos - 1, 1 + vecesCompletado);
+  return [...Array(cuantos).keys()].map((i) => totalPasos - 1 - i).reverse();
+}
+```
+
+Prepara una sesión de un apartado en un nivel. Todo lo de la sesión vive en ctx.caso, igual que la lección vive en ctx.sesion.
+
+```js
+export function crearCaso(k, nivel = nivelSiguiente(k), azar = Math.random) {
+  const fila = todosLosApartados().find((f) => f.clave === k);
+  if (!fila) return false;
+  const n = fila.ap.pasos.length;
+  const nombre = typeof nivel === 'string' ? nivel : NIVELES[nivel];
+  ctx.caso = {
+    clave: k, sup: fila.sup, ap: fila.ap, nivel: nombre,
+    paso: 0, porqueVisto: false,
+    orden: desordenar(n, azar), comprobado: false, intentosOrden: 0, ordenVisto: false,
+    ocultos: nombre === 'completar' ? ocultosPara(n, progresoDe(k).completados) : [],
+    escrito: {}, evaluacion: {}, comparando: false, terminado: null,
+    inicio: Date.now(), avisado: false,
+    minutos: nombre === 'resolver' ? (fila.sup.minutos || CONFIG.minutosSupuesto) : CONFIG.minutosSesion,
+  };
+  return true;
+}
+```
+
+Mueve un paso arriba (-1) o abajo (+1). Se hace con botones y no arrastrando: así funciona con teclado, lector de pantalla y poca precisión en el dedo (WCAG 2.2, criterio 2.5.7 Movimientos de arrastre).
+
+```js
+export function mover(posicion, direccion) {
+  const c = ctx.caso;
+  const destino = posicion + direccion;
+  if (destino < 0 || destino >= c.orden.length) return false;
+  [c.orden[posicion], c.orden[destino]] = [c.orden[destino], c.orden[posicion]];
+  c.comprobado = false;
+  return true;
+}
+```
+
+Comprueba el orden: es correcto si cada paso está en su posición original.
+
+```js
+export function comprobarOrden() {
+  const c = ctx.caso;
+  c.comprobado = true;
+  c.intentosOrden++;
+  return c.orden.every((v, i) => v === i);
+}
+export const ordenCorrecto = () => ctx.caso.orden.every((v, i) => v === i);
+```
+
+En Completar solo se evalúan los pasos que escribiste; en Resolver, todos.
+
+```js
+export const pasosAEvaluar = () => (ctx.caso.nivel === 'completar' ? ctx.caso.ocultos : ctx.caso.ap.pasos.map((_, i) => i));
+export const todoEvaluado = () => pasosAEvaluar().every((i) => ctx.caso.evaluacion[i] !== undefined);
+```
+
+Suma XP y cuenta los pasos trabajados para la meta y la racha del día.
+
+```js
+function sumarXP(xp, pasos) {
+  const dia = diaDeHoy();
+  dia.xp += xp; dia.preguntas += pasos; ctx.estado.xp += xp;
+}
+```
+
+Cierra la sesión: actualiza el nivel, lo pendiente, el repaso espaciado y los XP. Solo se sube de nivel si se supera de verdad: ver la solución del orden no cuenta.
+
+```js
+export function terminarCaso() {
+  const c = ctx.caso;
+  const p = { ...progresoDe(c.clave) };
+  const n = c.ap.pasos.length;
+  const indice = NIVELES.indexOf(c.nivel);
+  let aciertos = n;
+  if (c.nivel === 'ordenar') {
+    aciertos = c.orden.filter((v, i) => v === i).length;
+    if (ordenCorrecto() && !c.ordenVisto) p.nivel = Math.max(p.nivel, indice + 1);
+  } else if (c.nivel === 'ver') {
+    p.nivel = Math.max(p.nivel, 1);
+  } else {
+    const evaluados = pasosAEvaluar();
+    const faltan = evaluados.filter((i) => c.evaluacion[i] === NOTA.falta);
+    aciertos = evaluados.filter((i) => c.evaluacion[i] === NOTA.bien).length;
+    p.faltan = faltan;
+    if (c.nivel === 'completar') p.completados = (p.completados || 0) + 1;
+    // Para pasar a Resolver hay que hacer Completar varias veces, hasta escribir
+    // casi todos los pasos (todos menos el primero).
+    if (c.nivel === 'completar' && p.completados >= Math.max(1, n - 2)) p.nivel = Math.max(p.nivel, indice + 1);
+    // Resolver cuenta como repaso: bien si no te faltó ningún paso.
+    if (c.nivel === 'resolver') {
+      p.nivel = NIVELES.length;
+      p.tarjeta = siguienteTarjeta(p.tarjeta, faltan.length === 0);
+    }
+  }
+  const total = c.nivel === 'completar' ? c.ocultos.length : n;
+  const xp = CONFIG.xpSupuesto + aciertos * CONFIG.xpPaso;
+  sumarXP(xp, total);
+  ctx.estado.supuestos[c.clave] = p;
+  guardar();
+  c.terminado = { xp, aciertos, total, faltan: p.faltan.length };
+  return c.terminado;
 }
 ```
 
@@ -2785,6 +3537,10 @@ export const ICONO = {
   subir: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 20h16"/></svg>',
   equis: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   ajustes: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>',
+  // Flechas para ordenar pasos y lápiz para la prueba escrita.
+  arriba: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>',
+  abajo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
+  lapiz: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg>',
   rayo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg>',
 };
 ```
@@ -2822,11 +3578,13 @@ export const icono = (nombre, tam) => ICONO[nombre].replace('<svg', `<svg width=
 import { fidget } from '../dibujos.js';
 import { T } from '../textos.js';
 import { ajustes } from './ajustes.js';
+import { caso } from './caso.js';
 import { escuchar } from './escuchar.js';
 import { fin } from './fin.js';
 import { inicio } from './inicio.js';
 import { leccion } from './leccion.js';
 import { subir } from './subir.js';
+import { supuestos } from './supuestos.js';
 ```
 
 El registro de pantallas. Cada una es una función que devuelve HTML a partir de ctx. Para añadir una pantalla nueva: crea su archivo en esta carpeta, impórtala aquí y añádela a la lista. render() la encontrará sola.
@@ -2840,6 +3598,8 @@ export const pantallas = {
   subir,
   ajustes,
   escuchar,
+  supuestos,
+  caso,
 };
 ```
 
@@ -2969,6 +3729,7 @@ export function inicio() {
 
     <section class="zona-acciones" aria-label="${T.inicio.zonaAtajos}">
       ${botonAccion('una', 'accion-una', 'rayo', T.inicio.una, T.inicio.unaSub)}
+      ${ctx.supuestos.length ? botonAccion('prueba-escrita', 'accion-escrita', 'lapiz', T.supuestos.accion, T.supuestos.accionSub) : ''}
       ${repaso ? botonAccion('repaso', 'accion-repaso', 'repetir', T.inicio.repaso, T.inicio.repasoSub(repaso)) : ''}
       ${errores ? botonAccion('errores', 'accion-errores', 'repetir', T.inicio.errores, T.inicio.erroresSub(errores)) : ''}
     </section>
@@ -3132,9 +3893,10 @@ function resultado(p) {
   return `<div class="tarjeta" style="margin-top:12px">
       <p class="nota" style="margin:0;font-weight:800">${T.subir.detectado}</p>
       <p class="dato" style="margin:6px 0 0">${esc(p.archivo)}</p>
-      <p class="nota" style="margin-top:2px">${T.subir.encontradas(p.unidad.preguntas.length)}</p>
-      <div class="pildoras">${leccionesDe(p.unidad).map((g, i) => `<span class="pildora">${T.subir.leccion(i + 1, g.length)}</span>`).join('')}</div>
-      <p class="nota">${T.subir.seDivide}</p>
+      ${p.unidad.preguntas.length ? `<p class="nota" style="margin-top:2px">${T.subir.encontradas(p.unidad.preguntas.length)}</p>` : ''}
+      ${p.unidad.supuestos.length ? `<p class="nota" style="margin-top:2px">${T.supuestos.subirEncontrados(p.unidad.supuestos.length)}</p>` : ''}
+      ${p.unidad.preguntas.length ? `<div class="pildoras">${leccionesDe(p.unidad).map((g, i) => `<span class="pildora">${T.subir.leccion(i + 1, g.length)}</span>`).join('')}</div>
+      <p class="nota">${T.subir.seDivide}</p>` : ''}
     </div>
     <label class="campo" for="nombre-unidad">${T.subir.nombreUnidad}</label>
     <input class="texto" id="nombre-unidad" value="${esc(p.unidad.meta.nombre)}">
@@ -3157,7 +3919,7 @@ export function cuerpoSubir() {
     <a class="boton boton-secundario" href="preguntas/constitucion.json" download="ejemplo-fidget-study.json">${T.subir.ejemplo}</a>
 
     ${propias.length ? `<h2 class="seccion">${T.subir.tusTemas}</h2><div class="lista-unidades">${propias.map((u) => `
-      <div class="fila-unidad"><span>${esc(u.meta.nombre)} · ${T.subir.preguntas(u.preguntas.length)}</span>
+      <div class="fila-unidad"><span>${esc(u.meta.nombre)} · ${u.preguntas.length ? T.subir.preguntas(u.preguntas.length) : T.supuestos.subirEncontrados((u.supuestos || []).length)}</span>
       <button data-accion="quitar-unidad" data-valor="${esc(u.id)}">${vista.confirmarQuitar === u.id ? T.subir.confirmarQuitar : T.subir.quitar}</button></div>`).join('')}</div>` : ''}
 
     <h2 class="seccion">${T.subir.copia}</h2>
@@ -3268,6 +4030,292 @@ export function escuchar() {
 }
 ```
 
+#### `js/pantallas/supuestos.js`
+
+```js
+import { ctx } from '../estado.js';
+import { ICONO } from '../dibujos.js';
+import { NIVELES, nivelSiguiente, pendientesSupuestos, progresoDe, recomendado } from '../supuestos.js';
+import { T } from '../textos.js';
+import { esc } from '../utilidades.js';
+import { botonAccion, cabecera, espacioFinal, nav } from './componentes.js';
+```
+
+Pantalla "Prueba escrita": la lista de supuestos con sus apartados y, para cada apartado, un botón por nivel.
+
+```js
+const S = T.supuestos;
+```
+
+Un nivel puede estar hecho (con ✓), ser el que toca (morado) o estar bloqueado (con candado). El bloqueado no es un botón: es una imagen con texto para el lector de pantalla, igual que las lecciones bloqueadas.
+
+```js
+function botonNivel(fila, i) {
+  const p = progresoDe(fila.clave);
+  const nombre = S.niveles[NIVELES[i]];
+  const letra = fila.ap.id.toUpperCase();
+  if (i > p.nivel) {
+    return `<span class="nivel nivel-bloqueado" role="img" aria-label="${esc(S.nivelBloqueado(nombre))}">${ICONO.candado}<span aria-hidden="true">${nombre}</span></span>`;
+  }
+  const hecho = i < p.nivel;
+  return `<button class="nivel${hecho ? ' nivel-hecho' : ''}${i === nivelSiguiente(fila.clave) ? ' nivel-actual' : ''}"
+    data-accion="caso" data-valor="${esc(fila.clave)}|${i}"
+    aria-label="${esc(S.empezarNivel(nombre, letra))}${hecho ? ` (${S.hecho})` : ''}">${hecho ? ICONO.check : ''}<span>${nombre}</span></button>`;
+}
+```
+
+Si el apartado tiene pasos pendientes, lleva la etiqueta "a repasar".
+
+```js
+function apartado(fila) {
+  const p = progresoDe(fila.clave);
+  return `<li class="apartado">
+    <p><strong>${S.apartado(esc(fila.ap.id.toUpperCase()))}</strong>${p.faltan.length ? ` <span class="pildora pildora-repaso">${S.aRepasar}</span>` : ''}<br>${esc(fila.ap.pregunta)}</p>
+    <div class="niveles">${NIVELES.map((_, i) => botonNivel(fila, i)).join('')}</div>
+  </li>`;
+}
+```
+
+Cada supuesto es una sección con su título h2, para que el lector de pantalla pueda saltar de un caso a otro.
+
+```js
+function supuesto(sup, s) {
+  const filas = sup.apartados.map((ap, a) => ({ sup, ap, clave: `${sup.id}/${ap.id}`, s, a }));
+  return `<section class="tarjeta supuesto" aria-labelledby="sup-${s}">
+    <h2 id="sup-${s}" class="seccion">${esc(sup.titulo)}</h2>
+    <ul class="apartados">${filas.map(apartado).join('')}</ul>
+  </section>`;
+}
+```
+
+El botón de arriba abre el siguiente recomendado: así no hay que decidir por dónde empezar, que es justo lo que más cuesta con TDAH.
+
+```js
+export function supuestos() {
+  const casos = ctx.supuestos;
+  if (!casos.length) {
+    return `<div class="pantalla">${cabecera(S.titulo)}<p class="nota">${S.sinSupuestos}</p></div>${nav('inicio')}`;
+  }
+  const rec = recomendado();
+  const pendientes = pendientesSupuestos().length;
+  const recSub = rec ? S.recomendadoSub(esc(rec.sup.titulo), S.niveles[NIVELES[nivelSiguiente(rec.clave)]]) : '';
+  return `<div class="pantalla">${cabecera(S.titulo)}
+    <p class="nota">${S.intro}</p>
+    ${rec ? botonAccion('caso-recomendado', 'accion-una', 'rayo', S.recomendado, `${recSub}${pendientes ? ` · ${S.pendientes(pendientes)}` : ''}`) : ''}
+    ${casos.map(supuesto).join('')}
+    ${espacioFinal}
+  </div>${nav('inicio')}`;
+}
+```
+
+#### `js/pantallas/caso.js`
+
+```js
+import { ctx } from '../estado.js';
+import { ICONO, espiralTemporizador, fidget } from '../dibujos.js';
+import { T } from '../textos.js';
+import { esc } from '../utilidades.js';
+import { NIVEL_PANTALLA } from './caso-niveles.js';
+```
+
+Pantalla de una sesión de supuesto. Arriba siempre lo mismo que en una lección (salir, nivel, espiral); debajo, el caso y el apartado; y al final, el nivel que toca (cada uno en caso-niveles.js).
+
+```js
+const S = T.supuestos;
+```
+
+Al terminar: celebración, XP y qué queda pendiente. Sin reproches.
+
+```js
+function final(c) {
+  const r = c.terminado;
+  return `<div class="pantalla celebracion">
+    <div class="fidget-salta">${fidget(130, 'feliz')}</div>
+    <h1>${S.finTitulo}</h1>
+    <p><strong>${S.finXP(r.xp)}</strong> · ${S.finAciertos(r.aciertos, r.total)}</p>
+    <p>${r.faltan ? S.finFaltan(r.faltan) : S.finSinFaltas}</p>
+    <div class="espaciador"></div>
+    <button class="boton" data-accion="caso-recomendado">${S.otroApartado}</button>
+    <button class="boton boton-secundario" data-accion="ir" data-valor="supuestos">${S.volverLista}</button>
+  </div>`;
+}
+```
+
+```js
+export function caso() {
+  const c = ctx.caso;
+  if (c.terminado) return final(c);
+  const nombre = S.niveles[c.nivel];
+  const conTiempo = ctx.estado.ajustes.temporizador;
+  // El caso se ve abierto en Ver (hay que leerlo) y plegado en los demás
+  // niveles para dejar sitio. <details> se abre y cierra con teclado sin código.
+  const abierto = c.nivel === 'ver';
+  return `<div class="pantalla" style="padding-bottom:0">
+    <div class="cabecera-leccion">
+      <button class="boton-icono" data-accion="salir-caso" aria-label="${S.salir}">${ICONO.cerrar}</button>
+      <p class="nivel-chip">${nombre}</p>
+      ${espiralTemporizador(conTiempo, conTiempo ? S.temporizador(c.minutos) : T.leccion.girar)}
+    </div>
+    <h1 class="contexto">${esc(S.contexto(nombre, c.sup.titulo))}</h1>
+    <div id="aviso-tiempo"></div>
+    <details class="enunciado"${abierto ? ' open' : ''}>
+      <summary>${S.verCaso}</summary>
+      <p>${esc(c.sup.enunciado)}</p>
+    </details>
+    <div class="pregunta"><p>${S.apartado(esc(c.ap.id.toUpperCase()))}: ${esc(c.ap.pregunta)}</p>
+      <button class="boton-icono" data-accion="caso-leer" aria-label="${S.escuchar}">${ICONO.altavoz}</button></div>
+    <p class="nota-pequena">${S.nivelesAyuda[c.nivel]}</p>
+    ${NIVEL_PANTALLA[c.nivel](c)}
+  </div>`;
+}
+```
+
+#### `js/pantallas/caso-niveles.js`
+
+```js
+import { icono } from '../dibujos.js';
+import { NOTA, pasosAEvaluar, todoEvaluado } from '../supuestos.js';
+import { T } from '../textos.js';
+import { esc } from '../utilidades.js';
+```
+
+Cómo se dibuja cada uno de los 4 niveles. Un nivel = una función. Para añadir un nivel nuevo: su función aquí, su nombre en NIVEL_PANTALLA y en NIVELES (supuestos.js), y sus textos en textos-supuestos.js.
+
+```js
+const S = T.supuestos;
+```
+
+Un paso con su nombre, su texto y, si toca, su porqué.
+
+```js
+const pasoCompleto = (p, conPorque) => `<strong class="etiqueta-paso">${esc(p.etiqueta)}</strong>
+  <p>${esc(p.texto)}</p>${conPorque && p.porque ? `<p class="porque"><b>${S.porque}</b> ${esc(p.porque)}</p>` : ''}`;
+```
+
+Ver: los pasos aparecen de uno en uno. Antes de leer el porqué se pide pensarlo. Los pasos anteriores quedan visibles para no tener que recordarlos.
+
+```js
+export function nivelVer(c) {
+  const pasos = c.ap.pasos;
+  const ultimo = c.paso === pasos.length - 1;
+  const vistos = pasos.slice(0, c.paso + 1).map((p, i) => {
+    const actual = i === c.paso;
+    return `<li class="paso${actual ? ' paso-actual' : ''}"${actual ? ' id="paso-actual"' : ''}>
+      <span class="nota-pequena">${S.pasoDe(i + 1, pasos.length)}</span>${pasoCompleto(p, !actual || c.porqueVisto)}</li>`;
+  }).join('');
+  const panel = !c.porqueVisto && pasos[c.paso].porque
+    ? `<div class="panel panel-neutro"><p style="margin:0">${S.piensaPorque}</p><button class="boton" data-accion="caso-porque">${S.verPorque}</button></div>`
+    : `<div class="panel panel-neutro"><button class="boton" data-accion="${ultimo ? 'caso-terminar' : 'caso-paso'}">${ultimo ? S.terminarVer : S.siguientePaso}</button></div>`;
+  return `<ol class="pasos">${vistos}</ol><div class="espaciador"></div>${panel}`;
+}
+```
+
+Una fila de Ordenar. Al comprobar, cada fila lleva marca de bien o mal con icono y texto oculto, no solo color (WCAG 1.4.1).
+
+```js
+function filaOrden(c, original, pos) {
+  const p = c.ap.pasos[original];
+  const bien = original === pos;
+  const marca = c.comprobado
+    ? (bien ? `<span class="oculto-visual">${S.enSuSitio}</span>${icono('check', 20)}` : `<span class="oculto-visual">${S.fueraDeSitio(original + 1)}</span>${icono('equis', 20)}`)
+    : '';
+  const clase = c.comprobado ? (bien ? ' orden-bien' : ' orden-mal') : '';
+  return `<li class="fila-orden${clase}">
+    <span class="numero" aria-hidden="true">${pos + 1}</span>
+    <span class="contenido-orden"><span class="oculto-visual">${S.posicion(pos + 1)}:</span><strong>${esc(p.etiqueta)}</strong><span class="nota-pequena">${esc(p.texto)}</span></span>
+    ${marca}
+    <span class="flechas">
+      <button class="boton-icono" data-accion="caso-mover" data-valor="${pos}|-1" aria-label="${esc(S.subir(p.etiqueta))}" ${pos === 0 ? 'disabled' : ''}>${icono('arriba', 20)}</button>
+      <button class="boton-icono" data-accion="caso-mover" data-valor="${pos}|1" aria-label="${esc(S.bajar(p.etiqueta))}" ${pos === c.orden.length - 1 ? 'disabled' : ''}>${icono('abajo', 20)}</button>
+    </span></li>`;
+}
+```
+
+Ordenar: si fallas, dice cuántos están en su sitio y deja volver a probar.
+
+```js
+export function nivelOrdenar(c) {
+  const enSitio = c.orden.filter((v, i) => v === i).length;
+  const total = c.orden.length;
+  let panel = `<div class="panel panel-neutro"><button class="boton" data-accion="caso-comprobar">${S.comprobar}</button></div>`;
+  if (c.ordenVisto) {
+    panel = `<div class="panel panel-neutro"><h2>${S.ordenVisto}</h2><button class="boton" data-accion="caso-terminar">${S.terminar}</button></div>`;
+  } else if (c.comprobado && enSitio === total) {
+    panel = `<div class="panel panel-bien"><h2>${S.ordenBien}</h2><button class="boton" data-accion="caso-terminar">${S.terminar}</button></div>`;
+  } else if (c.comprobado) {
+    panel = `<div class="panel panel-mal"><h2>${S.ordenMal(enSitio, total)}</h2>
+      <div class="fila-botones"><button class="boton boton-secundario" data-accion="caso-ver-orden">${S.verOrden}</button>
+      <button class="boton" data-accion="caso-comprobar">${S.comprobar}</button></div></div>`;
+  }
+  return `<p class="nota">${S.ordenarAyuda}</p><ol class="orden">${c.orden.map((o, pos) => filaOrden(c, o, pos)).join('')}</ol>
+    <div class="espaciador"></div>${panel}`;
+}
+```
+
+Los tres botones de autoevaluación de un paso, agrupados con fieldset y legend. aria-pressed dice al lector de pantalla cuál está marcado.
+
+```js
+function botonesNota(c, i) {
+  const p = c.ap.pasos[i];
+  const boton = (clave, clase) => `<button class="boton boton-pequeno ${clase}" data-accion="caso-nota" data-valor="${i}|${NOTA[clave]}"
+    aria-pressed="${c.evaluacion[i] === NOTA[clave]}">${S.notas[clave]}</button>`;
+  return `<fieldset class="grupo-nota"><legend>${esc(S.grupoNota(p.etiqueta))}</legend>
+    <div class="notas">${boton('bien', 'nota-bien')}${boton('medias', 'nota-medias')}${boton('falta', 'nota-falta')}</div></fieldset>`;
+}
+const escrito = (texto) => `<p class="escrito"><b>${S.loQueEscribiste}</b> ${texto ? esc(texto) : S.nada}</p>`;
+```
+
+Terminar no se activa hasta marcar todos los puntos.
+
+```js
+function panelComparar(c) {
+  if (!c.comparando) return `<div class="panel panel-neutro"><button class="boton" data-accion="caso-comparar">${S.comparar}</button></div>`;
+  const todoMarcado = todoEvaluado();
+  return `<div class="panel panel-neutro">${todoMarcado ? '' : `<p style="margin:0">${S.faltaEvaluar}</p>`}
+    <button class="boton" data-accion="caso-terminar" ${todoMarcado ? '' : 'disabled'}>${S.terminar}</button></div>`;
+}
+```
+
+Completar: los pasos ocultos se cambian por un cuadro de texto. Al comparar, se ve lo que escribiste junto a la respuesta modelo.
+
+```js
+export function nivelCompletar(c) {
+  const filas = c.ap.pasos.map((p, i) => {
+    if (!c.ocultos.includes(i)) return `<li class="paso">${pasoCompleto(p, false)}</li>`;
+    if (!c.comparando) {
+      return `<li class="paso paso-hueco"><label class="etiqueta-paso" for="escrito-${i}">${esc(p.etiqueta)}</label>
+        <span class="nota-pequena" id="ayuda-${i}">${S.tuTurno}. ${S.esquemaAyuda}</span>
+        <textarea class="texto" id="escrito-${i}" data-escrito="${i}" rows="3" aria-describedby="ayuda-${i}">${esc(c.escrito[i] || '')}</textarea></li>`;
+    }
+    return `<li class="paso paso-hueco">${escrito(c.escrito[i])}<p class="nota-pequena">${S.modelo}</p>${pasoCompleto(p, true)}${botonesNota(c, i)}</li>`;
+  }).join('');
+  return `${c.comparando ? `<p class="nota">${S.comparaAyuda}</p>` : ''}<ol class="pasos">${filas}</ol>
+    <div class="espaciador"></div>${panelComparar(c)}`;
+}
+```
+
+Resolver: un solo cuadro para toda la solución. Vale un esquema.
+
+```js
+export function nivelResolver(c) {
+  if (!c.comparando) {
+    return `<label class="campo" for="escrito-todo">${S.tuSolucion}</label>
+      <p class="nota-pequena" id="ayuda-todo">${S.resolverAyuda}</p>
+      <textarea class="texto" id="escrito-todo" data-escrito="todo" rows="10" aria-describedby="ayuda-todo">${esc(c.escrito.todo || '')}</textarea>
+      <div class="espaciador"></div>${panelComparar(c)}`;
+  }
+  const filas = pasosAEvaluar().map((i) => `<li class="paso">${pasoCompleto(c.ap.pasos[i], true)}${botonesNota(c, i)}</li>`).join('');
+  return `${escrito(c.escrito.todo)}<p class="nota">${S.comparaAyuda}</p>
+    <p class="nota-pequena">${S.modelo}</p><ol class="pasos">${filas}</ol><div class="espaciador"></div>${panelComparar(c)}`;
+}
+```
+
+Registro: el nombre del nivel → la función que lo dibuja.
+
+```js
+export const NIVEL_PANTALLA = { ver: nivelVer, ordenar: nivelOrdenar, completar: nivelCompletar, resolver: nivelResolver };
+```
+
 ### Conexión
 
 #### `js/navegacion.js`
@@ -3281,8 +4329,10 @@ import { actualizarAnillo } from './temporizador.js';
 
 Dibujar la pantalla y cambiar de pantalla. Es el único sitio que escribe en &lt;main id="app">. El patrón es siempre el mismo:
 `cambiar datos en ctx  →  render()  →  la pantalla sale bien sola.`
+Pantallas que llevan la espiral con temporizador: la lección y el supuesto.
 
 ```js
+export const CON_TEMPORIZADOR = ['leccion', 'caso'];
 const contenedor = () => document.getElementById('app');
 ```
 
@@ -3290,7 +4340,7 @@ const contenedor = () => document.getElementById('app');
 export function render() {
   const app = contenedor();
   app.innerHTML = pantallas[ctx.vista.pantalla]();
-  if (ctx.vista.pantalla === 'leccion') { actualizarAnillo(); mostrarPanel(app); }
+  if (CON_TEMPORIZADOR.includes(ctx.vista.pantalla)) { actualizarAnillo(); mostrarPanel(app); }
   moverFoco(app);
 }
 ```
@@ -3328,12 +4378,14 @@ function mostrarPanel(app) {
 #### `js/acciones.js`
 
 ```js
+import { accionesSupuestos } from './acciones-supuestos.js';
 import { anunciar, aplicarAjustes, enfocarDespues } from './accesibilidad.js';
 import { ctx, diaDeHoy, guardar, restaurar } from './estado.js';
 import { LETRAS, procesar } from './importar.js';
 import { textoPregunta } from './lectura.js';
 import { ir, render } from './navegacion.js';
 import { avanzar, crearSesion, preguntaActual, registrar, siguienteRecomendada } from './sesion.js';
+import { montarSupuestos } from './supuestos.js';
 import { montarUnidades } from './temas.js';
 import { girarEspiral, iniciarTemporizador, pararTemporizador } from './temporizador.js';
 import { T } from './textos.js';
@@ -3366,7 +4418,10 @@ function responder(correcta, elegida) {
 
 ```js
 export const acciones = {
+  // Las acciones de la prueba escrita viven en su propio archivo y se juntan aquí.
+  ...accionesSupuestos,
   ir: (valor) => ir(valor),
+  'prueba-escrita': () => ir('supuestos'),
   leccion: (valor) => empezar('leccion', valor),
   una: () => empezar('una'),
   repaso: () => empezar('repaso'),
@@ -3402,14 +4457,15 @@ export const acciones = {
     ctx.estado.unidadActiva = u.id;
     guardar();
     montarUnidades();
-    ir('inicio');
+    montarSupuestos();
+    ir(u.preguntas.length ? 'inicio' : 'supuestos');
   },
   // Quitar pide dos toques: evita borrar por accidente sin usar ventanas emergentes.
   'quitar-unidad': (valor) => {
     if (ctx.vista.confirmarQuitar !== valor) { ctx.vista.confirmarQuitar = valor; render(); return; }
     ctx.estado.importadas = ctx.estado.importadas.filter((x) => x.id !== valor);
     if (ctx.estado.unidadActiva === valor) ctx.estado.unidadActiva = null;
-    guardar(); montarUnidades(); ctx.vista.confirmarQuitar = null; render();
+    guardar(); montarUnidades(); montarSupuestos(); ctx.vista.confirmarQuitar = null; render();
   },
   exportar: () => exportar(),
 
@@ -3469,6 +4525,7 @@ export const cambios = {
     try {
       restaurar(JSON.parse(texto));
       montarUnidades();
+      montarSupuestos();
       aplicarAjustes();
       ctx.vista.mensaje = T.subir.restaurada;
     } catch {
@@ -3490,6 +4547,127 @@ function exportar() {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
+```
+
+#### `js/acciones-supuestos.js`
+
+```js
+import { anunciar, enfocarDespues } from './accesibilidad.js';
+import { ctx } from './estado.js';
+import { ir, render } from './navegacion.js';
+import { comprobarOrden, crearCaso, mover, recomendado, nivelSiguiente, terminarCaso } from './supuestos.js';
+import { iniciarTemporizador, pararTemporizador } from './temporizador.js';
+import { T } from './textos.js';
+import { callar, hablar } from './voz.js';
+```
+
+Botones de la pantalla de una sesión. Cada nivel tiene su propia acción porque hace cosas distintas, pero todas siguen el mismo patrón: cambiar ctx.caso → render() → avisar al lector de pantalla si hace falta.
+
+```js
+const S = T.supuestos;
+```
+
+Abre un apartado en un nivel y arranca la espiral.
+
+```js
+function abrir(clave, nivel) {
+  if (!crearCaso(clave, nivel)) return;
+  ir('caso');
+  iniciarTemporizador();
+}
+```
+
+Copia lo que escribiste en los cuadros de texto a ctx.caso antes de comparar. Se lee aquí y no en cada tecla para no redibujar la pantalla mientras escribes.
+
+```js
+function guardarEscrito() {
+  document.querySelectorAll('[data-escrito]').forEach((el) => { ctx.caso.escrito[el.dataset.escrito] = el.value; });
+}
+```
+
+Lo que lee el altavoz: el caso, el apartado y, en Ver, los pasos ya vistos.
+
+```js
+function textoEnVoz(c) {
+  const pasos = c.nivel === 'ver' ? c.ap.pasos.slice(0, c.paso + 1).map((p) => `${p.etiqueta}. ${p.texto}`) : [];
+  return [c.sup.enunciado, `${S.apartado(c.ap.id.toUpperCase())}. ${c.ap.pregunta}`, ...pasos].join(' ');
+}
+```
+
+```js
+export const accionesSupuestos = {
+  // El valor del botón es "clave|nivel", por ejemplo "sp-ayudas/a|2".
+  caso: (valor) => {
+    const [clave, nivel] = String(valor).split('|');
+    abrir(clave, Number(nivel));
+  },
+  'caso-recomendado': () => {
+    const fila = recomendado();
+    if (fila) abrir(fila.clave, nivelSiguiente(fila.clave));
+  },
+  'salir-caso': () => { pararTemporizador(); callar(); ctx.caso = null; ir('supuestos'); },
+  'caso-leer': () => { callar(); hablar(textoEnVoz(ctx.caso)); },
+
+  'caso-porque': () => { ctx.caso.porqueVisto = true; enfocarDespues('#paso-actual .porque'); render(); },
+  'caso-paso': () => {
+    ctx.caso.paso++;
+    ctx.caso.porqueVisto = false;
+    enfocarDespues('#paso-actual');
+    render();
+    anunciar(S.pasoDe(ctx.caso.paso + 1, ctx.caso.ap.pasos.length));
+  },
+
+  // Después de mover, el foco sigue al paso en su nueva posición (en el mismo
+  // botón de flecha, o en el otro si ese ya no se puede usar), para que con
+  // teclado o lector de pantalla no pierdas el sitio.
+  'caso-mover': (valor) => {
+    const [pos, dir] = String(valor).split('|').map(Number);
+    if (!mover(pos, dir)) return;
+    const destino = pos + dir;
+    const boton = dir < 0 && destino === 0 ? 1 : dir > 0 && destino === ctx.caso.orden.length - 1 ? -1 : dir;
+    enfocarDespues(`[data-valor="${destino}|${boton}"]`);
+    render();
+    anunciar(S.posicion(destino + 1));
+  },
+  'caso-comprobar': () => {
+    const bien = comprobarOrden();
+    const enSitio = ctx.caso.orden.filter((v, i) => v === i).length;
+    navigator.vibrate?.(bien ? 20 : [10, 40, 10]);
+    enfocarDespues('.panel h2');
+    render();
+    anunciar(S.anuncioOrden(enSitio, ctx.caso.orden.length));
+  },
+  // Enseña el orden correcto si te atascas, pero así no se sube de nivel.
+  'caso-ver-orden': () => {
+    ctx.caso.orden.sort((a, b) => a - b);
+    ctx.caso.ordenVisto = true;
+    ctx.caso.comprobado = true;
+    enfocarDespues('.panel h2');
+    render();
+  },
+
+  'caso-comparar': () => {
+    guardarEscrito();
+    ctx.caso.comparando = true;
+    enfocarDespues('.grupo-nota legend');
+    render();
+  },
+  // El valor es "paso|nota". El foco se queda en el botón que pulsaste.
+  'caso-nota': (valor) => {
+    const [i, nota] = String(valor).split('|').map(Number);
+    ctx.caso.evaluacion[i] = nota;
+    enfocarDespues(`[data-valor="${i}|${nota}"]`);
+    render();
+  },
+  'caso-terminar': () => {
+    pararTemporizador();
+    const r = terminarCaso();
+    window.scrollTo(0, 0);
+    enfocarDespues('h1');
+    render();
+    anunciar(S.anuncioFin(r.xp));
+  },
+};
 ```
 
 #### `js/accesibilidad.js`
@@ -3580,13 +4758,16 @@ export function pararTemporizador() {
 ```js
 export function actualizarAnillo() {
   const anillo = document.getElementById('anillo');
-  if (!ctx.sesion || !anillo) return;
-  const frac = Math.min(1, (Date.now() - ctx.sesion.inicio) / (CONFIG.minutosSesion * 60 * 1000));
+  // La espiral sirve para la lección y para el supuesto; cada uno tiene sus minutos.
+  const s = ctx.vista.pantalla === 'caso' ? ctx.caso : ctx.sesion;
+  if (!s || !anillo) return;
+  const minutos = s.minutos || CONFIG.minutosSesion;
+  const frac = Math.min(1, (Date.now() - s.inicio) / (minutos * 60 * 1000));
   anillo.setAttribute('stroke-dashoffset', (CIRCUNFERENCIA * (1 - frac)).toFixed(1));
-  if (frac >= 1 && !ctx.sesion.avisado) {
-    ctx.sesion.avisado = true;
+  if (frac >= 1 && !s.avisado) {
+    s.avisado = true;
     const aviso = document.getElementById('aviso-tiempo');
-    if (aviso) aviso.innerHTML = `<div class="aviso-tiempo" role="status">${T.leccion.avisoTiempo}</div>`;
+    if (aviso) aviso.innerHTML = `<div class="aviso-tiempo" role="status">${T.leccion.avisoTiempoDe(minutos)}</div>`;
   }
 }
 ```
@@ -3710,7 +4891,8 @@ import { acciones, cambiarAjuste, cambios } from './acciones.js';
 import { aplicarAjustes, vigilarTemaDelMovil } from './accesibilidad.js';
 import { ctx, iniciarEstado } from './estado.js';
 import { procesar } from './importar.js';
-import { alSalir, ir, render } from './navegacion.js';
+import { CON_TEMPORIZADOR, alSalir, ir, render } from './navegacion.js';
+import { montarSupuestos } from './supuestos.js';
 import { montarUnidades } from './temas.js';
 import { pararTemporizador } from './temporizador.js';
 import { pararEscucha } from './voz.js';
@@ -3754,12 +4936,14 @@ export async function arrancar() {
   aplicarAjustes();
   vigilarTemaDelMovil();
   conectarEventos();
-  alSalir((destino) => { if (destino !== 'leccion') pararTemporizador(); });
+  alSalir((destino) => { if (!CON_TEMPORIZADOR.includes(destino)) pararTemporizador(); });
   alSalir((destino) => { if (destino !== 'escuchar') pararEscucha(); });
   render();
   await cargarTemasIncluidos();
   montarUnidades();
-  ir(ctx.unidades.length ? 'inicio' : 'subir', {}, { enfocar: false });
+  // También se juntan los supuestos de todos los temas.
+  montarSupuestos();
+  ir(ctx.unidades.length || ctx.supuestos.length ? 'inicio' : 'subir', {}, { enfocar: false });
 }
 ```
 
@@ -3897,9 +5081,7 @@ Le dice al móvil cómo instalar la app: el nombre, el icono, los colores y que 
 La lista de temas incluidos en la app. Para añadir uno, sube su archivo a `preguntas/` y escribe aquí su nombre.
 
 ```json
-{
-  "unidades": ["constitucion.json"]
-}
+{"unidades":["constitucion.json","supuestos.json"]}
 ```
 
 #### `archivos-offline.json`
@@ -3919,15 +5101,19 @@ Lo genera `npm run preparar`. No lo edites a mano.
   "iconos/icono.svg",
   "index.html",
   "js/accesibilidad.js",
+  "js/acciones-supuestos.js",
   "js/acciones.js",
   "js/app.js",
   "js/config.js",
   "js/dibujos.js",
   "js/estado.js",
+  "js/importar-supuestos.js",
   "js/importar.js",
   "js/lectura.js",
   "js/navegacion.js",
   "js/pantallas/ajustes.js",
+  "js/pantallas/caso-niveles.js",
+  "js/pantallas/caso.js",
   "js/pantallas/componentes.js",
   "js/pantallas/escuchar.js",
   "js/pantallas/fin.js",
@@ -3935,11 +5121,14 @@ Lo genera `npm run preparar`. No lo edites a mano.
   "js/pantallas/inicio.js",
   "js/pantallas/leccion.js",
   "js/pantallas/subir.js",
+  "js/pantallas/supuestos.js",
   "js/racha.js",
   "js/repaso.js",
   "js/sesion.js",
+  "js/supuestos.js",
   "js/temas.js",
   "js/temporizador.js",
+  "js/textos-supuestos.js",
   "js/textos.js",
   "js/utilidades.js",
   "js/voz.js",
