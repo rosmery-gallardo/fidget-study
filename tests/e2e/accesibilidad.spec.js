@@ -52,6 +52,23 @@ for (const [nombre, ajustes] of Object.entries(COMBINACIONES)) {
       await revisar(page, 'celebración');
     });
 
+    test('temas, progreso y simulacro', async ({ page }) => {
+      await page.click('[data-accion=ir][data-valor=temas]');
+      await revisar(page, 'lista de temas');
+      await page.click('nav [data-valor=inicio]');
+      await page.click('[data-accion=abrir-progreso]');
+      await revisar(page, 'progreso');
+      await page.click('nav [data-valor=inicio]');
+      await page.click('[data-accion=abrir-simulacro]');
+      await revisar(page, 'elegir simulacro');
+      await page.click('[data-accion=simulacro-corto]');
+      await page.click('[data-accion=sim-marcar][data-valor="1"]');
+      await revisar(page, 'simulacro con respuesta marcada');
+      await page.click('[data-accion=sim-terminar]');
+      await page.click('[data-accion=sim-terminar]');
+      await revisar(page, 'resultado del simulacro');
+    });
+
     test('prueba escrita: lista y los 4 niveles', async ({ page }) => {
       await page.click('[data-accion=prueba-escrita]');
       await revisar(page, 'lista de supuestos');
@@ -68,6 +85,8 @@ for (const [nombre, ajustes] of Object.entries(COMBINACIONES)) {
       await page.click('[data-accion=caso-comparar]');
       await revisar(page, 'resolver comparando');
       for (const b of await page.locator('[data-accion=caso-nota][data-valor$="|2"]').all()) await b.click();
+      for (const c of ['analisis', 'sistematica', 'expresion']) await page.click(`[data-accion=caso-criterio][data-valor="${c}|2"]`);
+      await revisar(page, 'criterios del tribunal');
       await page.click('[data-accion=caso-terminar]');
       await revisar(page, 'fin del apartado');
     });

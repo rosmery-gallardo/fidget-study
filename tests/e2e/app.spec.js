@@ -139,6 +139,45 @@ test.describe('Prueba escrita', () => {
   });
 });
 
+test.describe('Simulacro, temas y progreso', () => {
+  test('un simulacro corto se corrige con la penalización y queda en el progreso', async ({ page }) => {
+    const { errores } = vigilar(page);
+    await page.goto('/');
+    await page.click('[data-accion=abrir-simulacro]');
+    await page.click('[data-accion=simulacro-corto]');
+    const q = await page.evaluate(() => __fidget.ctx.sim.cola[0].q);
+    await page.click(`[data-accion=sim-marcar][data-valor="${q.correcta}"]`);
+    await page.click('[data-accion=sim-ir][data-valor="1"]');
+    const q2 = await page.evaluate(() => __fidget.ctx.sim.cola[1].q);
+    await page.click(`[data-accion=sim-marcar][data-valor="${(q2.correcta + 1) % 4}"]`);
+    await page.click('[data-accion=sim-terminar]');
+    await expect(page.locator('.panel [role=status]')).toContainText('Toca otra vez');
+    await page.click('[data-accion=sim-terminar]');
+    await expect(page.locator('.nota-grande')).toContainText('1,33 / 50');
+    await page.click('[data-accion=salir-simulacro]');
+    await page.click('[data-accion=abrir-progreso]');
+    await expect(page.locator('main, #app')).toContainText('1,33 / 50');
+    expect(errores).toEqual([]);
+  });
+
+  test('elegir un tema desde la lista ordenada lo pone en el inicio', async ({ page }) => {
+    await page.goto('/');
+    await page.click('[data-accion=ir][data-valor=temas]');
+    await expect(page.locator('h2.seccion').first()).toContainText('Bloque I');
+    await page.locator('[data-accion=elegir-unidad]', { hasText: 'IV.8' }).click();
+    await expect(page.locator('.unidad')).toContainText('IV.8 · Redes locales');
+  });
+
+  test('se pueden subir varios archivos a la vez', async ({ page }) => {
+    await page.goto('/');
+    await page.click('nav [data-valor=subir]');
+    const f = (n, t) => { const p = path.join(os.tmpdir(), n); fs.writeFileSync(p, t); return p; };
+    const tema = (n) => JSON.stringify({ meta: { nombre: `Tema ${n}` }, preguntas: [{ tipo: 'tarjeta', pregunta: '¿Hola?', respuesta: 'Hola' }] });
+    await page.setInputFiles('#archivo', [f('uno.json', tema(1)), f('dos.json', tema(2))]);
+    await expect(page.locator('[role=status]').first()).toContainText('2 temas añadidos');
+  });
+});
+
 test.describe('Subir contenido', () => {
   const temporal = (nombre, texto) => { const f = path.join(os.tmpdir(), nombre); fs.writeFileSync(f, texto); return f; };
 
