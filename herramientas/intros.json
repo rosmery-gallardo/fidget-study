@@ -1,0 +1,9 @@
+{
+ "index.html": "La única página de la app. Está casi vacía a propósito: solo tiene un contenedor `<main id=\"app\">` donde `app.js` dibuja todas las pantallas, y carga los estilos y los scripts en el orden correcto.",
+ "estilos.css": "Todo el aspecto de la app: la paleta, la tipografía, cada pantalla y las reglas responsive para móvil pequeño, tablet y ordenador.",
+ "importar.js": "Lee un archivo de preguntas (.json o .csv), lo revisa y devuelve un tema listo para usar o una lista de errores explicados en español. Exporta `procesar()` y `LETRAS`.",
+ "app.js": "El punto de entrada. Conecta los eventos con `acciones.js`, carga los temas y arranca. Es corto a propósito: cada tarea vive en su propio módulo.",
+ "sw.js": "El *service worker*: un pequeño programa que el navegador ejecuta aparte y que guarda una copia de la app para que funcione sin internet. Lee qué guardar de `archivos-offline.json` y de `preguntas/indice.json`.",
+ "manifest.json": "Le dice al móvil cómo instalar la app: el nombre, el icono, los colores y que se abra a pantalla completa (`standalone`) y en vertical. JSON no admite comentarios, por eso se explica aquí.",
+ "indice.json": "La lista de temas incluidos en la app. Para añadir uno, sube su archivo a `preguntas/` y escribe aquí su nombre."
+}
