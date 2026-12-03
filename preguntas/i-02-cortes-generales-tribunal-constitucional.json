@@ -1,0 +1,154 @@
+{
+  "meta": {
+    "nombre": "I.2 · Cortes Generales, Tribunal Constitucional y Defensor del Pueblo",
+    "grupo": "temario",
+    "bloque": "I",
+    "tema": 2,
+    "prioridad": 102,
+    "descripcion": "Refuerzo del Bloque I, tema 2: preguntas escritas para Fidget Study.",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "bit02-01",
+      "tipo": "test",
+      "pregunta": "Según la Constitución, ¿entre cuántos diputados y diputadas puede tener el Congreso?",
+      "opciones": [
+        "Entre 300 y 400",
+        "Exactamente 350",
+        "Entre 350 y 450",
+        "Entre 250 y 350"
+      ],
+      "correcta": "A",
+      "explicacion": "El artículo 68 fija un mínimo de 300 y un máximo de 400. La ley electoral (LOREG) concreta hoy 350.",
+      "truco": "300-400 en la Constitución; 350 en la LOREG."
+    },
+    {
+      "id": "bit02-02",
+      "tipo": "test",
+      "pregunta": "¿Cómo define la Constitución al Senado?",
+      "opciones": [
+        "Órgano consultivo del Gobierno",
+        "Cámara de segunda lectura sin veto",
+        "Cámara de control del Gobierno",
+        "Cámara de representación territorial"
+      ],
+      "correcta": "D",
+      "explicacion": "Lo dice el artículo 69.1. En cada provincia se eligen cuatro senadores y senadoras.",
+      "truco": "Senado = territorio."
+    },
+    {
+      "id": "bit02-03",
+      "tipo": "test",
+      "pregunta": "¿Qué mayoría exige la aprobación de una ley orgánica?",
+      "opciones": [
+        "Mayoría simple de ambas Cámaras",
+        "Mayoría absoluta del Congreso en una votación final sobre el conjunto del proyecto",
+        "Dos tercios del Senado",
+        "Tres quintos del Congreso"
+      ],
+      "correcta": "B",
+      "explicacion": "Artículo 81.2. Las leyes orgánicas regulan, entre otras materias, los derechos fundamentales y el régimen electoral general.",
+      "truco": "Orgánica = absoluta en el Congreso."
+    },
+    {
+      "id": "bit02-04",
+      "tipo": "test",
+      "pregunta": "¿Qué plazo tiene el Senado para vetar o enmendar un proyecto de ley ordinario?",
+      "opciones": [
+        "Veinte días",
+        "Dos meses",
+        "Tres meses",
+        "Un mes"
+      ],
+      "correcta": "B",
+      "explicacion": "Artículo 90.2. Si el proyecto se declara urgente, el plazo baja a veinte días naturales.",
+      "truco": ""
+    },
+    {
+      "id": "bit02-05",
+      "tipo": "test",
+      "pregunta": "¿Cuántos miembros tiene el Tribunal Constitucional?",
+      "opciones": [
+        "20",
+        "15",
+        "12",
+        "9"
+      ],
+      "correcta": "C",
+      "explicacion": "Artículo 159: cuatro a propuesta del Congreso, cuatro del Senado, dos del Gobierno y dos del Consejo General del Poder Judicial.",
+      "truco": "4 + 4 + 2 + 2."
+    },
+    {
+      "id": "bit02-06",
+      "tipo": "test",
+      "pregunta": "¿Por cuánto tiempo se nombra a los magistrados y magistradas del Tribunal Constitucional?",
+      "opciones": [
+        "Nueve años, renovándose por terceras partes cada tres",
+        "Cinco años",
+        "Doce años",
+        "Seis años, renovándose por mitades"
+      ],
+      "correcta": "A",
+      "explicacion": "Artículo 159.3. El mandato largo y escalonado protege su independencia.",
+      "truco": "9 años, de 3 en 3."
+    },
+    {
+      "id": "bit02-07",
+      "tipo": "test",
+      "pregunta": "¿Quién NO está legitimado para interponer un recurso de inconstitucionalidad?",
+      "opciones": [
+        "El Defensor del Pueblo",
+        "Cualquier ciudadana o ciudadano",
+        "El Presidente del Gobierno",
+        "50 diputados o diputadas"
+      ],
+      "correcta": "B",
+      "explicacion": "Artículo 162.1.a: Presidente del Gobierno, Defensor del Pueblo, 50 diputados, 50 senadores y los órganos ejecutivos y asambleas de las comunidades autónomas. La ciudadanía puede ir en amparo, no en inconstitucionalidad.",
+      "truco": ""
+    },
+    {
+      "id": "bit02-08",
+      "tipo": "test",
+      "pregunta": "¿Qué es el Defensor del Pueblo según la Constitución?",
+      "opciones": [
+        "Un fiscal especial del Tribunal Supremo",
+        "Alto comisionado de las Cortes Generales para defender los derechos del Título I",
+        "Un órgano dependiente del Ministerio de Justicia",
+        "Un órgano del Poder Judicial"
+      ],
+      "correcta": "B",
+      "explicacion": "Artículo 54. Supervisa la actividad de la Administración y da cuenta a las Cortes.",
+      "truco": ""
+    },
+    {
+      "id": "bit02-09",
+      "tipo": "test",
+      "pregunta": "¿Por cuántos años se elige al Defensor del Pueblo?",
+      "opciones": [
+        "Nueve",
+        "Cuatro",
+        "Cinco",
+        "Seis"
+      ],
+      "correcta": "C",
+      "explicacion": "Lo fija la Ley Orgánica 3/1981. Al ser cinco años, su mandato no coincide con la legislatura de cuatro.",
+      "truco": "5 años, uno más que la legislatura."
+    },
+    {
+      "id": "bit02-10",
+      "tipo": "test",
+      "pregunta": "¿Qué órgano vela por los poderes de cada Cámara cuando está disuelta o no está reunida?",
+      "opciones": [
+        "La Junta de Portavoces",
+        "La Mesa",
+        "La Diputación Permanente",
+        "La Comisión Mixta"
+      ],
+      "correcta": "C",
+      "explicacion": "Artículo 78. Tiene un mínimo de 21 miembros, que representan a los grupos parlamentarios en proporción a su importancia.",
+      "truco": ""
+    }
+  ]
+}

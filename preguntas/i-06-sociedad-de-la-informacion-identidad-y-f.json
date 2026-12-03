@@ -1,0 +1,154 @@
+{
+  "meta": {
+    "nombre": "I.6 · Sociedad de la información, identidad y firma electrónica, DNI electrónico",
+    "grupo": "temario",
+    "bloque": "I",
+    "tema": 6,
+    "prioridad": 106,
+    "descripcion": "Refuerzo del Bloque I, tema 6: preguntas escritas para Fidget Study.",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "bit06-01",
+      "tipo": "test",
+      "pregunta": "¿Qué reglamento europeo regula la identificación electrónica y los servicios de confianza?",
+      "opciones": [
+        "Reglamento (UE) 2024/1689",
+        "Reglamento (UE) 2016/679",
+        "Reglamento (UE) 910/2014 (eIDAS)",
+        "Directiva NIS2"
+      ],
+      "correcta": "C",
+      "explicacion": "Lo modificó el Reglamento (UE) 2024/1183, conocido como eIDAS2, que crea la cartera europea de identidad digital.",
+      "truco": "eIDAS = identidad y confianza."
+    },
+    {
+      "id": "bit06-02",
+      "tipo": "test",
+      "pregunta": "¿Qué tipo de firma electrónica equivale jurídicamente a la firma manuscrita según eIDAS?",
+      "opciones": [
+        "La firma electrónica avanzada",
+        "La firma electrónica cualificada",
+        "La firma electrónica simple",
+        "El sello de tiempo"
+      ],
+      "correcta": "B",
+      "explicacion": "Artículo 25.2 de eIDAS. Se basa en un certificado cualificado y un dispositivo cualificado de creación de firma.",
+      "truco": "Cualificada = manuscrita."
+    },
+    {
+      "id": "bit06-03",
+      "tipo": "test",
+      "pregunta": "¿Qué servicio de confianza garantiza que unos datos existían en una fecha y hora concretas?",
+      "opciones": [
+        "El sello de tiempo electrónico",
+        "El sello electrónico",
+        "La autenticación de sitios web",
+        "La firma avanzada"
+      ],
+      "correcta": "A",
+      "explicacion": "El sello electrónico, en cambio, lo usa una persona jurídica para garantizar el origen y la integridad.",
+      "truco": "Tiempo = cuándo; sello = quién (persona jurídica)."
+    },
+    {
+      "id": "bit06-04",
+      "tipo": "test",
+      "pregunta": "¿Qué firma electrónica usa una persona jurídica o una Administración para garantizar el origen de un documento?",
+      "opciones": [
+        "El sello electrónico",
+        "La firma cualificada de persona física",
+        "Cl@ve PIN",
+        "El código seguro de verificación del ciudadano"
+      ],
+      "correcta": "A",
+      "explicacion": "Las Administraciones también pueden usar el código seguro de verificación (CSV) en la actuación administrativa automatizada.",
+      "truco": ""
+    },
+    {
+      "id": "bit06-05",
+      "tipo": "test",
+      "pregunta": "¿Qué ley española complementa eIDAS sobre los servicios electrónicos de confianza?",
+      "opciones": [
+        "Ley 59/2003",
+        "Ley 34/2002",
+        "Ley 6/2020",
+        "Ley 11/2007"
+      ],
+      "correcta": "C",
+      "explicacion": "Sustituyó a la antigua Ley 59/2003 de firma electrónica.",
+      "truco": ""
+    },
+    {
+      "id": "bit06-06",
+      "tipo": "test",
+      "pregunta": "¿Qué certificados lleva el chip del DNI electrónico?",
+      "opciones": [
+        "Un certificado de sello electrónico",
+        "Uno de autenticación y otro de firma",
+        "Ninguno: solo la foto y la huella",
+        "Solo uno de firma"
+      ],
+      "correcta": "B",
+      "explicacion": "El de firma permite firmar con la validez de la firma cualificada.",
+      "truco": ""
+    },
+    {
+      "id": "bit06-07",
+      "tipo": "test",
+      "pregunta": "¿Qué es una lista de confianza (TSL) en eIDAS?",
+      "opciones": [
+        "Una lista de contraseñas seguras",
+        "La lista oficial de prestadores cualificados de servicios de confianza",
+        "Un registro de sedes electrónicas",
+        "Una lista de ciudadanos con certificado"
+      ],
+      "correcta": "B",
+      "explicacion": "Cada Estado miembro publica la suya; en España la publica el ministerio competente en transformación digital.",
+      "truco": ""
+    },
+    {
+      "id": "bit06-08",
+      "tipo": "test",
+      "pregunta": "¿Qué diferencia a la firma electrónica avanzada de la simple?",
+      "opciones": [
+        "Está vinculada de forma única al firmante y permite detectar cambios posteriores",
+        "No necesita ningún certificado ni clave",
+        "Solo la pueden usar las Administraciones",
+        "Usa siempre el DNI electrónico"
+      ],
+      "correcta": "A",
+      "explicacion": "Requisitos del artículo 26 de eIDAS. La simple puede ser, por ejemplo, un usuario y una contraseña.",
+      "truco": ""
+    },
+    {
+      "id": "bit06-09",
+      "tipo": "test",
+      "pregunta": "¿Qué crea el Reglamento eIDAS2?",
+      "opciones": [
+        "La cartera europea de identidad digital",
+        "El DNI electrónico",
+        "El sistema Cl@ve",
+        "La Red SARA"
+      ],
+      "correcta": "A",
+      "explicacion": "Cada Estado debe ofrecer una cartera que permita identificarse y compartir atributos en toda la UE.",
+      "truco": "eIDAS2 = cartera (wallet)."
+    },
+    {
+      "id": "bit06-10",
+      "tipo": "test",
+      "pregunta": "¿Qué plan recoge la estrategia de transformación digital de España que actualizó la Agenda Digital?",
+      "opciones": [
+        "Plan Avanza",
+        "Plan Moncloa",
+        "Plan Info XXI",
+        "España Digital"
+      ],
+      "correcta": "D",
+      "explicacion": "Avanza e Info XXI fueron planes anteriores de la sociedad de la información.",
+      "truco": ""
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "meta": {
+    "nombre": "I.9 · Acceso electrónico, ENS, ENI y reutilización de la información",
+    "grupo": "temario",
+    "bloque": "I",
+    "tema": 9,
+    "prioridad": 109,
+    "descripcion": "Refuerzo del Bloque I, tema 9: preguntas escritas para Fidget Study.",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "bit09-01",
+      "tipo": "test",
+      "pregunta": "¿Qué real decreto regula el Esquema Nacional de Seguridad vigente?",
+      "opciones": [
+        "Real Decreto 3/2010",
+        "Real Decreto 203/2021",
+        "Real Decreto 311/2022",
+        "Real Decreto 4/2010"
+      ],
+      "correcta": "C",
+      "explicacion": "El RD 3/2010 era el ENS anterior; el RD 4/2010 regula el Esquema Nacional de Interoperabilidad.",
+      "truco": "ENS 311/2022; ENI 4/2010."
+    },
+    {
+      "id": "bit09-02",
+      "tipo": "test",
+      "pregunta": "¿Qué categorías de seguridad define el ENS para los sistemas?",
+      "opciones": [
+        "Nivel 1, 2, 3 y 4",
+        "Pública, reservada y secreta",
+        "Baja, normal y crítica",
+        "Básica, media y alta"
+      ],
+      "correcta": "D",
+      "explicacion": "La categoría depende del nivel de las dimensiones de seguridad afectadas.",
+      "truco": ""
+    },
+    {
+      "id": "bit09-03",
+      "tipo": "test",
+      "pregunta": "¿Cuál de estas NO es una dimensión de seguridad del ENS?",
+      "opciones": [
+        "Confidencialidad",
+        "Trazabilidad",
+        "Usabilidad",
+        "Autenticidad"
+      ],
+      "correcta": "C",
+      "explicacion": "Son cinco: confidencialidad, integridad, trazabilidad, autenticidad y disponibilidad.",
+      "truco": "CITAD."
+    },
+    {
+      "id": "bit09-04",
+      "tipo": "test",
+      "pregunta": "¿Qué serie de guías del CCN desarrolla el ENS?",
+      "opciones": [
+        "CCN-STIC serie 100",
+        "ISO 27001",
+        "CCN-STIC serie 800",
+        "NTI serie 400"
+      ],
+      "correcta": "C",
+      "explicacion": "El Centro Criptológico Nacional forma parte del CNI y publica las guías CCN-STIC.",
+      "truco": ""
+    },
+    {
+      "id": "bit09-05",
+      "tipo": "test",
+      "pregunta": "¿Qué reglamento desarrolla la actuación del sector público por medios electrónicos?",
+      "opciones": [
+        "Real Decreto 1671/2009",
+        "Real Decreto 203/2021",
+        "Real Decreto 1112/2018",
+        "Real Decreto 311/2022"
+      ],
+      "correcta": "B",
+      "explicacion": "Regula sedes, registros, notificaciones, archivo electrónico y la actuación automatizada.",
+      "truco": ""
+    },
+    {
+      "id": "bit09-06",
+      "tipo": "test",
+      "pregunta": "¿Cuál es el Punto de Acceso General electrónico de la AGE?",
+      "opciones": [
+        "datos.gob.es",
+        "060.es",
+        "administracion.gob.es",
+        "boe.es"
+      ],
+      "correcta": "C",
+      "explicacion": "Incluye la Carpeta Ciudadana. datos.gob.es es el portal de datos abiertos.",
+      "truco": ""
+    },
+    {
+      "id": "bit09-07",
+      "tipo": "test",
+      "pregunta": "¿Qué sistema común permite identificarse con Cl@ve PIN, Cl@ve permanente o Cl@ve móvil?",
+      "opciones": [
+        "Cl@ve",
+        "SIR",
+        "FACe",
+        "@firma"
+      ],
+      "correcta": "A",
+      "explicacion": "@firma valida firmas y certificados; SIR interconecta registros; FACe recibe facturas electrónicas.",
+      "truco": ""
+    },
+    {
+      "id": "bit09-08",
+      "tipo": "test",
+      "pregunta": "¿Qué ley regula la reutilización de la información del sector público?",
+      "opciones": [
+        "Ley 19/2013",
+        "Ley 11/2007",
+        "Ley 18/2011",
+        "Ley 37/2007"
+      ],
+      "correcta": "D",
+      "explicacion": "Se ha actualizado para incorporar la Directiva (UE) 2019/1024 de datos abiertos, que introduce los conjuntos de datos de alto valor.",
+      "truco": "37/2007: reutilización."
+    },
+    {
+      "id": "bit09-09",
+      "tipo": "test",
+      "pregunta": "¿Qué contiene obligatoriamente un expediente electrónico según la Ley 39/2015?",
+      "opciones": [
+        "La firma manuscrita de la persona interesada",
+        "Una copia en papel",
+        "Un índice numerado de todos los documentos, autenticado",
+        "Solo la resolución final"
+      ],
+      "correcta": "C",
+      "explicacion": "Artículo 70.2. El índice garantiza la integridad del expediente.",
+      "truco": ""
+    },
+    {
+      "id": "bit09-10",
+      "tipo": "test",
+      "pregunta": "¿Qué regulan las Normas Técnicas de Interoperabilidad (NTI)?",
+      "opciones": [
+        "Las retribuciones del personal TIC",
+        "Aspectos concretos del ENI, como el documento y el expediente electrónico o la digitalización",
+        "Los contratos de suministro de equipos",
+        "Las medidas de seguridad del ENS"
+      ],
+      "correcta": "B",
+      "explicacion": "Hay NTI de documento, expediente, digitalización, copiado auténtico, política de firma, entre otras.",
+      "truco": ""
+    }
+  ]
+}

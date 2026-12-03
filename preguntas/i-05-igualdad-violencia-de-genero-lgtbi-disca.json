@@ -1,0 +1,154 @@
+{
+  "meta": {
+    "nombre": "I.5 · Igualdad, violencia de género, LGTBI, discapacidad y dependencia",
+    "grupo": "temario",
+    "bloque": "I",
+    "tema": 5,
+    "prioridad": 105,
+    "descripcion": "Refuerzo del Bloque I, tema 5: preguntas escritas para Fidget Study.",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "bit05-01",
+      "tipo": "test",
+      "pregunta": "¿Qué ley orgánica regula la igualdad efectiva de mujeres y hombres?",
+      "opciones": [
+        "Ley Orgánica 3/2007",
+        "Ley 15/2022",
+        "Ley 4/2023",
+        "Ley Orgánica 1/2004"
+      ],
+      "correcta": "A",
+      "explicacion": "La LO 1/2004 regula la protección integral contra la violencia de género.",
+      "truco": "3/2007 igualdad; 1/2004 violencia."
+    },
+    {
+      "id": "bit05-02",
+      "tipo": "test",
+      "pregunta": "Según la LO 3/2007, ¿qué es una composición equilibrada?",
+      "opciones": [
+        "Exactamente 50 % de cada sexo",
+        "Ningún sexo supera el 60 % ni baja del 40 %",
+        "Al menos un 30 % de mujeres",
+        "Ningún sexo supera el 70 %"
+      ],
+      "correcta": "B",
+      "explicacion": "Disposición adicional primera de la LO 3/2007.",
+      "truco": "60/40."
+    },
+    {
+      "id": "bit05-03",
+      "tipo": "test",
+      "pregunta": "¿Qué ley protege de forma integral frente a la violencia de género?",
+      "opciones": [
+        "Ley Orgánica 1/2004",
+        "Ley 39/2006",
+        "Ley 19/2013",
+        "Ley Orgánica 3/2007"
+      ],
+      "correcta": "A",
+      "explicacion": "Incluye medidas de sensibilización, protección y derechos laborales y de funcionarias víctimas.",
+      "truco": ""
+    },
+    {
+      "id": "bit05-04",
+      "tipo": "test",
+      "pregunta": "¿Qué ley aborda la igualdad real y efectiva de las personas trans y los derechos de las personas LGTBI?",
+      "opciones": [
+        "Ley 13/2005",
+        "Ley 4/2023",
+        "Ley 15/2022",
+        "Ley 3/2007"
+      ],
+      "correcta": "B",
+      "explicacion": "La Ley 15/2022 es la ley integral para la igualdad de trato y la no discriminación, de alcance general.",
+      "truco": "4/2023: LGTBI."
+    },
+    {
+      "id": "bit05-05",
+      "tipo": "test",
+      "pregunta": "¿Qué norma es la Ley General de derechos de las personas con discapacidad y de su inclusión social?",
+      "opciones": [
+        "Ley 39/2006",
+        "Real Decreto 1112/2018",
+        "Ley 51/2003",
+        "Real Decreto Legislativo 1/2013"
+      ],
+      "correcta": "D",
+      "explicacion": "Es un texto refundido. El Real Decreto 1112/2018 trata la accesibilidad de webs y apps del sector público.",
+      "truco": ""
+    },
+    {
+      "id": "bit05-06",
+      "tipo": "test",
+      "pregunta": "¿Qué porcentaje mínimo de discapacidad se reconoce para considerar a una persona con discapacidad a efectos legales?",
+      "opciones": [
+        "45 %",
+        "25 %",
+        "65 %",
+        "33 %"
+      ],
+      "correcta": "D",
+      "explicacion": "Lo fija el texto refundido de la Ley General de discapacidad.",
+      "truco": ""
+    },
+    {
+      "id": "bit05-07",
+      "tipo": "test",
+      "pregunta": "¿Qué cupo mínimo de plazas se reserva en las ofertas de empleo público para personas con discapacidad?",
+      "opciones": [
+        "3 %",
+        "10 %, con un 3 % para discapacidad física",
+        "5 %",
+        "7 %, con al menos un 2 % para discapacidad intelectual"
+      ],
+      "correcta": "D",
+      "explicacion": "Artículo 59 del TREBEP.",
+      "truco": "7 y 2."
+    },
+    {
+      "id": "bit05-08",
+      "tipo": "test",
+      "pregunta": "¿Cuántos grados de dependencia establece la Ley 39/2006?",
+      "opciones": [
+        "Tres: moderada, severa y gran dependencia",
+        "Cinco",
+        "Dos: leve y grave",
+        "Cuatro"
+      ],
+      "correcta": "A",
+      "explicacion": "Grado I moderada, grado II severa y grado III gran dependencia.",
+      "truco": ""
+    },
+    {
+      "id": "bit05-09",
+      "tipo": "test",
+      "pregunta": "¿Qué documento acompaña a los proyectos normativos para valorar su efecto sobre mujeres y hombres?",
+      "opciones": [
+        "El informe de transparencia",
+        "El informe de impacto de género",
+        "La memoria de seguridad",
+        "El plan de igualdad de la empresa"
+      ],
+      "correcta": "B",
+      "explicacion": "Lo exigen la LO 3/2007 y la Ley 50/1997 del Gobierno dentro de la memoria de análisis de impacto normativo.",
+      "truco": ""
+    },
+    {
+      "id": "bit05-10",
+      "tipo": "test",
+      "pregunta": "¿Desde cuántas personas trabajadoras están obligadas las empresas a tener un plan de igualdad?",
+      "opciones": [
+        "25",
+        "250",
+        "50",
+        "100"
+      ],
+      "correcta": "C",
+      "explicacion": "El umbral bajó de 250 a 50 con el Real Decreto-ley 6/2019.",
+      "truco": ""
+    }
+  ]
+}

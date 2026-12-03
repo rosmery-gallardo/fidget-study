@@ -1,0 +1,154 @@
+{
+  "meta": {
+    "nombre": "I.3 · El Gobierno: composición, nombramiento, cese y relaciones con las Cortes",
+    "grupo": "temario",
+    "bloque": "I",
+    "tema": 3,
+    "prioridad": 103,
+    "descripcion": "Refuerzo del Bloque I, tema 3: preguntas escritas para Fidget Study.",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "bit03-01",
+      "tipo": "test",
+      "pregunta": "Según el artículo 98 de la Constitución, ¿quién compone el Gobierno?",
+      "opciones": [
+        "Presidente, Vicepresidentes en su caso, Ministros y demás miembros que establezca la ley",
+        "Consejo de Ministros y Delegados del Gobierno",
+        "Presidente y Secretarios de Estado",
+        "Presidente, Ministros y Subsecretarios"
+      ],
+      "correcta": "A",
+      "explicacion": "Los Secretarios de Estado y Subsecretarios no son miembros del Gobierno: son órganos superiores y directivos de la AGE.",
+      "truco": ""
+    },
+    {
+      "id": "bit03-02",
+      "tipo": "test",
+      "pregunta": "En la investidura, ¿qué mayoría necesita la candidatura en la primera votación?",
+      "opciones": [
+        "Tres quintos",
+        "Mayoría absoluta de las Cortes",
+        "Mayoría absoluta del Congreso",
+        "Mayoría simple"
+      ],
+      "correcta": "C",
+      "explicacion": "Artículo 99. Si no la logra, 48 horas después basta la mayoría simple.",
+      "truco": "Primero absoluta; a las 48 horas, simple."
+    },
+    {
+      "id": "bit03-03",
+      "tipo": "test",
+      "pregunta": "Si en dos meses desde la primera votación de investidura nadie obtiene la confianza, ¿qué ocurre?",
+      "opciones": [
+        "Decide el Senado",
+        "Gobierna el candidato más votado",
+        "El Rey disuelve ambas Cámaras y convoca elecciones",
+        "Se repite la votación sin plazo"
+      ],
+      "correcta": "C",
+      "explicacion": "Artículo 99.5, con el refrendo del Presidente del Congreso.",
+      "truco": ""
+    },
+    {
+      "id": "bit03-04",
+      "tipo": "test",
+      "pregunta": "¿Cuál de estas NO es causa de cese del Gobierno según el artículo 101?",
+      "opciones": [
+        "La pérdida de la confianza parlamentaria",
+        "La aprobación de los Presupuestos",
+        "La celebración de elecciones generales",
+        "La dimisión o el fallecimiento de su Presidente"
+      ],
+      "correcta": "B",
+      "explicacion": "El Gobierno cesante sigue en funciones hasta que toma posesión el nuevo.",
+      "truco": ""
+    },
+    {
+      "id": "bit03-05",
+      "tipo": "test",
+      "pregunta": "¿Qué mayoría se necesita para aprobar una moción de censura?",
+      "opciones": [
+        "Mayoría absoluta de ambas Cámaras",
+        "Mayoría simple del Congreso",
+        "Mayoría absoluta del Congreso",
+        "Tres quintos del Congreso"
+      ],
+      "correcta": "C",
+      "explicacion": "Artículo 113. Es constructiva: debe incluir una candidatura a la Presidencia del Gobierno. La propone al menos la décima parte de los diputados.",
+      "truco": "Censura = absoluta y con candidato."
+    },
+    {
+      "id": "bit03-06",
+      "tipo": "test",
+      "pregunta": "¿Qué mayoría basta para que el Congreso otorgue la confianza en una cuestión de confianza?",
+      "opciones": [
+        "Tres quintos",
+        "Mayoría absoluta",
+        "Dos tercios",
+        "Mayoría simple"
+      ],
+      "correcta": "D",
+      "explicacion": "Artículo 112. La plantea el Presidente del Gobierno, previa deliberación del Consejo de Ministros.",
+      "truco": "Confianza = simple; censura = absoluta."
+    },
+    {
+      "id": "bit03-07",
+      "tipo": "test",
+      "pregunta": "¿En qué plazo debe el Congreso convalidar o derogar un decreto-ley?",
+      "opciones": [
+        "Diez días hábiles",
+        "Quince días",
+        "Treinta días desde su promulgación",
+        "Dos meses"
+      ],
+      "correcta": "C",
+      "explicacion": "Artículo 86. El decreto-ley se dicta en casos de extraordinaria y urgente necesidad.",
+      "truco": ""
+    },
+    {
+      "id": "bit03-08",
+      "tipo": "test",
+      "pregunta": "¿Cómo se llama la norma con rango de ley que dicta el Gobierno por delegación de las Cortes?",
+      "opciones": [
+        "Decreto-ley",
+        "Real decreto",
+        "Orden ministerial",
+        "Decreto legislativo"
+      ],
+      "correcta": "D",
+      "explicacion": "Artículo 82. Puede ser un texto articulado (con ley de bases) o un texto refundido.",
+      "truco": "Delegación = decreto legislativo; urgencia = decreto-ley."
+    },
+    {
+      "id": "bit03-09",
+      "tipo": "test",
+      "pregunta": "¿Ante qué tribunal se exige la responsabilidad criminal del Presidente y los demás miembros del Gobierno?",
+      "opciones": [
+        "La Sala de lo Penal del Tribunal Supremo",
+        "El Tribunal Constitucional",
+        "El Tribunal Superior de Justicia de Madrid",
+        "La Audiencia Nacional"
+      ],
+      "correcta": "A",
+      "explicacion": "Artículo 102.1.",
+      "truco": ""
+    },
+    {
+      "id": "bit03-10",
+      "tipo": "test",
+      "pregunta": "¿Qué ley regula hoy la organización y el funcionamiento del Gobierno?",
+      "opciones": [
+        "Ley 39/2015",
+        "Ley 50/1997, del Gobierno",
+        "Ley 30/1992",
+        "Ley 40/2015, de Régimen Jurídico del Sector Público"
+      ],
+      "correcta": "B",
+      "explicacion": "La Ley 40/2015 regula la AGE y el sector público; la Ley 50/1997 regula el Gobierno como órgano.",
+      "truco": ""
+    }
+  ]
+}

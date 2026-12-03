@@ -1,0 +1,154 @@
+{
+  "meta": {
+    "nombre": "I.10 · Cooperación entre Administraciones e infraestructuras y servicios comunes",
+    "grupo": "temario",
+    "bloque": "I",
+    "tema": 10,
+    "prioridad": 110,
+    "descripcion": "Refuerzo del Bloque I, tema 10: preguntas escritas para Fidget Study.",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "bit10-01",
+      "tipo": "test",
+      "pregunta": "¿Qué es la Red SARA?",
+      "opciones": [
+        "Un registro de personal",
+        "Una aplicación de nóminas",
+        "La red de comunicaciones que interconecta a las Administraciones españolas",
+        "Un sistema de facturación"
+      ],
+      "correcta": "C",
+      "explicacion": "Conecta con la red europea TESTA para intercambiar información con instituciones de la UE.",
+      "truco": "SARA: autopista entre Administraciones."
+    },
+    {
+      "id": "bit10-02",
+      "tipo": "test",
+      "pregunta": "¿Qué plataforma valida firmas y certificados electrónicos para las Administraciones?",
+      "opciones": [
+        "DEHú",
+        "@firma",
+        "ORVE",
+        "Cl@ve"
+      ],
+      "correcta": "B",
+      "explicacion": "La ofrece la Secretaría General de Administración Digital.",
+      "truco": ""
+    },
+    {
+      "id": "bit10-03",
+      "tipo": "test",
+      "pregunta": "¿Qué permite el Sistema de Interconexión de Registros (SIR)?",
+      "opciones": [
+        "Pagar tasas",
+        "Intercambiar asientos registrales electrónicos entre Administraciones",
+        "Firmar documentos",
+        "Publicar datos abiertos"
+      ],
+      "correcta": "B",
+      "explicacion": "ORVE es una aplicación que usan las oficinas de registro conectadas a SIR.",
+      "truco": ""
+    },
+    {
+      "id": "bit10-04",
+      "tipo": "test",
+      "pregunta": "¿Qué es la DEHú?",
+      "opciones": [
+        "Un registro de documentos",
+        "Un sistema de videoconferencia",
+        "Una plataforma de pago",
+        "La Dirección Electrónica Habilitada única para consultar notificaciones"
+      ],
+      "correcta": "D",
+      "explicacion": "Reúne las notificaciones de las Administraciones en un solo punto.",
+      "truco": ""
+    },
+    {
+      "id": "bit10-05",
+      "tipo": "test",
+      "pregunta": "¿Qué es FACe?",
+      "opciones": [
+        "Un registro de contratos",
+        "El punto general de entrada de facturas electrónicas de la AGE",
+        "Una aplicación de reconocimiento facial",
+        "Una plataforma de formación"
+      ],
+      "correcta": "B",
+      "explicacion": "Lo exige la Ley 25/2013 de impulso de la factura electrónica.",
+      "truco": ""
+    },
+    {
+      "id": "bit10-06",
+      "tipo": "test",
+      "pregunta": "¿Qué evita la Plataforma de Intermediación de Datos?",
+      "opciones": [
+        "Que la ciudadanía tenga que aportar documentos que ya tiene la Administración",
+        "La firma de documentos",
+        "El uso de certificados",
+        "El pago de tasas"
+      ],
+      "correcta": "A",
+      "explicacion": "Hace efectivo el derecho del artículo 28 de la Ley 39/2015.",
+      "truco": ""
+    },
+    {
+      "id": "bit10-07",
+      "tipo": "test",
+      "pregunta": "Según la Ley 40/2015, ¿qué deben hacer las Administraciones con las aplicaciones que sean de su propiedad?",
+      "opciones": [
+        "Venderlas a empresas",
+        "Patentarlas",
+        "Destruirlas al cambiar de versión",
+        "Ponerlas a disposición de otras Administraciones para reutilizarlas"
+      ],
+      "correcta": "D",
+      "explicacion": "Artículos 157 y 158. El Centro de Transferencia de Tecnología (CTT) es el directorio de aplicaciones reutilizables.",
+      "truco": ""
+    },
+    {
+      "id": "bit10-08",
+      "tipo": "test",
+      "pregunta": "¿Qué es una Conferencia Sectorial según la Ley 40/2015?",
+      "opciones": [
+        "Un tribunal administrativo",
+        "Una comisión del Congreso",
+        "Un órgano de cooperación multilateral entre el Estado y las comunidades autónomas en un sector",
+        "Un órgano consultivo del Rey"
+      ],
+      "correcta": "C",
+      "explicacion": "Artículo 147 de la Ley 40/2015.",
+      "truco": ""
+    },
+    {
+      "id": "bit10-09",
+      "tipo": "test",
+      "pregunta": "¿Qué órgano directivo de la AGE impulsa la administración digital y gestiona muchos servicios comunes?",
+      "opciones": [
+        "El Tribunal de Cuentas",
+        "La Abogacía del Estado",
+        "La Secretaría General de Administración Digital",
+        "La Intervención General del Estado"
+      ],
+      "correcta": "C",
+      "explicacion": "Gestiona servicios como Cl@ve, @firma, SIR y la Red SARA.",
+      "truco": ""
+    },
+    {
+      "id": "bit10-10",
+      "tipo": "test",
+      "pregunta": "¿Qué es la Carpeta Ciudadana?",
+      "opciones": [
+        "Una aplicación de mensajería entre funcionarios",
+        "Un archivo físico de documentos",
+        "Un servicio de correo postal",
+        "Un espacio donde cada persona consulta sus expedientes, notificaciones y datos ante las Administraciones"
+      ],
+      "correcta": "D",
+      "explicacion": "Está dentro del Punto de Acceso General.",
+      "truco": ""
+    }
+  ]
+}

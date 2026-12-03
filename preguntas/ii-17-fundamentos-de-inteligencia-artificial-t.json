@@ -1,0 +1,154 @@
+{
+  "meta": {
+    "nombre": "II.17 · Fundamentos de Inteligencia Artificial, tecnologías asociadas y áreas de aplicación",
+    "grupo": "temario",
+    "bloque": "II",
+    "tema": 17,
+    "prioridad": 417,
+    "descripcion": "Refuerzo del Bloque II, tema 17: preguntas escritas para Fidget Study.",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "biit17-01",
+      "tipo": "test",
+      "pregunta": "¿Qué propuso Alan Turing en 1950 para decidir si una máquina «piensa»?",
+      "opciones": [
+        "Una prueba de velocidad de cálculo",
+        "Un lenguaje de programación",
+        "Un algoritmo de ordenación",
+        "Un test en el que una persona no distingue si conversa con una máquina o con otra persona"
+      ],
+      "correcta": "D",
+      "explicacion": "Lo planteó en su artículo «Computing Machinery and Intelligence».",
+      "truco": ""
+    },
+    {
+      "id": "biit17-02",
+      "tipo": "test",
+      "pregunta": "¿En qué conferencia de 1956 se acuñó el término «inteligencia artificial»?",
+      "opciones": [
+        "MIT",
+        "Stanford",
+        "Bletchley Park",
+        "Dartmouth"
+      ],
+      "correcta": "D",
+      "explicacion": "La organizaron John McCarthy y otros investigadores.",
+      "truco": "1956, Dartmouth, McCarthy."
+    },
+    {
+      "id": "biit17-03",
+      "tipo": "test",
+      "pregunta": "¿Qué tipo de aprendizaje entrena un modelo con ejemplos ya etiquetados con la respuesta correcta?",
+      "opciones": [
+        "Supervisado",
+        "Semisupervisado sin etiquetas",
+        "No supervisado",
+        "Por refuerzo"
+      ],
+      "correcta": "A",
+      "explicacion": "Se usa para clasificar (spam o no spam) y para regresión (predecir un precio).",
+      "truco": "Supervisado: con la respuesta."
+    },
+    {
+      "id": "biit17-04",
+      "tipo": "test",
+      "pregunta": "¿Qué algoritmo agrupa datos sin etiquetas en k grupos?",
+      "opciones": [
+        "Regresión logística",
+        "k-means",
+        "Árbol de decisión",
+        "Regresión lineal"
+      ],
+      "correcta": "B",
+      "explicacion": "Es aprendizaje no supervisado (clustering). Los demás son supervisados.",
+      "truco": ""
+    },
+    {
+      "id": "biit17-05",
+      "tipo": "test",
+      "pregunta": "¿En qué tipo de aprendizaje un agente aprende con recompensas y castigos al actuar?",
+      "opciones": [
+        "Aprendizaje supervisado",
+        "Clustering",
+        "Reducción de dimensionalidad",
+        "Aprendizaje por refuerzo"
+      ],
+      "correcta": "D",
+      "explicacion": "Se usa en juegos, robótica y para ajustar modelos de lenguaje con valoraciones humanas.",
+      "truco": ""
+    },
+    {
+      "id": "biit17-06",
+      "tipo": "test",
+      "pregunta": "¿Qué es el sobreajuste (overfitting)?",
+      "opciones": [
+        "El modelo tarda mucho en entrenar",
+        "El modelo es demasiado simple",
+        "El modelo memoriza los datos de entrenamiento y generaliza mal con datos nuevos",
+        "Faltan datos de prueba"
+      ],
+      "correcta": "C",
+      "explicacion": "Se combate con más datos, regularización o validación cruzada.",
+      "truco": ""
+    },
+    {
+      "id": "biit17-07",
+      "tipo": "test",
+      "pregunta": "¿Qué arquitectura, basada en el mecanismo de atención, está detrás de los grandes modelos de lenguaje?",
+      "opciones": [
+        "Máquina de Turing",
+        "Red de Hopfield",
+        "Transformer",
+        "Perceptrón simple"
+      ],
+      "correcta": "C",
+      "explicacion": "Se presentó en 2017 en el artículo «Attention Is All You Need».",
+      "truco": ""
+    },
+    {
+      "id": "biit17-08",
+      "tipo": "test",
+      "pregunta": "¿Qué tipo de red neuronal se usa sobre todo en visión artificial?",
+      "opciones": [
+        "Árbol B",
+        "Red de Petri",
+        "Red neuronal convolucional (CNN)",
+        "Autómata finito"
+      ],
+      "correcta": "C",
+      "explicacion": "Las capas convolucionales detectan patrones como bordes y formas en las imágenes.",
+      "truco": ""
+    },
+    {
+      "id": "biit17-09",
+      "tipo": "test",
+      "pregunta": "¿Qué técnica conecta un modelo de lenguaje con documentos propios para que responda con esa información?",
+      "opciones": [
+        "Backpropagation",
+        "Overfitting",
+        "RAG (generación aumentada por recuperación)",
+        "k-means"
+      ],
+      "correcta": "C",
+      "explicacion": "Recupera fragmentos relevantes y se los pasa al modelo. Reduce las alucinaciones, aunque no las elimina.",
+      "truco": ""
+    },
+    {
+      "id": "biit17-10",
+      "tipo": "test",
+      "pregunta": "¿Cuáles son las partes clásicas de un sistema experto?",
+      "opciones": [
+        "Compilador y enlazador",
+        "Cliente y servidor",
+        "Red neuronal y GPU",
+        "Base de conocimiento y motor de inferencia"
+      ],
+      "correcta": "D",
+      "explicacion": "El motor de inferencia aplica las reglas de la base de conocimiento para sacar conclusiones.",
+      "truco": ""
+    }
+  ]
+}

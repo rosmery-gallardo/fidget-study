@@ -1,0 +1,154 @@
+{
+  "meta": {
+    "nombre": "I.4 · Transparencia, acceso a la información y Agenda 2030",
+    "grupo": "temario",
+    "bloque": "I",
+    "tema": 4,
+    "prioridad": 104,
+    "descripcion": "Refuerzo del Bloque I, tema 4: preguntas escritas para Fidget Study.",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "bit04-01",
+      "tipo": "test",
+      "pregunta": "¿Qué ley regula en España la transparencia, el acceso a la información pública y el buen gobierno?",
+      "opciones": [
+        "Ley 19/2013",
+        "Ley 39/2015",
+        "Ley Orgánica 3/2018",
+        "Ley 37/2007"
+      ],
+      "correcta": "A",
+      "explicacion": "Tiene tres partes: publicidad activa, derecho de acceso y buen gobierno.",
+      "truco": "19/2013: transparencia."
+    },
+    {
+      "id": "bit04-02",
+      "tipo": "test",
+      "pregunta": "¿Hay que explicar el motivo al pedir información pública?",
+      "opciones": [
+        "Solo si la pide una empresa",
+        "No, la solicitud no tiene que estar motivada",
+        "Sí, siempre",
+        "Solo si es información económica"
+      ],
+      "correcta": "B",
+      "explicacion": "Artículo 17.3: motivarla es voluntario, pero sí se puede tener en cuenta al resolver.",
+      "truco": ""
+    },
+    {
+      "id": "bit04-03",
+      "tipo": "test",
+      "pregunta": "¿Qué plazo general hay para resolver una solicitud de acceso a la información?",
+      "opciones": [
+        "Un mes, ampliable otro mes",
+        "Quince días hábiles",
+        "Tres meses",
+        "Diez días"
+      ],
+      "correcta": "A",
+      "explicacion": "Artículo 20.1. La ampliación se da por el volumen o la complejidad de la información.",
+      "truco": ""
+    },
+    {
+      "id": "bit04-04",
+      "tipo": "test",
+      "pregunta": "Si la Administración no contesta a tiempo una solicitud de acceso, ¿qué efecto tiene?",
+      "opciones": [
+        "Se entiende estimada",
+        "Pasa al Consejo de Transparencia automáticamente",
+        "Se entiende desestimada",
+        "Caduca"
+      ],
+      "correcta": "C",
+      "explicacion": "Artículo 20.4: silencio negativo, una excepción a la regla general de la Ley 39/2015.",
+      "truco": "Transparencia: silencio negativo."
+    },
+    {
+      "id": "bit04-05",
+      "tipo": "test",
+      "pregunta": "¿Ante quién se puede presentar la reclamación potestativa contra una resolución de acceso en la AGE?",
+      "opciones": [
+        "El Tribunal de Cuentas",
+        "La Agencia Española de Protección de Datos",
+        "El Defensor del Pueblo",
+        "El Consejo de Transparencia y Buen Gobierno"
+      ],
+      "correcta": "D",
+      "explicacion": "Artículo 24. Es previa y voluntaria antes del recurso contencioso-administrativo, con un plazo de un mes.",
+      "truco": ""
+    },
+    {
+      "id": "bit04-06",
+      "tipo": "test",
+      "pregunta": "¿Cuál es una causa de inadmisión de una solicitud de acceso?",
+      "opciones": [
+        "Que la persona no diga para qué la quiere",
+        "Que la información sea antigua",
+        "Que la información esté en elaboración o publicación general",
+        "Que se pida por vía electrónica"
+      ],
+      "correcta": "C",
+      "explicacion": "Artículo 18.1.a. Las causas de inadmisión son distintas de los límites del artículo 14 (seguridad nacional, defensa…).",
+      "truco": ""
+    },
+    {
+      "id": "bit04-07",
+      "tipo": "test",
+      "pregunta": "¿Cuántos Objetivos de Desarrollo Sostenible tiene la Agenda 2030?",
+      "opciones": [
+        "17",
+        "20",
+        "8",
+        "12"
+      ],
+      "correcta": "A",
+      "explicacion": "La aprobó la Asamblea General de Naciones Unidas en 2015 y tiene 169 metas.",
+      "truco": "17 objetivos, 169 metas."
+    },
+    {
+      "id": "bit04-08",
+      "tipo": "test",
+      "pregunta": "¿Qué ODS trata la igualdad de género?",
+      "opciones": [
+        "ODS 16",
+        "ODS 10",
+        "ODS 1",
+        "ODS 5"
+      ],
+      "correcta": "D",
+      "explicacion": "El ODS 10 trata la reducción de las desigualdades en general y el ODS 16, la paz, la justicia y las instituciones sólidas.",
+      "truco": ""
+    },
+    {
+      "id": "bit04-09",
+      "tipo": "test",
+      "pregunta": "¿Qué ODS se relaciona con instituciones transparentes y que rinden cuentas?",
+      "opciones": [
+        "ODS 9",
+        "ODS 17",
+        "ODS 4",
+        "ODS 16"
+      ],
+      "correcta": "D",
+      "explicacion": "ODS 16: paz, justicia e instituciones sólidas. El 17 trata las alianzas para lograr los objetivos.",
+      "truco": ""
+    },
+    {
+      "id": "bit04-10",
+      "tipo": "test",
+      "pregunta": "¿Qué es la publicidad activa en la Ley 19/2013?",
+      "opciones": [
+        "Publicar las sentencias judiciales",
+        "Contestar a las solicitudes de acceso",
+        "Publicar información de forma periódica sin que nadie la pida",
+        "Hacer campañas institucionales"
+      ],
+      "correcta": "C",
+      "explicacion": "Se publica en sedes y webs y, en la AGE, en el Portal de la Transparencia.",
+      "truco": "Activa = sin pedirla."
+    }
+  ]
+}

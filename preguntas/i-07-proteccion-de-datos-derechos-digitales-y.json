@@ -1,0 +1,154 @@
+{
+  "meta": {
+    "nombre": "I.7 · Protección de datos, derechos digitales y Reglamento europeo de IA",
+    "grupo": "temario",
+    "bloque": "I",
+    "tema": 7,
+    "prioridad": 107,
+    "descripcion": "Refuerzo del Bloque I, tema 7: preguntas escritas para Fidget Study.",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "bit07-01",
+      "tipo": "test",
+      "pregunta": "¿Qué norma española adapta el RGPD y garantiza los derechos digitales?",
+      "opciones": [
+        "Ley 34/2002",
+        "Ley Orgánica 3/2018",
+        "Ley 19/2013",
+        "Ley Orgánica 15/1999"
+      ],
+      "correcta": "B",
+      "explicacion": "Se la conoce como LOPDGDD. La LO 15/1999 era la ley anterior.",
+      "truco": "3/2018: LOPDGDD."
+    },
+    {
+      "id": "bit07-02",
+      "tipo": "test",
+      "pregunta": "¿En qué plazo debe el responsable notificar una brecha de datos a la autoridad de control?",
+      "opciones": [
+        "Un mes",
+        "72 horas desde que tenga constancia",
+        "Cinco días hábiles",
+        "24 horas"
+      ],
+      "correcta": "B",
+      "explicacion": "Artículo 33 del RGPD, salvo que sea improbable que suponga un riesgo para las personas.",
+      "truco": ""
+    },
+    {
+      "id": "bit07-03",
+      "tipo": "test",
+      "pregunta": "¿A partir de qué edad puede un menor consentir el tratamiento de sus datos en España?",
+      "opciones": [
+        "13 años",
+        "14 años",
+        "16 años",
+        "18 años"
+      ],
+      "correcta": "B",
+      "explicacion": "Artículo 7 de la LOPDGDD. El RGPD permite a cada Estado fijarla entre 13 y 16.",
+      "truco": ""
+    },
+    {
+      "id": "bit07-04",
+      "tipo": "test",
+      "pregunta": "¿Cuál NO es un principio del artículo 5 del RGPD?",
+      "opciones": [
+        "Gratuidad del tratamiento",
+        "Responsabilidad proactiva",
+        "Limitación de la finalidad",
+        "Minimización de datos"
+      ],
+      "correcta": "A",
+      "explicacion": "Los principios son: licitud, lealtad y transparencia; limitación de la finalidad; minimización; exactitud; limitación del plazo; integridad y confidencialidad; y responsabilidad proactiva.",
+      "truco": ""
+    },
+    {
+      "id": "bit07-05",
+      "tipo": "test",
+      "pregunta": "¿Quién trata datos personales por cuenta del responsable?",
+      "opciones": [
+        "El interesado",
+        "El encargado del tratamiento",
+        "La autoridad de control",
+        "El delegado de protección de datos"
+      ],
+      "correcta": "B",
+      "explicacion": "Su relación se regula en un contrato o acto jurídico (artículo 28 del RGPD).",
+      "truco": ""
+    },
+    {
+      "id": "bit07-06",
+      "tipo": "test",
+      "pregunta": "¿Están obligadas las autoridades y organismos públicos a nombrar un delegado de protección de datos?",
+      "opciones": [
+        "Solo si tienen más de 250 empleados",
+        "Sí, siempre (salvo los tribunales en su función judicial)",
+        "No, es voluntario",
+        "Solo si tratan datos de salud"
+      ],
+      "correcta": "B",
+      "explicacion": "Artículo 37.1.a del RGPD.",
+      "truco": ""
+    },
+    {
+      "id": "bit07-07",
+      "tipo": "test",
+      "pregunta": "¿Cuándo es obligatoria una evaluación de impacto relativa a la protección de datos?",
+      "opciones": [
+        "Solo en el sector privado",
+        "Siempre que se trate un dato personal",
+        "Cuando el tratamiento probablemente entrañe un alto riesgo para los derechos de las personas",
+        "Solo si lo pide la persona interesada"
+      ],
+      "correcta": "C",
+      "explicacion": "Artículo 35 del RGPD.",
+      "truco": ""
+    },
+    {
+      "id": "bit07-08",
+      "tipo": "test",
+      "pregunta": "¿Qué número tiene el Reglamento europeo de Inteligencia Artificial?",
+      "opciones": [
+        "Reglamento (UE) 910/2014",
+        "Reglamento (UE) 2016/679",
+        "Reglamento (UE) 2022/2065",
+        "Reglamento (UE) 2024/1689"
+      ],
+      "correcta": "D",
+      "explicacion": "El 2022/2065 es el Reglamento de Servicios Digitales (DSA).",
+      "truco": "IA: 2024/1689."
+    },
+    {
+      "id": "bit07-09",
+      "tipo": "test",
+      "pregunta": "¿Con qué enfoque clasifica el Reglamento de IA los sistemas?",
+      "opciones": [
+        "Por tamaño de la empresa",
+        "Por el país de origen",
+        "Por niveles de riesgo: inaceptable, alto, limitado y mínimo",
+        "Por el lenguaje de programación"
+      ],
+      "correcta": "C",
+      "explicacion": "Los de riesgo inaceptable están prohibidos; los de alto riesgo tienen más obligaciones, y los de riesgo limitado, obligaciones de transparencia.",
+      "truco": "Pirámide de riesgo."
+    },
+    {
+      "id": "bit07-10",
+      "tipo": "test",
+      "pregunta": "¿Qué organismo español supervisa la inteligencia artificial?",
+      "opciones": [
+        "La CNMC",
+        "La Agencia Española de Supervisión de la Inteligencia Artificial (AESIA)",
+        "La Agencia Española de Protección de Datos",
+        "El Centro Criptológico Nacional"
+      ],
+      "correcta": "B",
+      "explicacion": "La AESIA tiene su sede en A Coruña.",
+      "truco": ""
+    }
+  ]
+}

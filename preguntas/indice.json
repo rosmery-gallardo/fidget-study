@@ -1,6 +1,15 @@
 {
   "unidades": [
     "constitucion.json",
+    "i-02-cortes-generales-tribunal-constitucional.json",
+    "i-03-el-gobierno-composicion-nombramiento-ces.json",
+    "i-04-transparencia-acceso-a-la-informacion-y.json",
+    "i-05-igualdad-violencia-de-genero-lgtbi-disca.json",
+    "i-06-sociedad-de-la-informacion-identidad-y-f.json",
+    "i-07-proteccion-de-datos-derechos-digitales-y.json",
+    "i-08-procedimiento-administrativo-regimen-jur.json",
+    "i-09-acceso-electronico-ens-eni-y-reutilizaci.json",
+    "i-10-cooperacion-entre-administraciones-e-inf.json",
     "iv-01-administracion-del-sistema-operativo-y-s.json",
     "iv-02-administracion-de-sistemas-de-gestion-de.json",
     "iv-03-mantenimiento-de-equipos-e-incidencias.json",
@@ -32,6 +41,7 @@
     "iii-13-calidad-del-software.json",
     "iii-14-accesibilidad-diseno-universal-y-usabili.json",
     "iii-15-mineria-de-datos-big-data-y-nosql.json",
+    "ii-17-fundamentos-de-inteligencia-artificial-t.json",
     "supuestos.json"
   ]
 }
