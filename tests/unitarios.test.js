@@ -36,6 +36,12 @@ describe('Racha, protector y día difícil', () => {
     assert.equal(r.hoyCumplido, false);
   });
   test('un día suelto sin estudiar lo salva el protector', () => assert.equal(conDias([0, 2, 3]).dias, 3));
+  test('por la mañana también cuenta el primer día del historial', () => {
+    reiniciar();
+    const manana = new Date(2027, 0, 10, 8, 0);
+    [0, 1, 2].forEach((n) => { ctx.estado.dias[fecha(new Date(2027, 0, 10 - n, 20))] = { preguntas: 10, xp: 0 }; });
+    assert.equal(calcularRacha(manana).dias, 3);
+  });
   test('sin estudiar desde hace días: racha a cero', () => assert.equal(conDias([10]).dias, 0));
   test('con menos del mínimo de preguntas el día no cuenta', () => assert.equal(conDias([0], 9).dias, 0));
   test('en un día difícil la meta baja y bastan 5 preguntas', () => {

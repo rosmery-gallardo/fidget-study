@@ -18,10 +18,10 @@ const examen = (anio, turno) => JSON.stringify({
 });
 
 describe('Temas ordenados por prioridad y por año', () => {
-  test('el temario va por bloques en orden de prioridad: I, IV, III', () => {
+  test('el temario va por bloques en orden de prioridad: I, IV, III, II', () => {
     reiniciar();
     const bloques = gruposDeTemas().filter((g) => g.tipo === 'bloque').map((g) => g.bloque);
-    assert.deepEqual(bloques, ['I', 'IV', 'III']);
+    assert.deepEqual(bloques, ['I', 'IV', 'III', 'II']);
     const iv = gruposDeTemas().find((g) => g.bloque === 'IV').unidades.map((u) => u.meta.tema);
     assert.deepEqual(iv, [...iv].sort((a, b) => a - b));
     assert.equal(ctx.unidades[0].meta.nombre, 'Constitución Española');
