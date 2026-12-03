@@ -5,6 +5,8 @@ import { reiniciar } from './entorno.js';
 import { CONFIG } from '../js/config.js';
 import { ctx } from '../js/estado.js';
 import { gruposDeTemas } from '../js/organizacion.js';
+import { diasHasta, marcarHito, planSemana, recordatorioICS } from '../js/plan.js';
+import { DIA_MS, fecha } from '../js/utilidades.js';
 import { temasFlojos } from '../js/progreso.js';
 import { crearSesion } from '../js/sesion.js';
 import { corregir, crearSimulacro, marcar, notaDe, irA } from '../js/simulacro.js';
@@ -124,5 +126,36 @@ describe('Pantallas nuevas', () => {
   test('los archivos de exámenes del INAP no están en el repositorio', () => {
     const nombres = fs.readdirSync(new URL('../preguntas/', import.meta.url));
     assert.ok(nombres.every((n) => !/examen-gsi|oficiales/.test(n)));
+  });
+});
+
+describe('Plan hasta el examen, hitos y recordatorio', () => {
+  test('cuenta los días que faltan y reparte los temas sin dominar por semanas', () => {
+    reiniciar();
+    const hoy = new Date(2027, 0, 1, 9);
+    assert.equal(diasHasta('2027-01-15', hoy), 14);
+    assert.equal(diasHasta('', hoy), null);
+    assert.equal(planSemana(hoy), null);
+    ctx.estado.ajustes.fechaExamen = '2027-01-15';
+    const plan = planSemana(hoy);
+    assert.equal(plan.semanas, 2);
+    assert.equal(plan.porSemana, Math.ceil(plan.pendientes / 2));
+    assert.equal(plan.temas[0].meta.bloque, 'I');
+  });
+
+  test('cada hito de racha se celebra una sola vez', () => {
+    reiniciar();
+    [0, 1, 2].forEach((n) => { ctx.estado.dias[fecha(new Date(Date.now() - n * DIA_MS))] = { preguntas: 10, xp: 0 }; });
+    assert.equal(marcarHito(), 3);
+    assert.equal(marcarHito(), null);
+  });
+
+  test('el recordatorio es un evento diario válido para el calendario', () => {
+    const ics = recordatorioICS('08:55', 'https://ejemplo.test/', new Date(2027, 0, 1));
+    assert.match(ics, /DTSTART:20270101T085500/);
+    assert.match(ics, /DTEND:20270101T090500/);
+    assert.match(ics, /RRULE:FREQ=DAILY/);
+    assert.match(ics, /BEGIN:VALARM/);
+    assert.ok(ics.split('\r\n').length > 10);
   });
 });

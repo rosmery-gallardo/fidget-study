@@ -51,7 +51,7 @@ describe('Tus datos no salen del móvil', () => {
 
   test('la copia de seguridad solo guarda tu progreso y tus ajustes', () => {
     reiniciar();
-    assert.deepEqual(Object.keys(ctx.estado).sort(), ['ajustes', 'dias', 'errores', 'hechas', 'importadas', 'simulacros', 'supuestos', 'tarjetas', 'unidadActiva', 'version', 'xp']);
+    assert.deepEqual(Object.keys(ctx.estado).sort(), ['ajustes', 'dias', 'errores', 'hechas', 'hitos', 'importadas', 'simulacros', 'supuestos', 'tarjetas', 'unidadActiva', 'version', 'xp']);
   });
 });
 
