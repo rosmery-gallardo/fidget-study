@@ -561,7 +561,9 @@ const IGNORAR = (f) => f.startsWith('vendor/') || f.startsWith('fuentes/') || f.
 describe('Tus datos no salen del móvil', () => {
   test('el código de la app no contiene direcciones de otras webs', () => {
     for (const archivo of CODIGO_APP) {
-      const enlaces = leerArchivo(archivo).match(/(https?:)?\/\/[a-z0-9.-]+\.[a-z]{2,}/gi) || [];
+      // La vista previa para redes (og:) necesita la dirección completa de la imagen de la propia app.
+      const codigo = leerArchivo(archivo).replace(/<meta property="og:(url|image)" content="https:\/\/rosmery-gallardo\.github\.io\/fidget-study\/[^"]*">/g, '');
+      const enlaces = codigo.match(/(https?:)?\/\/[a-z0-9.-]+\.[a-z]{2,}/gi) || [];
       assert.deepEqual(enlaces, [], `${archivo} apunta a: ${enlaces.join(', ')}`);
     }
   });
@@ -1897,6 +1899,16 @@ La única página de la app. Está casi vacía a propósito: solo tiene un conte
   <title>Fidget Study</title>
   <meta name="description" content="Fidget Study: estudia en bucles cortitos. App de estudio pensada para personas con TDAH.">
   <meta name="theme-color" content="#FBF8F3">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fidget Study: estudia oposiciones en bucles cortitos">
+  <meta property="og:description" content="App gratuita y accesible para preparar oposiciones, pensada para personas con TDAH. Funciona sin conexión.">
+  <meta property="og:url" content="https://rosmery-gallardo.github.io/fidget-study/">
+  <meta property="og:image" content="https://rosmery-gallardo.github.io/fidget-study/docs/vista-previa-github.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="Pantalla de inicio de Fidget Study junto al título de la app">
+  <meta property="og:locale" content="es_ES">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="iconos/icono-192.png" type="image/png">
   <link rel="apple-touch-icon" href="iconos/icono-192.png">
@@ -1916,6 +1928,7 @@ La única página de la app. Está casi vacía a propósito: solo tiene un conte
 
 - viewport: que el móvil no "aleje" la página. viewport-fit=cover: usar toda la pantalla, incluida la zona de la cámara; el CSS deja margen con env(safe-area-inset-*)
 - Color de la barra del navegador: el mismo crema del fondo, para que no se note el corte
+- Vista previa al compartir el enlace (LinkedIn, WhatsApp…): las redes necesitan la dirección completa de la imagen
 - El manifest dice al móvil cómo instalarla: nombre, icono, colores y pantalla completa
 - Toda la app se dibuja dentro de este contenedor desde app.js
 - Zona invisible para avisos de lectores de pantalla ("Correcto. Más 10 XP"). Está fuera de #app para que el lector no vuelva a leer toda la pantalla cada vez que se redibuja.
