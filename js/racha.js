@@ -11,12 +11,11 @@ export function calcularRacha(hoy = new Date()) {
   const cumple = (f) => (dias[f]?.preguntas || 0) >= minimoDe(f);
   const fechas = Object.keys(dias).filter(cumple).sort();
   if (fechas.length === 0) return { dias: 0, protector: true, hoyCumplido: false };
-  const primero = new Date(fechas[0] + 'T12:00:00');
   const usados = new Set();
   const hoyCumplido = cumple(fecha(hoy));
   let d = hoyCumplido ? new Date(hoy) : new Date(hoy.getTime() - DIA_MS);
   let racha = 0;
-  while (d >= primero) {
+  while (fecha(d) >= fechas[0]) {
     if (cumple(fecha(d))) racha++;
     else if (!usados.has(semana(d))) usados.add(semana(d));
     else break;
