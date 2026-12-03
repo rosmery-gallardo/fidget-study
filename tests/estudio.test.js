@@ -9,6 +9,7 @@ import { diasHasta, marcarHito, planSemana, recordatorioICS } from '../js/plan.j
 import { DIA_MS, fecha } from '../js/utilidades.js';
 import { temasFlojos } from '../js/progreso.js';
 import { crearSesion } from '../js/sesion.js';
+import { leccionesDe } from '../js/temas.js';
 import { corregir, crearSimulacro, marcar, notaDe, irA } from '../js/simulacro.js';
 import { importarTextos } from '../js/subir-varios.js';
 import { NOTA, crearCaso, notaEstimada } from '../js/supuestos.js';
@@ -157,5 +158,24 @@ describe('Plan hasta el examen, hitos y recordatorio', () => {
     assert.match(ics, /RRULE:FREQ=DAILY/);
     assert.match(ics, /BEGIN:VALARM/);
     assert.ok(ics.split('\r\n').length > 10);
+  });
+});
+
+describe('Mapa del temario y cofres', () => {
+  test('al terminar un tema la gata pasa al siguiente con lecciones pendientes', async () => {
+    const { avanzarTema } = await import('../js/juego.js');
+    reiniciar();
+    const [primero, segundo] = ctx.unidades;
+    assert.equal(avanzarTema(primero), false);
+    ctx.estado.hechas[primero.id] = leccionesDe(primero).map((_, i) => i);
+    assert.equal(avanzarTema(primero), true);
+    assert.equal(ctx.estado.unidadActiva, segundo.id);
+  });
+
+  test('cada 3 lecciones nuevas se gana un comodín', async () => {
+    const { contarLeccion, faltanParaCofre } = await import('../js/juego.js');
+    reiniciar();
+    assert.deepEqual([contarLeccion(), contarLeccion(), faltanParaCofre(), contarLeccion()], [false, false, 1, true]);
+    assert.equal(ctx.estado.comodines, 1);
   });
 });
