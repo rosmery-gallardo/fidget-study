@@ -2,6 +2,25 @@ import { CONFIG } from './config.js';
 import { plural } from './utilidades.js';
 
 export const TE = {
+  plan: {
+    titulo: 'Tu examen',
+    faltan: (n) => (n === 0 ? '¡El examen es hoy! Confía en lo que has trabajado.' : `Faltan ${plural(n, 'día', 'días')} para el examen`),
+    estaSemana: (n) => `Esta semana: ${plural(n, 'tema', 'temas')}`,
+    todoDominado: 'Ya dominas todos los temas del temario. Ahora, simulacros y repaso.',
+    resumen: (pend, total) => `Te quedan ${pend} de ${total} temas por dominar (${80} % aprendido o más).`,
+    estudiar: (nombre) => `Estudiar ${nombre}`,
+    ajustes: 'Tu examen y tu recordatorio',
+    fecha: 'Fecha del examen',
+    fechaPista: 'Cuando la sepas. Puedes cambiarla cuando quieras.',
+    hora: 'Hora del recordatorio diario',
+    descargar: 'Añadir recordatorio a mi calendario',
+    descargarNota: 'Se descarga un archivo .ics. Ábrelo y tu calendario creará un aviso diario a esa hora. Para quitarlo, borra el evento del calendario.',
+    anuncioDescarga: 'Recordatorio descargado. Ábrelo para añadirlo a tu calendario.',
+  },
+  hito: {
+    titulo: (n) => `¡${n} días de racha!`,
+    texto: (n) => (n >= 30 ? 'Esto ya es un hábito. Tu yo del día del examen te lo agradece.' : 'Cada día que vuelves, aunque sea un ratito, cuenta.'),
+  },
   temas: {
     titulo: 'Tus temas',
     abrir: 'Ver todos los temas',

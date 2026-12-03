@@ -39,6 +39,8 @@ export const AJUSTES_INICIALES = {
   temporizador: true,
   animaciones: true,
   velocidadVoz: 0.95,
+  fechaExamen: '',
+  horaRecordatorio: '19:00',
 };
 
 export const CLAVE = 'fidget-study-v1';

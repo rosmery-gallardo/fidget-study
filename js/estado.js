@@ -16,7 +16,7 @@ export const ctx = {
 export function estadoInicial() {
   return {
     version: VERSION_DATOS,
-    importadas: [], hechas: {}, tarjetas: {}, errores: [], xp: 0, dias: {}, supuestos: {}, simulacros: [],
+    importadas: [], hechas: {}, tarjetas: {}, errores: [], xp: 0, dias: {}, supuestos: {}, simulacros: [], hitos: [],
     unidadActiva: null, ajustes: { ...AJUSTES_INICIALES },
   };
 }

@@ -4,6 +4,7 @@ import { anunciar, aplicarAjustes, enfocarDespues } from './accesibilidad.js';
 import { ctx, diaDeHoy, guardar, restaurar } from './estado.js';
 import { LETRAS, procesar } from './importar.js';
 import { textoPregunta } from './lectura.js';
+import { marcarHito, recordatorioICS } from './plan.js';
 import { ir, render } from './navegacion.js';
 import { avanzar, crearSesion, preguntaActual, registrar, siguienteRecomendada } from './sesion.js';
 import { anadirUnidad, importarArchivos } from './subir-varios.js';
@@ -36,6 +37,7 @@ export const acciones = {
   ...accionesEstudio,
   ir: (valor) => ir(valor),
   'prueba-escrita': () => ir('supuestos'),
+  'descargar-recordatorio': () => descargarRecordatorio(),
   leccion: (valor) => empezar('leccion', valor),
   una: () => empezar('una'),
   repaso: () => empezar('repaso'),
@@ -58,7 +60,7 @@ export const acciones = {
       return;
     }
     pararTemporizador();
-    ir('fin', { resumen });
+    ir('fin', { resumen, hito: marcarHito() });
   },
 
   'crear-unidad': () => {
@@ -141,6 +143,17 @@ export const cambios = {
     render();
   }),
 };
+
+function descargarRecordatorio() {
+  const url = location.href.split(/[?#]/)[0];
+  const blob = new Blob([recordatorioICS(ctx.estado.ajustes.horaRecordatorio, url)], { type: 'text/calendar' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'fidget-study-recordatorio.ics';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  anunciar(T.plan.anuncioDescarga);
+}
 
 function exportar() {
   const blob = new Blob([JSON.stringify(ctx.estado, null, 2)], { type: 'application/json' });
