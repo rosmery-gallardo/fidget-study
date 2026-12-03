@@ -1,5 +1,13 @@
 # Fidget Study 🐱🌀
 
+[![Pruebas](https://github.com/rosmery-gallardo/fidget-study/actions/workflows/pruebas.yml/badge.svg)](https://github.com/rosmery-gallardo/fidget-study/actions) [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-7c5cd6)](LICENSE) ![WCAG 2.2 AA](https://img.shields.io/badge/accesibilidad-WCAG%202.2%20AA-2f8a5b)
+
+### [▶ Pruébala en el móvil](https://rosmery-gallardo.github.io/fidget-study/)
+
+<img src="docs/captura-inicio.png" alt="Pantalla de inicio de Fidget Study: racha, meta de hoy, cuenta atrás hasta el examen y temas de la semana" width="300" align="right">
+
+> **In English:** a free, offline, accessible (WCAG 2.2 AA) study app for Spanish civil-service exams, designed for people with ADHD: 4-minute lessons, spaced repetition (FSRS), exam simulations with penalties and step-by-step practice for written case studies. Vanilla JavaScript PWA, no backend, 200+ automated tests.
+
 **Estudia en bucles cortitos.** Fidget Study es una app de estudio para el móvil pensada para personas con TDAH: lecciones de 4 minutos, racha diaria, puntos de experiencia (XP), repaso espaciado y una gata, Fidget, que nunca te regaña.
 
 La primera versión viene preparada para la oposición **GSI (Gestión de Sistemas e Informática del Estado)**, pero sirve para cualquier tema: sube tus preguntas y se convierten en lecciones.
@@ -69,7 +77,7 @@ Lo haces una sola vez. Son 4 partes y tardas unos 15 minutos.
 
 ### Pantalla de inicio
 
-- **🔥 Racha:** los días seguidos que has estudiado. Un día cuenta en cuanto respondes **10 preguntas**.
+- **🔥 Racha:** los días seguidos que has estudiado. Un día cuenta en cuanto respondes **10 preguntas**. Al llegar a 3, 7, 14, 30, 50, 100, 200 y 365 días, Fidget lo celebra.
 - **🛡 Protector:** cada semana tienes 1. Si un día no estudias, el protector salva tu racha automáticamente.
 - **⭐ XP:** ganas 10 XP por cada acierto, 2 XP por cada fallo (por intentarlo) y 10 XP extra al terminar una lección.
 - **Meta de hoy:** 50 XP. Es una lección corta.
@@ -298,6 +306,7 @@ No hay que tocar nada más. Las pruebas de GitHub (pestaña **Actions**) comprue
 - **Tamaño de letra:** Normal, Grande o Muy grande.
 - **Colores:** como el móvil, claro u oscuro.
 - **Alto contraste**, **Espaciado amplio** (ayuda con la dislexia), **Temporizador** (puedes ocultarlo si te agobia) y **Animaciones**.
+- **Tu examen y tu recordatorio:** escribe la fecha del examen y en el inicio verás cuántos días faltan y qué temas te tocan esta semana. Elige una hora y pulsa **Añadir recordatorio a mi calendario**: se descarga un archivo que crea un aviso diario en tu calendario.
 - **Velocidad de la voz** del modo escuchar.
 
 ### En el código
@@ -410,6 +419,7 @@ En GitHub se ejecutan solas cada vez que subes un cambio (pestaña **Actions**).
 
 ## 7. Créditos y licencias
 
+- **El código** es de [Rosmery Gallardo](https://github.com/rosmery-gallardo) y se publica con licencia [MIT](LICENSE): puedes usarlo y modificarlo siempre que mantengas el aviso de autoría.
 - **Fidget**, la gata, y el diseño de la app son originales de este proyecto.
 - **ts-fsrs** (licencia MIT), de Open Spaced Repetition: el algoritmo que decide cuándo repasar cada pregunta.
 - **Nunito** (SIL Open Font License), la tipografía, incluida en la carpeta `fuentes/`.

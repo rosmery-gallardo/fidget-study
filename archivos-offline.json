@@ -37,6 +37,7 @@
   "js/pantallas/subir.js",
   "js/pantallas/supuestos.js",
   "js/pantallas/temas.js",
+  "js/plan.js",
   "js/progreso.js",
   "js/racha.js",
   "js/repaso.js",

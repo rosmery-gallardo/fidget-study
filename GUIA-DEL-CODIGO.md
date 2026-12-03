@@ -240,7 +240,7 @@ Los temas (claro, oscuro, alto contraste) son **solo variables de CSS**: `accesi
 | `tests/seguridad.test.js` | Privacidad, XSS y datos sensibles en el repositorio | 22 | Solo Node.js |
 | `tests/lenguaje.test.js` | El vocabulario de LINEAMIENTOS.md y que no haya frases fuera de `textos.js` | 8 | Solo Node.js |
 | `tests/supuestos.test.js` | La prueba escrita: formato del archivo, los 4 niveles, desbloqueo, repaso de lo que faltó, intercalado y pantallas | 14 | Solo Node.js |
-| `tests/estudio.test.js` | Orden de los temas por prioridad y año, subir varios archivos, simulacro con penalización, progreso por tema y nota estimada del supuesto | 11 | Solo Node.js |
+| `tests/estudio.test.js` | Orden de los temas por prioridad y año, subir varios archivos, simulacro con penalización, progreso por tema y nota estimada del supuesto | 14 | Solo Node.js |
 | `tests/arquitectura.test.js` | Que siga siendo escalable: módulos pequeños, botones con su acción, un `h1` por pantalla, lista sin internet al día, sin colores sueltos | 8 | Solo Node.js |
 | `tests/e2e/accesibilidad.spec.js` | WCAG 2.2 AA con axe-core en 5 combinaciones, más teclado, foco, lector de pantalla, 44 px, zoom al 200 %, animaciones y forced-colors (también en la prueba escrita, los temas, el progreso y el simulacro) | 31 | Node.js + Playwright |
 | `tests/e2e/app.spec.js` | La app completa en un navegador: lección, prueba escrita, simulacro, lista de temas, subir varios archivos, sin internet, responsive | 22 | Node.js + Playwright |
@@ -598,7 +598,7 @@ describe('Tus datos no salen del móvil', () => {
 
   test('la copia de seguridad solo guarda tu progreso y tus ajustes', () => {
     reiniciar();
-    assert.deepEqual(Object.keys(ctx.estado).sort(), ['ajustes', 'dias', 'errores', 'hechas', 'importadas', 'simulacros', 'supuestos', 'tarjetas', 'unidadActiva', 'version', 'xp']);
+    assert.deepEqual(Object.keys(ctx.estado).sort(), ['ajustes', 'dias', 'errores', 'hechas', 'hitos', 'importadas', 'simulacros', 'supuestos', 'tarjetas', 'unidadActiva', 'version', 'xp']);
   });
 });
 ```
@@ -1054,6 +1054,8 @@ import { reiniciar } from './entorno.js';
 import { CONFIG } from '../js/config.js';
 import { ctx } from '../js/estado.js';
 import { gruposDeTemas } from '../js/organizacion.js';
+import { diasHasta, marcarHito, planSemana, recordatorioICS } from '../js/plan.js';
+import { DIA_MS, fecha } from '../js/utilidades.js';
 import { temasFlojos } from '../js/progreso.js';
 import { crearSesion } from '../js/sesion.js';
 import { corregir, crearSimulacro, marcar, notaDe, irA } from '../js/simulacro.js';
@@ -1187,6 +1189,39 @@ describe('Pantallas nuevas', () => {
   test('los archivos de exámenes del INAP no están en el repositorio', () => {
     const nombres = fs.readdirSync(new URL('../preguntas/', import.meta.url));
     assert.ok(nombres.every((n) => !/examen-gsi|oficiales/.test(n)));
+  });
+});
+```
+
+```js
+describe('Plan hasta el examen, hitos y recordatorio', () => {
+  test('cuenta los días que faltan y reparte los temas sin dominar por semanas', () => {
+    reiniciar();
+    const hoy = new Date(2027, 0, 1, 9);
+    assert.equal(diasHasta('2027-01-15', hoy), 14);
+    assert.equal(diasHasta('', hoy), null);
+    assert.equal(planSemana(hoy), null);
+    ctx.estado.ajustes.fechaExamen = '2027-01-15';
+    const plan = planSemana(hoy);
+    assert.equal(plan.semanas, 2);
+    assert.equal(plan.porSemana, Math.ceil(plan.pendientes / 2));
+    assert.equal(plan.temas[0].meta.bloque, 'I');
+  });
+
+  test('cada hito de racha se celebra una sola vez', () => {
+    reiniciar();
+    [0, 1, 2].forEach((n) => { ctx.estado.dias[fecha(new Date(Date.now() - n * DIA_MS))] = { preguntas: 10, xp: 0 }; });
+    assert.equal(marcarHito(), 3);
+    assert.equal(marcarHito(), null);
+  });
+
+  test('el recordatorio es un evento diario válido para el calendario', () => {
+    const ics = recordatorioICS('08:55', 'https://ejemplo.test/', new Date(2027, 0, 1));
+    assert.match(ics, /DTSTART:20270101T085500/);
+    assert.match(ics, /DTEND:20270101T090500/);
+    assert.match(ics, /RRULE:FREQ=DAILY/);
+    assert.match(ics, /BEGIN:VALARM/);
+    assert.ok(ics.split('\r\n').length > 10);
   });
 });
 ```
@@ -2600,6 +2635,27 @@ textarea.texto:focus { border-color: var(--boton); }
 }
 ```
 
+Plan hasta el examen
+
+```css
+.tarjeta-plan { margin-top: 10px; }
+.tarjeta-plan h2 { margin: 0 0 4px; font-size: 1rem; }
+.tarjeta-plan p { margin: 4px 0; }
+.lista-plan { margin: 4px 0 0; padding: 0; list-style: none; }
+.boton-enlace { min-height: 44px; padding: 8px 0; border: 0; background: none; color: var(--lavanda-texto); font: inherit; font-weight: 700; text-align: left; text-decoration: underline; cursor: pointer; }
+```
+
+Hito de racha
+
+```css
+.hito { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; margin-top: 12px; padding: 14px; border-radius: 16px; background: var(--melocoton); color: var(--melocoton-texto); }
+.hito-numero { display: inline-flex; align-items: center; gap: 6px; font-size: 2rem; font-weight: 800; animation: latido 0.6s ease-in-out 3; }
+@keyframes latido { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+@media (prefers-reduced-motion: reduce) { .hito-numero { animation: none; } }
+.texto[type="date"], .texto[type="time"] { display: block; width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; }
+fieldset.grupo { min-width: 0; }
+```
+
 ### Configuración y textos
 
 #### `js/config.js`
@@ -2660,6 +2716,8 @@ export const AJUSTES_INICIALES = {
   temporizador: true,
   animaciones: true,
   velocidadVoz: 0.95,
+  fechaExamen: '',
+  horaRecordatorio: '19:00',
 };
 ```
 
@@ -2945,6 +3003,25 @@ Textos de la lista de temas, el simulacro, el progreso y los criterios del tribu
 
 ```js
 export const TE = {
+  plan: {
+    titulo: 'Tu examen',
+    faltan: (n) => (n === 0 ? '¡El examen es hoy! Confía en lo que has trabajado.' : `Faltan ${plural(n, 'día', 'días')} para el examen`),
+    estaSemana: (n) => `Esta semana: ${plural(n, 'tema', 'temas')}`,
+    todoDominado: 'Ya dominas todos los temas del temario. Ahora, simulacros y repaso.',
+    resumen: (pend, total) => `Te quedan ${pend} de ${total} temas por dominar (${80} % aprendido o más).`,
+    estudiar: (nombre) => `Estudiar ${nombre}`,
+    ajustes: 'Tu examen y tu recordatorio',
+    fecha: 'Fecha del examen',
+    fechaPista: 'Cuando la sepas. Puedes cambiarla cuando quieras.',
+    hora: 'Hora del recordatorio diario',
+    descargar: 'Añadir recordatorio a mi calendario',
+    descargarNota: 'Se descarga un archivo .ics. Ábrelo y tu calendario creará un aviso diario a esa hora. Para quitarlo, borra el evento del calendario.',
+    anuncioDescarga: 'Recordatorio descargado. Ábrelo para añadirlo a tu calendario.',
+  },
+  hito: {
+    titulo: (n) => `¡${n} días de racha!`,
+    texto: (n) => (n >= 30 ? 'Esto ya es un hábito. Tu yo del día del examen te lo agradece.' : 'Cada día que vuelves, aunque sea un ratito, cuenta.'),
+  },
   temas: {
     titulo: 'Tus temas',
     abrir: 'Ver todos los temas',
@@ -3074,7 +3151,7 @@ export const ctx = {
 export function estadoInicial() {
   return {
     version: VERSION_DATOS,
-    importadas: [], hechas: {}, tarjetas: {}, errores: [], xp: 0, dias: {}, supuestos: {}, simulacros: [],
+    importadas: [], hechas: {}, tarjetas: {}, errores: [], xp: 0, dias: {}, supuestos: {}, simulacros: [], hitos: [],
     unidadActiva: null, ajustes: { ...AJUSTES_INICIALES },
   };
 }
@@ -4091,6 +4168,78 @@ export async function importarArchivos(archivos) {
 }
 ```
 
+#### `js/plan.js`
+
+Plan hasta el examen, hitos de racha y recordatorio para el calendario. Todo se calcula en el móvil: no hace falta servidor.
+
+```js
+import { ctx, guardar } from './estado.js';
+import { unidadesOrdenadas } from './organizacion.js';
+import { calcularRacha } from './racha.js';
+import { aprendido } from './temas.js';
+import { DIA_MS, fecha } from './utilidades.js';
+export const HITOS = [3, 7, 14, 30, 50, 100, 200, 365];
+export const DOMINADO = 80;
+```
+
+Días enteros que faltan desde hoy hasta la fecha del examen (AAAA-MM-DD).
+
+```js
+export function diasHasta(fechaExamen, hoy = new Date()) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(fechaExamen || '')) return null;
+  const desde = new Date(fecha(hoy) + 'T12:00:00');
+  const hasta = new Date(fechaExamen + 'T12:00:00');
+  return Math.round((hasta - desde) / DIA_MS);
+}
+```
+
+Reparte los temas del temario que aún no dominas entre las semanas que quedan.
+
+```js
+export function planSemana(hoy = new Date()) {
+  const dias = diasHasta(ctx.estado.ajustes.fechaExamen, hoy);
+  if (dias === null || dias < 0) return null;
+  const temario = unidadesOrdenadas().filter((u) => (u.meta.grupo || 'temario') === 'temario' && u.meta.bloque);
+  const pendientes = temario.filter((u) => aprendido(u) < DOMINADO);
+  const semanas = Math.max(1, Math.ceil(dias / 7));
+  const porSemana = Math.ceil(pendientes.length / semanas);
+  return { dias, semanas, porSemana, pendientes: pendientes.length, total: temario.length, temas: pendientes.slice(0, porSemana) };
+}
+```
+
+Si la racha acaba de llegar a un hito que aún no se ha celebrado, lo guarda y lo devuelve.
+
+```js
+export function marcarHito() {
+  const n = calcularRacha().dias;
+  const hechos = ctx.estado.hitos || (ctx.estado.hitos = []);
+  if (!HITOS.includes(n) || hechos.includes(n)) return null;
+  hechos.push(n);
+  guardar();
+  return n;
+}
+```
+
+Evento diario que se repite, con aviso, en formato iCalendar (.ics).
+
+```js
+export function recordatorioICS(hora = '19:00', url = '', hoy = new Date()) {
+  const [h, m] = /^\d{2}:\d{2}$/.test(hora) ? hora.split(':') : ['19', '00'];
+  const dia = fecha(hoy).replaceAll('-', '');
+  const inicio = `${dia}T${h}${m}00`;
+  const finMin = (Number(h) * 60 + Number(m) + 10) % (24 * 60);
+  const fin = `${dia}T${String(Math.floor(finMin / 60)).padStart(2, '0')}${String(finMin % 60).padStart(2, '0')}00`;
+  return [
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Fidget Study//ES', 'CALSCALE:GREGORIAN',
+    'BEGIN:VEVENT', `UID:fidget-study-${dia}@fidget-study`, `DTSTAMP:${dia}T000000Z`,
+    `DTSTART:${inicio}`, `DTEND:${fin}`, 'RRULE:FREQ=DAILY',
+    'SUMMARY:Fidget Study: una vuelta corta', `DESCRIPTION:Con 10 preguntas ya cuenta para tu racha. ${url}`.trim(), url ? `URL:${url}` : '',
+    'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Fidget Study', 'TRIGGER:PT0M', 'END:VALARM',
+    'END:VEVENT', 'END:VCALENDAR',
+  ].filter(Boolean).join('\r\n') + '\r\n';
+}
+```
+
 #### `js/lectura.js`
 
 ```js
@@ -4294,6 +4443,7 @@ export const espacioFinal = '<div style="height:16px"></div>';
 import { ctx, diaDeHoy } from '../estado.js';
 import { ICONO, fidget } from '../dibujos.js';
 import { calcularRacha, esDiaDificil, metaHoy } from '../racha.js';
+import { planSemana } from '../plan.js';
 import { aprendido, leccionActual, leccionesDe, leccionesHechas, pendientesDeRepaso, preguntasConError, unidadActiva } from '../temas.js';
 import { T } from '../textos.js';
 import { esc } from '../utilidades.js';
@@ -4320,6 +4470,20 @@ function nodo(grupo, i, hechas, actual) {
       <span class="etiqueta-empezar">${T.inicio.empezar(minutos)}</span></div>`;
   }
   return `<div class="nodo nodo-bloqueado" ${estilo} role="img" aria-label="${T.inicio.leccionBloqueada(i + 1)}">${ICONO.candado}</div>`;
+}
+```
+
+```js
+function tarjetaPlan() {
+  const plan = planSemana();
+  if (!plan) return '';
+  const temas = plan.temas.map((u) => `<li><button class="boton-enlace" data-accion="elegir-unidad" data-valor="${esc(u.id)}">${esc(T.plan.estudiar(u.meta.nombre))}</button></li>`).join('');
+  return `<div class="tarjeta tarjeta-plan">
+    <h2>${T.plan.titulo}</h2>
+    <p class="dato">${T.plan.faltan(plan.dias)}</p>
+    ${plan.pendientes ? `<p class="nota">${T.plan.resumen(plan.pendientes, plan.total)}</p>
+    <p><strong>${T.plan.estaSemana(plan.temas.length)}</strong></p><ul class="lista-plan">${temas}</ul>` : `<p class="nota">${T.plan.todoDominado}</p>`}
+  </div>`;
 }
 ```
 
@@ -4363,6 +4527,7 @@ export function inicio() {
         <div><small>${T.inicio.bloque(esc(unidad.meta.bloque || '—'), hechas.length, lecciones.length)}</small><strong>${esc(unidad.meta.nombre)}</strong></div>
         <div class="dominio">${aprendido(unidad)}%<br><span style="font-weight:600">${T.inicio.aprendido}</span></div>
       </div>
+      ${tarjetaPlan()}
       ${unidades.length > 1 ? `<button class="boton boton-secundario boton-pequeno" data-accion="ir" data-valor="temas">${T.temas.abrir}</button>` : ''}
     </section>
 
@@ -4497,6 +4662,7 @@ export function fin() {
   return `<div class="pantalla celebracion">
     <div class="fidget-salta">${fidget(170, 'feliz')}</div>
     <h1>${titulo}</h1>
+    ${ctx.vista.hito ? `<div class="hito" role="status"><span class="hito-numero">${icono('llama', 28)}${ctx.vista.hito}</span><strong>${T.hito.titulo(ctx.vista.hito)}</strong><span>${T.hito.texto(ctx.vista.hito)}</span></div>` : ''}
     <p>${dia.xp >= meta ? T.fin.metaCumplida : T.fin.faltaMeta(meta - dia.xp)}</p>
     <div class="estadisticas">
       ${estadistica('--menta', '--menta-texto', T.fin.xp, `+${r.xp}`)}
@@ -4636,6 +4802,16 @@ export function ajustes() {
 
     <label class="campo" for="nombre">${t.nombre}</label>
     <input class="texto" id="nombre" data-ajuste="nombre" value="${esc(a.nombre)}" autocomplete="nickname" maxlength="30" placeholder="${t.nombrePista}">
+
+    <fieldset class="grupo"><legend>${T.plan.ajustes}</legend>
+      <label class="campo" for="fecha-examen">${T.plan.fecha}</label>
+      <input class="texto" type="date" id="fecha-examen" data-ajuste="fechaExamen" value="${esc(a.fechaExamen)}" aria-describedby="fecha-examen-pista">
+      <p class="nota" id="fecha-examen-pista">${T.plan.fechaPista}</p>
+      <label class="campo" for="hora-recordatorio">${T.plan.hora}</label>
+      <input class="texto" type="time" id="hora-recordatorio" data-ajuste="horaRecordatorio" value="${esc(a.horaRecordatorio)}">
+      <button class="boton boton-secundario" data-accion="descargar-recordatorio">${T.plan.descargar}</button>
+      <p class="nota">${T.plan.descargarNota}</p>
+    </fieldset>
 
     ${grupoRadio('letra', t.letra, t.letras, a.letra)}
     ${grupoRadio('tema', t.colores, t.temas, a.tema)}
@@ -5316,6 +5492,7 @@ import { anunciar, aplicarAjustes, enfocarDespues } from './accesibilidad.js';
 import { ctx, diaDeHoy, guardar, restaurar } from './estado.js';
 import { LETRAS, procesar } from './importar.js';
 import { textoPregunta } from './lectura.js';
+import { marcarHito, recordatorioICS } from './plan.js';
 import { ir, render } from './navegacion.js';
 import { avanzar, crearSesion, preguntaActual, registrar, siguienteRecomendada } from './sesion.js';
 import { anadirUnidad, importarArchivos } from './subir-varios.js';
@@ -5357,6 +5534,7 @@ export const acciones = {
   ...accionesEstudio,
   ir: (valor) => ir(valor),
   'prueba-escrita': () => ir('supuestos'),
+  'descargar-recordatorio': () => descargarRecordatorio(),
   leccion: (valor) => empezar('leccion', valor),
   una: () => empezar('una'),
   repaso: () => empezar('repaso'),
@@ -5379,7 +5557,7 @@ export const acciones = {
       return;
     }
     pararTemporizador();
-    ir('fin', { resumen });
+    ir('fin', { resumen, hito: marcarHito() });
   },
 
   'crear-unidad': () => {
@@ -5473,6 +5651,21 @@ export const cambios = {
     render();
   }),
 };
+```
+
+Recordatorio: un evento diario en formato .ics que abre el calendario del móvil.
+
+```js
+function descargarRecordatorio() {
+  const url = location.href.split(/[?#]/)[0];
+  const blob = new Blob([recordatorioICS(ctx.estado.ajustes.horaRecordatorio, url)], { type: 'text/calendar' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'fidget-study-recordatorio.ics';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  anunciar(T.plan.anuncioDescarga);
+}
 ```
 
 Copia de seguridad: tu progreso en un archivo .json que se descarga.
@@ -6197,6 +6390,7 @@ Lo genera `npm run preparar`. No lo edites a mano.
   "js/pantallas/subir.js",
   "js/pantallas/supuestos.js",
   "js/pantallas/temas.js",
+  "js/plan.js",
   "js/progreso.js",
   "js/racha.js",
   "js/repaso.js",

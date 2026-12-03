@@ -527,3 +527,16 @@ textarea.texto:focus { border-color: var(--boton); }
   .fila-tema, .opcion-elegida { border: 2px solid ButtonText; }
   .fila-tema-actual, .opcion-elegida { border: 4px solid Highlight; }
 }
+
+.tarjeta-plan { margin-top: 10px; }
+.tarjeta-plan h2 { margin: 0 0 4px; font-size: 1rem; }
+.tarjeta-plan p { margin: 4px 0; }
+.lista-plan { margin: 4px 0 0; padding: 0; list-style: none; }
+.boton-enlace { min-height: 44px; padding: 8px 0; border: 0; background: none; color: var(--lavanda-texto); font: inherit; font-weight: 700; text-align: left; text-decoration: underline; cursor: pointer; }
+
+.hito { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; margin-top: 12px; padding: 14px; border-radius: 16px; background: var(--melocoton); color: var(--melocoton-texto); }
+.hito-numero { display: inline-flex; align-items: center; gap: 6px; font-size: 2rem; font-weight: 800; animation: latido 0.6s ease-in-out 3; }
+@keyframes latido { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+@media (prefers-reduced-motion: reduce) { .hito-numero { animation: none; } }
+.texto[type="date"], .texto[type="time"] { display: block; width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; }
+fieldset.grupo { min-width: 0; }
