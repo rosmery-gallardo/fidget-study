@@ -27,4 +27,7 @@ export function gruposDeTemas(unidades = ctx.unidades) {
   return grupos;
 }
 
+export const esTemario = (u) => Boolean(u) && grupoDe(u) === 'temario' && Boolean(u.meta.bloque);
+export const unidadesDelMapa = (unidades = ctx.unidades) => (unidades.some(esTemario) ? unidades.filter(esTemario) : unidades);
+
 export const unidadesOrdenadas = () => gruposDeTemas().flatMap((g) => g.unidades);

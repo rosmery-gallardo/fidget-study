@@ -35,6 +35,10 @@ export const TM = {
   datoTitulo: 'Dato del día:',
   sinDato: 'Sube un tema con trucos y aquí verás uno cada día.',
   verTodo: 'Ver todos los temas',
+  seguir: 'Seguir aquí',
+  volver: (tema) => `Volver al temario: ${tema}`,
+  practicando: 'Estás practicando fuera del temario',
+  empezarFuera: (n, total) => `Empezar lección ${n} de ${total}`,
 };
 
 export const TJ = {

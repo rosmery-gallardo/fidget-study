@@ -1,5 +1,6 @@
 import { movimientoReducido } from './accesibilidad.js';
 import { ctx, guardar } from './estado.js';
+import { unidadesDelMapa } from './organizacion.js';
 import { leccionActual, unidadActiva } from './temas.js';
 import { T } from './textos.js';
 import { fecha } from './utilidades.js';
@@ -17,7 +18,7 @@ export function contarLeccion() {
 }
 
 export function avanzarTema(unidad = unidadActiva()) {
-  const lista = ctx.unidades;
+  const lista = unidadesDelMapa();
   const i = lista.indexOf(unidad);
   if (i === -1) return false;
   if (leccionActual(lista[i]) !== -1) return false;
