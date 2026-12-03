@@ -81,7 +81,9 @@ Lo haces una sola vez. Son 4 partes y tardas unos 15 minutos.
 - **🛡 Protector:** cada semana tienes 1. Si un día no estudias, el protector salva tu racha automáticamente.
 - **⭐ XP:** ganas 10 XP por cada acierto, 2 XP por cada fallo (por intentarlo) y 10 XP extra al terminar una lección.
 - **Meta de hoy:** 50 XP. Es una lección corta.
-- **El camino:** cada tema se divide en lecciones de 10 preguntas. Pulsa el círculo grande lavanda para empezar. Las lecciones hechas salen en verde y las bloqueadas, con candado.
+- **El mapa del temario:** cada parada es un tema, en el orden de estudio. Pulsa el círculo grande lavanda para empezar la lección que toca. Al terminar un tema, Fidget salta al siguiente y el camino se pinta de verde. Los temas terminados llevan una marca verde, y los que dominas (80 % aprendido o más), una banderita. Puedes tocar cualquier parada para ir a ese tema.
+- **Toca a Fidget:** te da el **dato del día**, un truco de una pregunta de tu temario.
+- **Cofres:** cada 3 lecciones nuevas se abre un cofre con un **comodín 50/50**, que quita dos opciones incorrectas en una pregunta de test.
 - **% aprendido:** las preguntas del tema que ya has acertado.
 
 ### Botones de ayuda para el TDAH
@@ -105,6 +107,10 @@ Pulsa **Ver todos los temas** en el inicio. Están ordenados para estudiar de ar
 1. **Bloque I** (la ley): puntos seguros en el test y la base de cualquier supuesto. Están los 10 temas de 2026.
 2. **Bloque IV** (sistemas y comunicaciones), **Bloque III** (desarrollo) y **Bloque II** (tecnología básica, con el tema nuevo II.17 de Inteligencia Artificial): 10 preguntas por tema, con explicación y truco.
 3. **Exámenes oficiales**, del más reciente al más antiguo (si los has subido).
+
+### Ventanilla 🏛️
+
+Un juego del Bloque I: atiendes el registro y decides con cada solicitud si la admites, si pides que la subsanen o si la inadmites. Después ves el porqué y el artículo de la ley (Leyes 39/2015 y 19/2013). Cada turno son 6 solicitudes.
 
 ### Simulacro de examen ⏱️
 

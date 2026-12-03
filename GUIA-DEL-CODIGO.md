@@ -239,8 +239,8 @@ Los temas (claro, oscuro, alto contraste) son **solo variables de CSS**: `accesi
 | `tests/unitarios.test.js` | La lógica: racha, día difícil, importar, XP, errores, repaso espaciado, copias de seguridad y cada archivo de preguntas incluido | 87 | Solo Node.js |
 | `tests/seguridad.test.js` | Privacidad, XSS y datos sensibles en el repositorio | 22 | Solo Node.js |
 | `tests/lenguaje.test.js` | El vocabulario de LINEAMIENTOS.md y que no haya frases fuera de `textos.js` | 8 | Solo Node.js |
-| `tests/supuestos.test.js` | La prueba escrita: formato del archivo, los 4 niveles, desbloqueo, repaso de lo que faltó, intercalado y pantallas | 14 | Solo Node.js |
-| `tests/estudio.test.js` | Orden de los temas por prioridad y año, subir varios archivos, simulacro con penalización, progreso por tema y nota estimada del supuesto | 14 | Solo Node.js |
+| `tests/supuestos.test.js` | La prueba escrita: formato del archivo, los 4 niveles, desbloqueo, repaso de lo que faltó, intercalado y pantallas | 16 | Solo Node.js |
+| `tests/estudio.test.js` | Orden de los temas por prioridad y año, subir varios archivos, simulacro con penalización, progreso por tema y nota estimada del supuesto | 16 | Solo Node.js |
 | `tests/arquitectura.test.js` | Que siga siendo escalable: módulos pequeños, botones con su acción, un `h1` por pantalla, lista sin internet al día, sin colores sueltos | 8 | Solo Node.js |
 | `tests/e2e/accesibilidad.spec.js` | WCAG 2.2 AA con axe-core en 5 combinaciones, más teclado, foco, lector de pantalla, 44 px, zoom al 200 %, animaciones y forced-colors (también en la prueba escrita, los temas, el progreso y el simulacro) | 31 | Node.js + Playwright |
 | `tests/e2e/app.spec.js` | La app completa en un navegador: lección, prueba escrita, simulacro, lista de temas, subir varios archivos, sin internet, responsive | 22 | Node.js + Playwright |
@@ -600,7 +600,7 @@ describe('Tus datos no salen del móvil', () => {
 
   test('la copia de seguridad solo guarda tu progreso y tus ajustes', () => {
     reiniciar();
-    assert.deepEqual(Object.keys(ctx.estado).sort(), ['ajustes', 'dias', 'errores', 'hechas', 'hitos', 'importadas', 'simulacros', 'supuestos', 'tarjetas', 'unidadActiva', 'version', 'xp']);
+    assert.deepEqual(Object.keys(ctx.estado).sort(), ['ajustes', 'comodines', 'dias', 'errores', 'hechas', 'hitos', 'importadas', 'lecciones', 'simulacros', 'supuestos', 'tarjetas', 'unidadActiva', 'version', 'xp']);
   });
 });
 ```
@@ -1060,6 +1060,7 @@ import { diasHasta, marcarHito, planSemana, recordatorioICS } from '../js/plan.j
 import { DIA_MS, fecha } from '../js/utilidades.js';
 import { temasFlojos } from '../js/progreso.js';
 import { crearSesion } from '../js/sesion.js';
+import { leccionesDe } from '../js/temas.js';
 import { corregir, crearSimulacro, marcar, notaDe, irA } from '../js/simulacro.js';
 import { importarTextos } from '../js/subir-varios.js';
 import { NOTA, crearCaso, notaEstimada } from '../js/supuestos.js';
@@ -1224,6 +1225,27 @@ describe('Plan hasta el examen, hitos y recordatorio', () => {
     assert.match(ics, /RRULE:FREQ=DAILY/);
     assert.match(ics, /BEGIN:VALARM/);
     assert.ok(ics.split('\r\n').length > 10);
+  });
+});
+```
+
+```js
+describe('Mapa del temario y cofres', () => {
+  test('al terminar un tema la gata pasa al siguiente con lecciones pendientes', async () => {
+    const { avanzarTema } = await import('../js/juego.js');
+    reiniciar();
+    const [primero, segundo] = ctx.unidades;
+    assert.equal(avanzarTema(primero), false);
+    ctx.estado.hechas[primero.id] = leccionesDe(primero).map((_, i) => i);
+    assert.equal(avanzarTema(primero), true);
+    assert.equal(ctx.estado.unidadActiva, segundo.id);
+  });
+
+  test('cada 3 lecciones nuevas se gana un comodín', async () => {
+    const { contarLeccion, faltanParaCofre } = await import('../js/juego.js');
+    reiniciar();
+    assert.deepEqual([contarLeccion(), contarLeccion(), faltanParaCofre(), contarLeccion()], [false, false, 1, true]);
+    assert.equal(ctx.estado.comodines, 1);
   });
 });
 ```
@@ -1509,7 +1531,7 @@ test.describe('Funciona de principio a fin', () => {
     await expect(page.locator('.estadistica').first()).toContainText('+110');
     await page.click('[data-accion=ir][data-valor=inicio]');
     await expect(page.locator('.chip-racha')).toContainText('1 día');
-    await expect(page.locator('.nodo-hecho')).toHaveCount(1);
+    await expect(page.locator('.pip-hecho')).toHaveCount(1);
     expect(v.errores).toEqual([]);
   });
 
@@ -2662,11 +2684,68 @@ Hito de racha
 
 ```css
 .hito { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; margin-top: 12px; padding: 14px; border-radius: 16px; background: var(--melocoton); color: var(--melocoton-texto); }
-.hito-numero { display: inline-flex; align-items: center; gap: 6px; font-size: 2rem; font-weight: 800; animation: latido 0.6s ease-in-out 3; }
-@keyframes latido { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+.hito-numero { display: inline-flex; align-items: center; gap: 6px; font-size: 2rem; font-weight: 800; animation: latido-hito 0.6s ease-in-out 3; }
+@keyframes latido-hito { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
 @media (prefers-reduced-motion: reduce) { .hito-numero { animation: none; } }
 .texto[type="date"], .texto[type="time"] { display: block; width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; }
 fieldset.grupo { min-width: 0; }
+```
+
+Mapa del temario
+
+```css
+.mapa-cabecera { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; width: 100%; font-weight: 700; font-size: 0.875rem; }
+.chip-cofre svg { width: 16px; height: 16px; }
+.chip-cofre { background: var(--melocoton); color: var(--melocoton-texto); }
+.mapa { position: relative; width: 280px; max-width: 100%; margin: 8px auto 4px; }
+.mapa-linea { position: absolute; inset: 0; pointer-events: none; }
+.mapa-linea polyline { fill: none; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.linea-pendiente { stroke: var(--linea); stroke-dasharray: 2 12; }
+.linea-hecha { stroke: var(--menta-borde); }
+.parada { position: absolute; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 4px; width: 132px; text-align: center; }
+.parada .nodo { width: 64px; height: 64px; font-weight: 800; font-size: 1.1rem; }
+.parada-actual .nodo { width: 84px; height: 84px; }
+.parada-pendiente { background: var(--blanco); color: var(--texto-suave); border: 3px solid var(--linea); }
+.parada-dominada { background: var(--melocoton); color: var(--melocoton-texto); border: 3px solid var(--melocoton-borde); }
+.parada-nombre { font-size: 0.75rem; line-height: 1.25; color: var(--texto-suave); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.pips { display: flex; gap: 4px; }
+.pip { width: 10px; height: 10px; border-radius: 50%; box-sizing: border-box; border: 2px solid var(--menta-borde); background: transparent; }
+.pip-hecho { background: var(--menta-borde); }
+.gata-mapa { position: absolute; width: 76px; height: 76px; padding: 0; border: 0; background: none; cursor: pointer; z-index: 1; }
+.gata-mapa svg { display: block; width: 76px; height: 76px; }
+.gata-contenta svg { animation: maullido 0.6s ease-in-out 1; }
+@keyframes maullido { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-10deg) scale(1.1); } 75% { transform: rotate(10deg) scale(1.1); } }
+.bocadillo { position: absolute; left: 0; right: 0; z-index: 2; margin: 0 auto; max-width: 260px; padding: 10px 12px; border-radius: 14px; background: var(--blanco); border: 2px solid var(--lavanda-borde); color: var(--texto); font-size: 0.875rem; text-align: left; }
+.bocadillo .nota-pequena { margin-top: 4px; color: var(--texto-suave); }
+```
+
+Cofres y comodín
+
+```css
+.cofre-premio { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; margin-top: 12px; padding: 14px; border-radius: 16px; background: var(--melocoton); color: var(--melocoton-texto); }
+.cofre-grande { animation: abrir 0.7s ease-out 1; }
+@keyframes abrir { 0% { transform: scale(0.6) rotate(-10deg); } 60% { transform: scale(1.2) rotate(6deg); } 100% { transform: scale(1) rotate(0); } }
+.boton-comodin { margin-top: 10px; align-self: flex-start; }
+```
+
+Ventanilla
+
+```css
+.accion-ventanilla { background: var(--menta); color: var(--menta-texto); }
+.ventanilla-intro { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; margin: 8px 0 16px; }
+.ficha-solicitud { margin: 8px 0 12px; padding: 16px; border-radius: 16px; border: 2px solid var(--lavanda-borde); background: var(--blanco); }
+.ficha-solicitud h2 { margin: 0 0 6px; font-size: 1.1rem; }
+.ficha-solicitud ul, .lista-fallos { margin: 0; padding-left: 20px; }
+.ficha-solicitud li, .lista-fallos li { margin: 4px 0; }
+.pregunta-ventanilla { margin: 4px 0 8px; }
+```
+
+La gata habla al terminar
+
+```css
+.fin-gata { display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%; }
+.bocadillo-fin { position: relative; max-width: 180px; margin: 0; padding: 10px 12px; border-radius: 16px; background: var(--blanco); border: 2px solid var(--lavanda-borde); color: var(--texto); font-size: 0.9375rem; font-weight: 700; text-align: left; }
+.bocadillo-fin::before { content: ''; position: absolute; left: -9px; top: 50%; width: 14px; height: 14px; background: var(--blanco); border-left: 2px solid var(--lavanda-borde); border-bottom: 2px solid var(--lavanda-borde); transform: translateY(-50%) rotate(45deg); }
 ```
 
 ### Configuración y textos
@@ -2747,6 +2826,7 @@ export const VERSION_DATOS = 2;
 import { CONFIG } from './config.js';
 import { TE } from './textos-estudio.js';
 import { TS } from './textos-supuestos.js';
+import { TJ, TM, TV } from './textos-ventanilla.js';
 import { plural } from './utilidades.js';
 ```
 
@@ -2838,6 +2918,12 @@ export const T = {
     terminar: 'Terminar por hoy',
     pararBien: 'Parar ahora también está bien',
     pararRacha: ': la racha ya cuenta',
+    frases: {
+      tema: ['¡Tema terminado! Salto al siguiente en el mapa.', '¡Otro tema al saco! Te espero en la siguiente parada.'],
+      perfecta: ['¡Todas bien! Esto ya es tuyo.', 'Ni un fallo. Así se construye una oposición.'],
+      bien: ['¡Muy bien! Las que fallaste volverán para repasarlas.', 'Buen ritmo. Lo que falta, lo repasamos en otra vuelta.'],
+      flojo: ['Los fallos también enseñan: volverán y te saldrán mejor.', 'Hoy has entrenado lo que más cuesta. Eso es avanzar.'],
+    },
   },
 
   subir: {
@@ -2895,6 +2981,9 @@ export const T = {
   },
 
   supuestos: TS,
+  ventanilla: TV,
+  juego: TJ,
+  mapa: TM,
   ...TE,
 
   escuchar: {
@@ -3129,6 +3218,93 @@ export const TE = {
 };
 ```
 
+#### `js/textos-ventanilla.js`
+
+```js
+import { plural } from './utilidades.js';
+```
+
+```js
+export const TV = {
+  titulo: 'Ventanilla',
+  accion: 'Ventanilla (Bloque I)',
+  accionSub: 'Decide qué haces con cada solicitud',
+  intro: 'Hoy atiendes el registro. Llegan solicitudes una a una: decide si la admites, si pides que la subsanen o si la inadmites. Después verás el porqué y el artículo.',
+  empezar: 'Abrir la ventanilla',
+  contador: (n, total) => `Solicitud ${n} de ${total}`,
+  pregunta: '¿Qué haces con esta solicitud?',
+  decisiones: { admitir: 'Admitir', subsanar: 'Pedir que la subsane', inadmitir: 'Inadmitir' },
+  bien: '¡Bien resuelto!',
+  mal: 'Esta no era la decisión',
+  loCorrecto: (d) => `Lo correcto: ${d}.`,
+  norma: 'Dónde lo dice:',
+  siguiente: 'Siguiente solicitud',
+  verResultado: 'Cerrar la ventanilla',
+  finTitulo: 'Turno terminado',
+  finAciertos: (a, t) => `Has resuelto bien ${a} de ${plural(t, 'solicitud', 'solicitudes')}.`,
+  finTodo: 'Ni un error. El registro funciona gracias a ti.',
+  finRepasa: 'Repasa estas:',
+  otroTurno: 'Otro turno',
+  volver: 'Volver al inicio',
+  anuncio: (bien) => (bien ? 'Correcto.' : 'Incorrecto.'),
+};
+```
+
+```js
+export const TM = {
+  progreso: (n, total) => `Tema ${n} de ${total}`,
+  cofre: (n) => (n === 1 ? 'Cofre en 1 lección' : `Cofre en ${n} lecciones`),
+  empezar: (tema, n, total) => (total > 1 ? `Empezar ${tema}, lección ${n} de ${total}` : `Empezar ${tema}`),
+  dominado: 'dominado',
+  terminado: 'terminado, aún sin dominar',
+  pendiente: 'por empezar',
+  tocar: 'Toca a Fidget: dato del día',
+  datoTitulo: 'Dato del día:',
+  sinDato: 'Sube un tema con trucos y aquí verás uno cada día.',
+  verTodo: 'Ver todos los temas',
+};
+```
+
+```js
+export const TJ = {
+  cofreTitulo: '¡Cofre abierto!',
+  cofreTexto: 'Has ganado un comodín 50/50. Úsalo en una pregunta difícil y quitará dos opciones incorrectas.',
+  usarComodin: (n) => `Usar comodín 50/50 (te quedan ${n})`,
+  anuncioComodin: 'Comodín usado: quedan dos opciones.',
+};
+```
+
+Casos escritos para Fidget Study. Normativa vigente a 3 de diciembre de 2026.
+
+```js
+export const CASOS = [
+  { id: 'v01', tramite: 'Solicitud de subvención', datos: ['La presenta una sociedad limitada.', 'Llega en papel, en la oficina de registro.'],
+    decision: 'subsanar', porque: 'Las personas jurídicas están obligadas a relacionarse por medios electrónicos. Se les requiere que la presenten por vía electrónica, y cuenta como fecha la de esa presentación.', norma: 'Ley 39/2015, artículos 14.2.a y 68.4' },
+  { id: 'v02', tramite: 'Solicitud de una ayuda', datos: ['La presenta una persona física, en su propio nombre.', 'Llega en papel, en la oficina de registro, firmada.'],
+    decision: 'admitir', porque: 'Las personas físicas pueden elegir en cada momento si se relacionan con la Administración en papel o por vía electrónica.', norma: 'Ley 39/2015, artículo 14.1' },
+  { id: 'v03', tramite: 'Solicitud de inscripción en un registro', datos: ['La presenta una persona física por la sede electrónica.', 'Falta la firma o la acreditación de la voluntad de quien la presenta.'],
+    decision: 'subsanar', porque: 'Si la solicitud no reúne los requisitos, se requiere a la persona interesada para que subsane en 10 días. Si no lo hace, se le tiene por desistida.', norma: 'Ley 39/2015, artículos 66 y 68.1' },
+  { id: 'v04', tramite: 'Recurso de alzada', datos: ['Contra una resolución expresa notificada hace dos meses y medio.', 'La resolución no pone fin a la vía administrativa.'],
+    decision: 'inadmitir', porque: 'Contra un acto expreso, el plazo del recurso de alzada es de un mes. Haber pasado el plazo es causa de inadmisión.', norma: 'Ley 39/2015, artículos 116.d y 122.1' },
+  { id: 'v05', tramite: 'Recurso de alzada', datos: ['Contra una resolución expresa notificada hace tres semanas.', 'La resolución no pone fin a la vía administrativa.', 'Lo presenta la persona afectada, identificada y con firma.'],
+    decision: 'admitir', porque: 'Está dentro del plazo de un mes y el acto admite alzada porque no pone fin a la vía administrativa.', norma: 'Ley 39/2015, artículos 121 y 122.1' },
+  { id: 'v06', tramite: '«Recurso de reposición»', datos: ['Contra una resolución de una Dirección General que no pone fin a la vía administrativa.', 'Presentado dentro del mes.'],
+    decision: 'admitir', porque: 'Equivocarse al nombrar el recurso no impide tramitarlo si se deduce su verdadero carácter: se tramita como recurso de alzada.', norma: 'Ley 39/2015, artículo 115.2' },
+  { id: 'v07', tramite: 'Solicitud de acceso a información pública', datos: ['Pide los contratos menores de un ministerio del último año.', 'La persona se identifica, pero no explica para qué los quiere.'],
+    decision: 'admitir', porque: 'No hace falta motivar una solicitud de acceso a la información. La falta de motivación no es causa de rechazo.', norma: 'Ley 19/2013, artículo 17.3' },
+  { id: 'v08', tramite: 'Solicitud de acceso a información pública', datos: ['Pide un informe que el ministerio todavía está redactando.'],
+    decision: 'inadmitir', porque: 'Se inadmiten las solicitudes sobre información que esté en curso de elaboración o de publicación general.', norma: 'Ley 19/2013, artículo 18.1.a' },
+  { id: 'v09', tramite: 'Recurso de alzada', datos: ['Contra el escrito que le comunica que se abre el plazo de alegaciones.', 'Es un acto de trámite: no decide el fondo, no le impide continuar ni le causa indefensión.'],
+    decision: 'inadmitir', porque: 'Los actos de trámite solo se pueden recurrir si son cualificados: si deciden el fondo, impiden continuar el procedimiento o causan indefensión o perjuicio irreparable.', norma: 'Ley 39/2015, artículos 112.1 y 116.c' },
+  { id: 'v10', tramite: 'Escrito de alegaciones', datos: ['Lo presenta una abogada en nombre de su cliente, como parte de su trabajo.', 'Llega en papel, en la oficina de registro.'],
+    decision: 'subsanar', porque: 'Quienes ejercen una actividad profesional con colegiación obligatoria están obligados a usar medios electrónicos en los trámites de esa actividad. Se le requiere la presentación electrónica.', norma: 'Ley 39/2015, artículos 14.2.c y 68.4' },
+  { id: 'v11', tramite: 'Reclamación ante el Consejo de Transparencia y Buen Gobierno', datos: ['Contra una resolución expresa que le denegó el acceso.', 'La resolución se le notificó hace tres meses.'],
+    decision: 'inadmitir', porque: 'La reclamación se presenta en el plazo de un mes desde la notificación de la resolución. Fuera de plazo se inadmite.', norma: 'Ley 19/2013, artículo 24.2' },
+  { id: 'v12', tramite: 'Solicitud dirigida a un ministerio', datos: ['La envía una persona física por Correos, en sobre abierto para sellarla con fecha.', 'Llega firmada y completa.'],
+    decision: 'admitir', porque: 'Las oficinas de Correos son uno de los lugares donde se pueden presentar documentos dirigidos a las Administraciones.', norma: 'Ley 39/2015, artículo 16.4.b' },
+];
+```
+
 ### Datos
 
 #### `js/estado.js`
@@ -3156,6 +3332,7 @@ export const ctx = {
   supuestos: [],
   caso: null,
   sim: null,
+  vent: null,
   almacen: null,
 };
 ```
@@ -3164,7 +3341,7 @@ export const ctx = {
 export function estadoInicial() {
   return {
     version: VERSION_DATOS,
-    importadas: [], hechas: {}, tarjetas: {}, errores: [], xp: 0, dias: {}, supuestos: {}, simulacros: [], hitos: [],
+    importadas: [], hechas: {}, tarjetas: {}, errores: [], xp: 0, dias: {}, supuestos: {}, simulacros: [], hitos: [], lecciones: 0, comodines: 0,
     unidadActiva: null, ajustes: { ...AJUSTES_INICIALES },
   };
 }
@@ -3326,7 +3503,7 @@ export function leccionesDe(unidad) {
   return grupos;
 }
 export function unidadActiva() {
-  return ctx.unidades.find((u) => u.id === ctx.estado.unidadActiva) || ctx.unidades[0];
+  return ctx.unidades.find((u) => u.id === ctx.estado.unidadActiva) || ctx.unidades.find((u) => leccionActual(u) !== -1) || ctx.unidades[0];
 }
 export const leccionesHechas = (unidad) => ctx.estado.hechas[unidad.id] || [];
 export const leccionActual = (unidad) => leccionesDe(unidad).findIndex((_, i) => !leccionesHechas(unidad).includes(i));
@@ -4253,6 +4430,162 @@ export function recordatorioICS(hora = '19:00', url = '', hoy = new Date()) {
 }
 ```
 
+#### `js/juego.js`
+
+```js
+import { movimientoReducido } from './accesibilidad.js';
+import { ctx, guardar } from './estado.js';
+import { leccionActual, unidadActiva } from './temas.js';
+import { T } from './textos.js';
+import { fecha } from './utilidades.js';
+export const CADA_COFRE = 3;
+export const faltanParaCofre = () => CADA_COFRE - ((ctx.estado.lecciones || 0) % CADA_COFRE);
+```
+
+Cada 3 lecciones nuevas, de cualquier tema, se abre un cofre: un comodín 50/50.
+
+```js
+export function contarLeccion() {
+  const e = ctx.estado;
+  e.lecciones = (e.lecciones || 0) + 1;
+  const cofre = e.lecciones % CADA_COFRE === 0;
+  if (cofre) e.comodines = (e.comodines || 0) + 1;
+  guardar();
+  return cofre;
+}
+```
+
+Cuando terminas un tema, la gata pasa al siguiente que tenga lecciones pendientes.
+
+```js
+export function avanzarTema(unidad = unidadActiva()) {
+  const lista = ctx.unidades;
+  const i = lista.indexOf(unidad);
+  if (i === -1) return false;
+  if (leccionActual(lista[i]) !== -1) return false;
+  const siguiente = [...lista.slice(i + 1), ...lista.slice(0, i)].find((u) => leccionActual(u) !== -1);
+  if (!siguiente) return false;
+  ctx.estado.unidadActiva = siguiente.id;
+  guardar();
+  return true;
+}
+```
+
+Dato del día: un truco de tu temario, el mismo durante todo el día.
+
+```js
+export function datoDelDia(hoy = fecha()) {
+  const con = ctx.unidades.flatMap((u) => u.preguntas.filter((q) => q.truco).map((q) => ({ texto: q.truco, tema: u.meta.nombre })));
+  if (!con.length) return { texto: T.mapa.sinDato, tema: '' };
+  const n = [...hoy].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+  return con[n % con.length];
+}
+export const ocultasDe = (s) => (s?.ocultas?.indice === s?.indice ? s.ocultas.lista : []);
+export const puedeComodin = (s, q) => q.tipo === 'test' && !s.respuesta && (ctx.estado.comodines || 0) > 0 && !ocultasDe(s).length;
+```
+
+El comodín quita dos opciones incorrectas de la pregunta actual.
+
+```js
+export function usarComodin(azar = Math.random) {
+  const s = ctx.sesion;
+  const q = s?.cola[s.indice]?.q;
+  if (!q || !puedeComodin(s, q)) return false;
+  const malas = q.opciones.map((_, i) => i).filter((i) => i !== q.correcta);
+  for (let i = malas.length - 1; i > 0; i--) { const j = Math.floor(azar() * (i + 1)); [malas[i], malas[j]] = [malas[j], malas[i]]; }
+  s.ocultas = { indice: s.indice, lista: malas.slice(0, 2) };
+  ctx.estado.comodines--;
+  guardar();
+  return true;
+}
+```
+
+La gata salta de un tema al siguiente y el camino se pinta hasta ella.
+
+```js
+let anterior = null;
+```
+
+```js
+export function animarGata() {
+  const gata = typeof document === 'undefined' ? null : document.getElementById('gata-mapa');
+  if (!gata) return;
+  const paso = Number(gata.dataset.paso);
+  const r = gata.getBoundingClientRect();
+  const ahora = { paso, x: r.left + scrollX, y: r.top + scrollY };
+  if (anterior && anterior.paso < paso && !movimientoReducido() && gata.animate) {
+    const dx = anterior.x - ahora.x;
+    const dy = anterior.y - ahora.y;
+    gata.animate([
+      { transform: `translate(${dx}px, ${dy}px)` },
+      { transform: `translate(${dx * 0.5}px, ${dy * 0.5 - 50}px) scale(0.95, 1.08)`, offset: 0.5 },
+      { transform: 'translate(0, 4px) scale(1.12, 0.88)', offset: 0.85 },
+      { transform: 'translate(0, 0)' },
+    ], { duration: 900, easing: 'ease-in-out' });
+    const linea = document.getElementById('linea-hecha');
+    const fin = Number(linea?.getAttribute('stroke-dashoffset'));
+    const tramo = Number(linea?.dataset.segmento);
+    if (linea?.animate && tramo) linea.animate([{ strokeDashoffset: fin + tramo }, { strokeDashoffset: fin }], { duration: 700, easing: 'ease-out' });
+  }
+  anterior = ahora;
+}
+```
+
+#### `js/ventanilla.js`
+
+```js
+import { CONFIG } from './config.js';
+import { ctx, diaDeHoy, guardar } from './estado.js';
+import { CASOS } from './textos-ventanilla.js';
+export const DECISIONES = ['admitir', 'subsanar', 'inadmitir'];
+export const CASOS_POR_TURNO = 6;
+```
+
+```js
+function barajar(lista, azar) {
+  const copia = [...lista];
+  for (let i = copia.length - 1; i > 0; i--) {
+    const j = Math.floor(azar() * (i + 1));
+    [copia[i], copia[j]] = [copia[j], copia[i]];
+  }
+  return copia;
+}
+```
+
+```js
+export function crearTurno(azar = Math.random) {
+  ctx.vent = { cola: barajar(CASOS, azar).slice(0, CASOS_POR_TURNO), indice: 0, respuesta: null, aciertos: 0, fallos: [], xp: 0, terminado: false };
+  return ctx.vent;
+}
+export const casoActual = () => ctx.vent?.cola[ctx.vent.indice];
+```
+
+```js
+export function decidir(decision) {
+  const v = ctx.vent;
+  if (!v || v.respuesta || v.terminado || !DECISIONES.includes(decision)) return null;
+  const caso = casoActual();
+  const bien = caso.decision === decision;
+  v.respuesta = { elegida: decision, bien };
+  const xp = bien ? CONFIG.xpAcierto : CONFIG.xpFallo;
+  const dia = diaDeHoy();
+  dia.preguntas++; dia.xp += xp; ctx.estado.xp += xp; v.xp += xp;
+  if (bien) v.aciertos++; else v.fallos.push(caso);
+  guardar();
+  return bien;
+}
+```
+
+```js
+export function siguienteCaso() {
+  const v = ctx.vent;
+  if (!v?.respuesta) return;
+  v.indice++;
+  v.respuesta = null;
+  if (v.indice >= v.cola.length) v.terminado = true;
+}
+```
+
 #### `js/lectura.js`
 
 ```js
@@ -4347,6 +4680,9 @@ export const ICONO = {
   lapiz: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg>',
   reloj: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>',
   grafica: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+  cofre: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 5 0 0 1 16 0v9H4z"/><path d="M4 12h16M11 11h2v3h-2z"/></svg>',
+  sello: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v5l-1 3h4v4H6v-4h4l-1-3z"/><path d="M5 20h14"/></svg>',
+  bandera: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>',
   rayo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg>',
 };
 ```
@@ -4394,6 +4730,7 @@ import { supuestos } from './supuestos.js';
 import { progreso } from './progreso.js';
 import { simulacro } from './simulacro.js';
 import { temas } from './temas.js';
+import { ventanilla } from './ventanilla.js';
 ```
 
 El registro de pantallas. Cada una es una función que devuelve HTML a partir de ctx. Para añadir una pantalla nueva: crea su archivo en esta carpeta, impórtala aquí y añádela a la lista. render() la encontrará sola.
@@ -4412,6 +4749,7 @@ export const pantallas = {
   temas,
   simulacro,
   progreso,
+  ventanilla,
 };
 ```
 
@@ -4457,6 +4795,7 @@ import { ctx, diaDeHoy } from '../estado.js';
 import { ICONO, fidget } from '../dibujos.js';
 import { calcularRacha, esDiaDificil, metaHoy } from '../racha.js';
 import { planSemana } from '../plan.js';
+import { mapa } from './mapa.js';
 import { aprendido, leccionActual, leccionesDe, leccionesHechas, pendientesDeRepaso, preguntasConError, unidadActiva } from '../temas.js';
 import { T } from '../textos.js';
 import { esc } from '../utilidades.js';
@@ -4464,27 +4803,7 @@ import { botonAccion, espacioFinal, nav } from './componentes.js';
 import { cuerpoSubir } from './subir.js';
 ```
 
-INICIO: tu progreso, el camino de lecciones y los atajos. En ordenador se ve en dos columnas (lo decide el CSS con las tres &lt;section>). Desplazamientos para que el camino haga zigzag: un camino recto cansa la vista y el zigzag invita a "avanzar".
-
-```js
-const ZIGZAG = [-90, -10, 90, 10, -60, 60];
-```
-
-```js
-function nodo(grupo, i, hechas, actual) {
-  const estilo = `style="margin-left:${ZIGZAG[i % ZIGZAG.length]}px"`;
-  if (hechas.includes(i)) {
-    return `<button class="nodo nodo-hecho" ${estilo} data-accion="leccion" data-valor="${i}" aria-label="${T.inicio.leccionHecha(i + 1)}">${ICONO.check}</button>`;
-  }
-  if (i === actual) {
-    const minutos = Math.max(2, Math.round(grupo.length * 0.4));
-    return `<div class="nodo-actual-envoltorio" ${estilo}>
-      <button class="nodo nodo-actual" data-accion="leccion" data-valor="${i}" aria-label="${T.inicio.empezarLeccion(i + 1)}">${ICONO.play}</button>
-      <span class="etiqueta-empezar">${T.inicio.empezar(minutos)}</span></div>`;
-  }
-  return `<div class="nodo nodo-bloqueado" ${estilo} role="img" aria-label="${T.inicio.leccionBloqueada(i + 1)}">${ICONO.candado}</div>`;
-}
-```
+INICIO: tu progreso, el mapa del temario (en mapa.js) y los atajos. En ordenador se ve en dos columnas (lo decide el CSS con las tres &lt;section>).
 
 ```js
 function tarjetaPlan() {
@@ -4541,17 +4860,16 @@ export function inicio() {
         <div class="dominio">${aprendido(unidad)}%<br><span style="font-weight:600">${T.inicio.aprendido}</span></div>
       </div>
       ${tarjetaPlan()}
-      ${unidades.length > 1 ? `<button class="boton boton-secundario boton-pequeno" data-accion="ir" data-valor="temas">${T.temas.abrir}</button>` : ''}
     </section>
 
     <section class="zona-camino" aria-label="${T.inicio.zonaCamino}">
-      <div class="camino">${lecciones.map((g, i) => nodo(g, i, hechas, actual)).join('')}
-        ${actual === -1 ? `<p class="nota" style="text-align:center">${T.inicio.temaCompletado}</p>` : ''}
-      </div>
+      ${mapa()}
+      <button class="boton boton-secundario boton-pequeno" data-accion="ir" data-valor="temas">${T.mapa.verTodo}</button>
     </section>
 
     <section class="zona-acciones" aria-label="${T.inicio.zonaAtajos}">
       ${botonAccion('una', 'accion-una', 'rayo', T.inicio.una, T.inicio.unaSub)}
+      ${botonAccion('abrir-ventanilla', 'accion-ventanilla', 'sello', T.ventanilla.accion, T.ventanilla.accionSub)}
       ${ctx.supuestos.length ? botonAccion('prueba-escrita', 'accion-escrita', 'lapiz', T.supuestos.accion, T.supuestos.accionSub) : ''}
       ${botonAccion('abrir-simulacro', 'accion-simulacro', 'reloj', T.simulacro.accion, T.simulacro.accionSub)}
       ${botonAccion('abrir-progreso', 'accion-progreso', 'grafica', T.progreso.accion, T.progreso.accionSub)}
@@ -4560,6 +4878,74 @@ export function inicio() {
     </section>
     ${espacioFinal}
   </div>${nav('inicio')}`;
+}
+```
+
+#### `js/pantallas/mapa.js`
+
+```js
+import { ctx } from '../estado.js';
+import { ICONO, fidget, icono } from '../dibujos.js';
+import { datoDelDia, faltanParaCofre } from '../juego.js';
+import { DOMINADO } from '../plan.js';
+import { aprendido, leccionActual, leccionesDe, leccionesHechas, unidadActiva } from '../temas.js';
+import { T } from '../textos.js';
+import { esc } from '../utilidades.js';
+const ZIG = [0, 70, 0, -70];
+const ANCHO = 280;
+const ALTO = 150;
+const punto = (i) => ({ x: ANCHO / 2 + ZIG[i % ZIG.length], y: i * ALTO + 44 });
+```
+
+```js
+function parada(u, i, esActual) {
+  const { x, y } = punto(i);
+  const estilo = `style="left:${x}px;top:${y}px"`;
+  const nombre = `<span class="parada-nombre">${esc(u.meta.nombre)}</span>`;
+  if (esActual) {
+    const lecciones = leccionesDe(u);
+    const hechas = leccionesHechas(u);
+    const actual = leccionActual(u);
+    const siguiente = actual === -1 ? 0 : actual;
+    const minutos = Math.max(2, Math.round((lecciones[siguiente]?.length || 10) * 0.4));
+    const pips = lecciones.length > 1 ? `<span class="pips" aria-hidden="true">${lecciones.map((_, k) => `<span class="pip${hechas.includes(k) ? ' pip-hecho' : ''}"></span>`).join('')}</span>` : '';
+    return `<div class="parada parada-actual" ${estilo}>
+      <button class="nodo nodo-actual" data-accion="leccion" data-valor="${siguiente}" aria-label="${esc(T.mapa.empezar(u.meta.nombre, siguiente + 1, lecciones.length))}">${ICONO.play}</button>
+      <span class="etiqueta-empezar">${T.inicio.empezar(minutos)}</span>${pips}${nombre}</div>`;
+  }
+  const dominado = aprendido(u) >= DOMINADO;
+  const terminado = leccionActual(u) === -1;
+  const clase = dominado ? 'parada-dominada' : terminado ? 'nodo-hecho' : 'parada-pendiente';
+  const contenido = dominado ? icono('bandera', 26) : terminado ? ICONO.check : `<span>${u.meta.tema || i + 1}</span>`;
+  const estado = dominado ? T.mapa.dominado : terminado ? T.mapa.terminado : T.mapa.pendiente;
+  return `<div class="parada" ${estilo}><button class="nodo ${clase}" data-accion="elegir-unidad" data-valor="${esc(u.id)}" aria-label="${esc(`${u.meta.nombre}: ${estado}`)}">${contenido}</button>${nombre}</div>`;
+}
+```
+
+```js
+export function mapa() {
+  const todas = ctx.unidades;
+  const activa = unidadActiva();
+  const indice = Math.max(0, todas.indexOf(activa));
+  const desde = Math.max(0, indice - 1);
+  const ventana = todas.slice(desde, desde + 5);
+  const actualEnVentana = indice - desde;
+  const puntos = ventana.map((_, i) => punto(i));
+  const linea = puntos.map((p) => `${p.x},${p.y + 32}`).join(' ');
+  const largo = puntos.slice(1).reduce((s, p, i) => s + Math.hypot(p.x - puntos[i].x, p.y - puntos[i].y), 0);
+  const hecho = puntos.slice(1, actualEnVentana + 1).reduce((s, p, i) => s + Math.hypot(p.x - puntos[i].x, p.y - puntos[i].y), 0);
+  const gata = punto(actualEnVentana);
+  const dato = ctx.vista.dato ? datoDelDia() : null;
+  return `<div class="mapa-cabecera"><span>${T.mapa.progreso(indice + 1, todas.length)}</span><span class="chip chip-cofre">${ICONO.cofre}${T.mapa.cofre(faltanParaCofre())}</span></div>
+    <div class="mapa" style="height:${ventana.length * ALTO + 20}px">
+      <svg class="mapa-linea" width="${ANCHO}" height="${ventana.length * ALTO + 20}" aria-hidden="true">
+        <polyline points="${linea}" class="linea-pendiente"/>
+        <polyline id="linea-hecha" points="${linea}" class="linea-hecha" stroke-dasharray="${largo}" stroke-dashoffset="${largo - hecho}" data-segmento="${actualEnVentana ? Math.hypot(puntos[actualEnVentana].x - puntos[actualEnVentana - 1].x, puntos[actualEnVentana].y - puntos[actualEnVentana - 1].y) : 0}"/>
+      </svg>
+      ${ventana.map((u, i) => parada(u, i, i === actualEnVentana)).join('')}
+      <button class="gata-mapa${dato ? ' gata-contenta' : ''}" id="gata-mapa" data-clave="mapa" data-paso="${indice}" style="left:${gata.x + (ZIG[actualEnVentana % ZIG.length] > 0 ? -122 : 50)}px;top:${gata.y - 6}px" data-accion="tocar-gata" aria-label="${T.mapa.tocar}" aria-expanded="${Boolean(dato)}">${fidget(76, dato ? 'feliz' : 'normal')}</button>
+      ${dato ? `<div class="bocadillo" role="status" style="top:${gata.y + 76}px"><strong>${T.mapa.datoTitulo}</strong> ${esc(dato.texto)}<span class="nota-pequena">${esc(dato.tema)}</span></div>` : ''}
+    </div>`;
 }
 ```
 
@@ -4572,13 +4958,16 @@ import { LETRAS } from '../importar.js';
 import { T } from '../textos.js';
 import { azar, esc } from '../utilidades.js';
 import { CONFIG } from '../config.js';
+import { ocultasDe, puedeComodin } from '../juego.js';
 ```
 
 LECCIÓN: una pregunta cada vez, a pantalla completa, sin distracciones. Tres momentos: sin responder → respondida (panel con explicación) → siguiente.
 
 ```js
 function opciones(q, s) {
+  const ocultas = ocultasDe(s);
   return `<div class="opciones">${q.opciones.map((op, i) => {
+    if (!s.respuesta && ocultas.includes(i)) return '';
     let clase = 'opcion';
     let marca = '';
     // El resultado no se indica solo con color: lleva icono y un texto para lectores de pantalla
@@ -4626,7 +5015,7 @@ export function leccion() {
   const conTiempo = ctx.estado.ajustes.temporizador;
 
   const cuerpo = q.tipo === 'test'
-    ? opciones(q, s)
+    ? opciones(q, s) + (puedeComodin(s, q) ? `<button class="boton boton-secundario boton-pequeno boton-comodin" data-accion="comodin">${T.juego.usarComodin(ctx.estado.comodines)}</button>` : '')
     : (s.revelada || s.respuesta ? `<div class="respuesta-tarjeta">${esc(q.respuesta)}</div>` : '');
   const panel = s.respuesta ? panelResultado(q, s.respuesta.correcta) : (q.tipo === 'test' ? '' : panelTarjeta(s));
 
@@ -4665,6 +5054,15 @@ const estadistica = (fondo, texto, etiqueta, valor) =>
 ```
 
 ```js
+function frase(r) {
+  const f = T.fin.frases;
+  const pct = r.total ? r.aciertos / r.total : 1;
+  const grupo = ctx.vista.tema ? f.tema : pct === 1 ? f.perfecta : pct >= 0.7 ? f.bien : f.flojo;
+  return grupo[(r.aciertos + r.total) % grupo.length];
+}
+```
+
+```js
 export function fin() {
   const r = ctx.vista.resumen;
   const racha = calcularRacha();
@@ -4673,8 +5071,9 @@ export function fin() {
   const titulo = r.tipo === 'una' ? T.fin.una : r.tipo === 'leccion' ? T.fin.leccion : T.fin.ronda;
   const faltanPreguntas = Math.max(0, minimoDe(fecha()) - (dia.preguntas || 0));
   return `<div class="pantalla celebracion">
-    <div class="fidget-salta">${fidget(170, 'feliz')}</div>
+    <div class="fin-gata"><div class="fidget-salta">${fidget(150, 'feliz')}</div><p class="bocadillo-fin" role="status">${frase(r)}</p></div>
     <h1>${titulo}</h1>
+    ${ctx.vista.cofre ? `<div class="cofre-premio" role="status"><span class="cofre-grande">${icono('cofre', 48)}</span><strong>${T.juego.cofreTitulo}</strong><span>${T.juego.cofreTexto}</span></div>` : ''}
     ${ctx.vista.hito ? `<div class="hito" role="status"><span class="hito-numero">${icono('llama', 28)}${ctx.vista.hito}</span><strong>${T.hito.titulo(ctx.vista.hito)}</strong><span>${T.hito.texto(ctx.vista.hito)}</span></div>` : ''}
     <p>${dia.xp >= meta ? T.fin.metaCumplida : T.fin.faltaMeta(meta - dia.xp)}</p>
     <div class="estadisticas">
@@ -5437,11 +5836,73 @@ export const progreso = () => `<div class="pantalla">${cabecera(P.titulo)}
 </div>${nav('inicio')}`;
 ```
 
+#### `js/pantallas/ventanilla.js`
+
+```js
+import { ctx } from '../estado.js';
+import { fidget, icono } from '../dibujos.js';
+import { T } from '../textos.js';
+import { esc } from '../utilidades.js';
+import { DECISIONES, casoActual } from '../ventanilla.js';
+import { cabecera, espacioFinal } from './componentes.js';
+const t = () => T.ventanilla;
+```
+
+```js
+function intro() {
+  return `<div class="pantalla">${cabecera(t().titulo)}
+    <div class="ventanilla-intro">${fidget(110)}<p>${t().intro}</p></div>
+    <button class="boton" data-accion="vent-empezar">${t().empezar}</button>${espacioFinal}</div>`;
+}
+```
+
+```js
+function final(v) {
+  const fallos = v.fallos.map((c) => `<li><strong>${esc(c.tramite)}</strong>: ${esc(t().decisiones[c.decision])}. ${esc(c.porque)} <span class="nota-pequena">${esc(c.norma)}</span></li>`).join('');
+  return `<div class="pantalla">${cabecera(t().finTitulo)}
+    <div class="ventanilla-intro">${fidget(110, 'feliz')}<p class="dato">${t().finAciertos(v.aciertos, v.cola.length)}</p></div>
+    ${v.fallos.length ? `<h2>${t().finRepasa}</h2><ul class="lista-fallos">${fallos}</ul>` : `<p>${t().finTodo}</p>`}
+    <button class="boton" data-accion="vent-empezar">${t().otroTurno}</button>
+    <button class="boton boton-secundario" data-accion="ir" data-valor="inicio">${t().volver}</button>${espacioFinal}</div>`;
+}
+```
+
+```js
+function boton(d, v, caso) {
+  let clase = 'opcion';
+  if (v.respuesta && d === caso.decision) clase += ' opcion-correcta';
+  else if (v.respuesta && d === v.respuesta.elegida) clase += ' opcion-fallada';
+  return `<button class="${clase}" data-accion="vent-decidir" data-valor="${d}" ${v.respuesta ? 'disabled' : ''}>${t().decisiones[d]}${v.respuesta && d === caso.decision ? icono('check', 22) : ''}</button>`;
+}
+```
+
+```js
+export function ventanilla() {
+  const v = ctx.vent;
+  if (!v) return intro();
+  if (v.terminado) return final(v);
+  const caso = casoActual();
+  const r = v.respuesta;
+  const ultimo = v.indice === v.cola.length - 1;
+  return `<div class="pantalla">${cabecera(t().titulo)}
+    <p class="nota">${t().contador(v.indice + 1, v.cola.length)}</p>
+    <article class="ficha-solicitud"><h2>${esc(caso.tramite)}</h2><ul>${caso.datos.map((d) => `<li>${esc(d)}</li>`).join('')}</ul></article>
+    <p class="pregunta-ventanilla"><strong>${t().pregunta}</strong></p>
+    <div class="opciones">${DECISIONES.map((d) => boton(d, v, caso)).join('')}</div>
+    ${r ? `<div class="panel ${r.bien ? 'panel-bien' : 'panel-mal'}"><h2>${r.bien ? t().bien : t().mal}</h2>
+      ${r.bien ? '' : `<p>${t().loCorrecto(t().decisiones[caso.decision])}</p>`}
+      <p>${esc(caso.porque)}</p><p class="nota-pequena"><b>${t().norma}</b> ${esc(caso.norma)}</p>
+      <button class="boton" data-accion="vent-siguiente">${ultimo ? t().verResultado : t().siguiente}</button></div>` : ''}
+    ${espacioFinal}</div>`;
+}
+```
+
 ### Conexión
 
 #### `js/navegacion.js`
 
 ```js
+import { animarGata } from './juego.js';
 import { enfocarDespues, moverFoco, movimientoReducido } from './accesibilidad.js';
 import { ctx } from './estado.js';
 import { pantallas } from './pantallas/index.js';
@@ -5463,6 +5924,7 @@ export function render() {
   app.innerHTML = pantallas[ctx.vista.pantalla]();
   if (CON_TEMPORIZADOR.includes(ctx.vista.pantalla)) { actualizarAnillo(); mostrarPanel(app); }
   moverFoco(app);
+  animarGata();
 }
 ```
 
@@ -5506,6 +5968,8 @@ import { ctx, diaDeHoy, guardar, restaurar } from './estado.js';
 import { LETRAS, procesar } from './importar.js';
 import { textoPregunta } from './lectura.js';
 import { marcarHito, recordatorioICS } from './plan.js';
+import { avanzarTema, contarLeccion, usarComodin } from './juego.js';
+import { leccionesHechas, unidadActiva } from './temas.js';
 import { ir, render } from './navegacion.js';
 import { avanzar, crearSesion, preguntaActual, registrar, siguienteRecomendada } from './sesion.js';
 import { anadirUnidad, importarArchivos } from './subir-varios.js';
@@ -5558,9 +6022,14 @@ export const acciones = {
   leer: () => { callar(); hablar(textoPregunta(preguntaActual())); },
 
   responder: (valor) => responder(Number(valor) === preguntaActual().correcta, Number(valor)),
+  'tocar-gata': () => { ctx.vista.dato = !ctx.vista.dato; render(); },
+  comodin: () => { if (usarComodin()) { enfocarDespues('.opciones button'); render(); anunciar(T.juego.anuncioComodin); } },
   revelar: () => { ctx.sesion.revelada = true; enfocarDespues('.respuesta-tarjeta'); render(); },
   autoevaluar: (valor) => responder(valor === '1'),
   siguiente: () => {
+    const s = ctx.sesion;
+    const unidad = unidadActiva();
+    const nueva = s.tipo === 'leccion' && s.indice === s.cola.length - 1 && !leccionesHechas(unidadActiva()).includes(s.leccion);
     const resumen = avanzar();
     if (!resumen) {
       window.scrollTo(0, 0);
@@ -5570,7 +6039,9 @@ export const acciones = {
       return;
     }
     pararTemporizador();
-    ir('fin', { resumen, hito: marcarHito() });
+    const cofre = nueva && contarLeccion();
+    const tema = resumen.tipo === 'leccion' && avanzarTema(unidad);
+    ir('fin', { resumen, hito: marcarHito(), cofre, tema });
   },
 
   'crear-unidad': () => {
@@ -5831,6 +6302,7 @@ import { ir, render } from './navegacion.js';
 import { corregir, crearSimulacro, irA, marcar } from './simulacro.js';
 import { iniciarTemporizador, pararTemporizador } from './temporizador.js';
 import { T } from './textos.js';
+import { crearTurno, decidir, siguienteCaso } from './ventanilla.js';
 ```
 
 Botones de la lista de temas, el simulacro y el progreso.
@@ -5847,6 +6319,10 @@ function empezarSimulacro(tipo) {
 
 ```js
 export const accionesEstudio = {
+  'abrir-ventanilla': () => { ctx.vent = null; ir('ventanilla'); },
+  'vent-empezar': () => { crearTurno(); ir('ventanilla', {}, { enfocar: false }); enfocarDespues('.ficha-solicitud h2'); render(); },
+  'vent-decidir': (valor) => { const bien = decidir(valor); enfocarDespues('.panel h2'); render(); anunciar(T.ventanilla.anuncio(bien)); },
+  'vent-siguiente': () => { siguienteCaso(); window.scrollTo(0, 0); enfocarDespues(ctx.vent.terminado ? 'h1' : '.ficha-solicitud h2'); render(); },
   'elegir-unidad': (valor) => { ctx.estado.unidadActiva = valor; guardar(); ir('inicio'); },
 
   'abrir-progreso': () => ir('progreso'),
@@ -6385,6 +6861,7 @@ Lo genera `npm run preparar`. No lo edites a mano.
   "js/estado.js",
   "js/importar-supuestos.js",
   "js/importar.js",
+  "js/juego.js",
   "js/lectura.js",
   "js/navegacion.js",
   "js/organizacion.js",
@@ -6397,12 +6874,14 @@ Lo genera `npm run preparar`. No lo edites a mano.
   "js/pantallas/index.js",
   "js/pantallas/inicio.js",
   "js/pantallas/leccion.js",
+  "js/pantallas/mapa.js",
   "js/pantallas/progreso.js",
   "js/pantallas/simulacro-resultado.js",
   "js/pantallas/simulacro.js",
   "js/pantallas/subir.js",
   "js/pantallas/supuestos.js",
   "js/pantallas/temas.js",
+  "js/pantallas/ventanilla.js",
   "js/plan.js",
   "js/progreso.js",
   "js/racha.js",
@@ -6415,8 +6894,10 @@ Lo genera `npm run preparar`. No lo edites a mano.
   "js/temporizador.js",
   "js/textos-estudio.js",
   "js/textos-supuestos.js",
+  "js/textos-ventanilla.js",
   "js/textos.js",
   "js/utilidades.js",
+  "js/ventanilla.js",
   "js/voz.js",
   "manifest.json",
   "preguntas/indice.json",
