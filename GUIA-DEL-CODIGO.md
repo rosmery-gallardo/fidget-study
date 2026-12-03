@@ -236,7 +236,7 @@ Los temas (claro, oscuro, alto contraste) son **solo variables de CSS**: `accesi
 
 | Archivo | Qué comprueba | Cuántas | Necesita |
 |---|---|---|---|
-| `tests/unitarios.test.js` | La lógica: racha, día difícil, importar, XP, errores, repaso espaciado, copias de seguridad y cada archivo de preguntas incluido | 71 | Solo Node.js |
+| `tests/unitarios.test.js` | La lógica: racha, día difícil, importar, XP, errores, repaso espaciado, copias de seguridad y cada archivo de preguntas incluido | 87 | Solo Node.js |
 | `tests/seguridad.test.js` | Privacidad, XSS y datos sensibles en el repositorio | 22 | Solo Node.js |
 | `tests/lenguaje.test.js` | El vocabulario de LINEAMIENTOS.md y que no haya frases fuera de `textos.js` | 8 | Solo Node.js |
 | `tests/supuestos.test.js` | La prueba escrita: formato del archivo, los 4 niveles, desbloqueo, repaso de lo que faltó, intercalado y pantallas | 14 | Solo Node.js |
@@ -6131,6 +6131,22 @@ La lista de temas incluidos en la app. Para añadir uno, sube su archivo a `preg
     "iii-13-calidad-del-software.json",
     "iii-14-accesibilidad-diseno-universal-y-usabili.json",
     "iii-15-mineria-de-datos-big-data-y-nosql.json",
+    "ii-01-tecnologias-actuales-de-ordenadores-y-co.json",
+    "ii-02-sistemas-operativos-tambien-para-disposi.json",
+    "ii-03-lenguajes-y-paradigmas-de-programacion.json",
+    "ii-04-inteligencia-de-negocio-almacenes-de-dat.json",
+    "ii-05-bases-de-datos-relacionales-ansi-sparc-y.json",
+    "ii-06-arquitecturas-cliente-servidor-multicapa.json",
+    "ii-07-contenedores-y-microservicios.json",
+    "ii-08-modelos-tcp-ip-y-osi-direccionamiento-y.json",
+    "ii-09-lenguajes-de-marcas-y-de-script-sgml-htm.json",
+    "ii-10-analisis-y-gestion-de-riesgos-de-los-sis.json",
+    "ii-11-auditoria-informatica-del-ens-de-protecc.json",
+    "ii-12-atencion-a-usuarios-centros-de-contacto.json",
+    "ii-13-seguridad-fisica-y-logica-ciberseguridad.json",
+    "ii-14-software-libre-y-propietario-licencias-y.json",
+    "ii-15-planificacion-de-proyectos-alternativas.json",
+    "ii-16-gestion-documental-y-de-contenidos-sindi.json",
     "ii-17-fundamentos-de-inteligencia-artificial-t.json",
     "supuestos.json"
   ]
