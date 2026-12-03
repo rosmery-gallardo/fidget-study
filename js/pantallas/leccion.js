@@ -4,9 +4,12 @@ import { LETRAS } from '../importar.js';
 import { T } from '../textos.js';
 import { azar, esc } from '../utilidades.js';
 import { CONFIG } from '../config.js';
+import { ocultasDe, puedeComodin } from '../juego.js';
 
 function opciones(q, s) {
+  const ocultas = ocultasDe(s);
   return `<div class="opciones">${q.opciones.map((op, i) => {
+    if (!s.respuesta && ocultas.includes(i)) return '';
     let clase = 'opcion';
     let marca = '';
     if (s.respuesta && i === q.correcta) { clase += ' opcion-correcta'; marca = `<span class="oculto-visual">${T.leccion.correctaOculto}</span>${icono('check', 22)}`; }
@@ -47,7 +50,7 @@ export function leccion() {
   const conTiempo = ctx.estado.ajustes.temporizador;
 
   const cuerpo = q.tipo === 'test'
-    ? opciones(q, s)
+    ? opciones(q, s) + (puedeComodin(s, q) ? `<button class="boton boton-secundario boton-pequeno boton-comodin" data-accion="comodin">${T.juego.usarComodin(ctx.estado.comodines)}</button>` : '')
     : (s.revelada || s.respuesta ? `<div class="respuesta-tarjeta">${esc(q.respuesta)}</div>` : '');
   const panel = s.respuesta ? panelResultado(q, s.respuesta.correcta) : (q.tipo === 'test' ? '' : panelTarjeta(s));
 

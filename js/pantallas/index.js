@@ -11,6 +11,7 @@ import { supuestos } from './supuestos.js';
 import { progreso } from './progreso.js';
 import { simulacro } from './simulacro.js';
 import { temas } from './temas.js';
+import { ventanilla } from './ventanilla.js';
 
 export const pantallas = {
   cargando: () => `<div class="pantalla celebracion">${fidget(120, 'dormida')}<p>${T.cargando}</p></div>`,
@@ -25,4 +26,5 @@ export const pantallas = {
   temas,
   simulacro,
   progreso,
+  ventanilla,
 };
