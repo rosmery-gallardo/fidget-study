@@ -236,7 +236,7 @@ Los temas (claro, oscuro, alto contraste) son **solo variables de CSS**: `accesi
 
 | Archivo | Qué comprueba | Cuántas | Necesita |
 |---|---|---|---|
-| `tests/unitarios.test.js` | La lógica: racha, día difícil, importar, XP, errores, repaso espaciado, copias de seguridad y cada archivo de preguntas incluido | 60 | Solo Node.js |
+| `tests/unitarios.test.js` | La lógica: racha, día difícil, importar, XP, errores, repaso espaciado, copias de seguridad y cada archivo de preguntas incluido | 71 | Solo Node.js |
 | `tests/seguridad.test.js` | Privacidad, XSS y datos sensibles en el repositorio | 22 | Solo Node.js |
 | `tests/lenguaje.test.js` | El vocabulario de LINEAMIENTOS.md y que no haya frases fuera de `textos.js` | 8 | Solo Node.js |
 | `tests/supuestos.test.js` | La prueba escrita: formato del archivo, los 4 niveles, desbloqueo, repaso de lo que faltó, intercalado y pantallas | 14 | Solo Node.js |
@@ -391,6 +391,12 @@ describe('Racha, protector y día difícil', () => {
     assert.equal(r.hoyCumplido, false);
   });
   test('un día suelto sin estudiar lo salva el protector', () => assert.equal(conDias([0, 2, 3]).dias, 3));
+  test('por la mañana también cuenta el primer día del historial', () => {
+    reiniciar();
+    const manana = new Date(2027, 0, 10, 8, 0);
+    [0, 1, 2].forEach((n) => { ctx.estado.dias[fecha(new Date(2027, 0, 10 - n, 20))] = { preguntas: 10, xp: 0 }; });
+    assert.equal(calcularRacha(manana).dias, 3);
+  });
   test('sin estudiar desde hace días: racha a cero', () => assert.equal(conDias([10]).dias, 0));
   test('con menos del mínimo de preguntas el día no cuenta', () => assert.equal(conDias([0], 9).dias, 0));
   test('en un día difícil la meta baja y bastan 5 preguntas', () => {
@@ -1067,10 +1073,10 @@ const examen = (anio, turno) => JSON.stringify({
 
 ```js
 describe('Temas ordenados por prioridad y por año', () => {
-  test('el temario va por bloques en orden de prioridad: I, IV, III', () => {
+  test('el temario va por bloques en orden de prioridad: I, IV, III, II', () => {
     reiniciar();
     const bloques = gruposDeTemas().filter((g) => g.tipo === 'bloque').map((g) => g.bloque);
-    assert.deepEqual(bloques, ['I', 'IV', 'III']);
+    assert.deepEqual(bloques, ['I', 'IV', 'III', 'II']);
     const iv = gruposDeTemas().find((g) => g.bloque === 'IV').unidades.map((u) => u.meta.tema);
     assert.deepEqual(iv, [...iv].sort((a, b) => a - b));
     assert.equal(ctx.unidades[0].meta.nombre, 'Constitución Española');
@@ -3186,12 +3192,12 @@ export function calcularRacha(hoy = new Date()) {
   const cumple = (f) => (dias[f]?.preguntas || 0) >= minimoDe(f);
   const fechas = Object.keys(dias).filter(cumple).sort();
   if (fechas.length === 0) return { dias: 0, protector: true, hoyCumplido: false };
-  const primero = new Date(fechas[0] + 'T12:00:00');
   const usados = new Set();
   const hoyCumplido = cumple(fecha(hoy));
   let d = hoyCumplido ? new Date(hoy) : new Date(hoy.getTime() - DIA_MS);
   let racha = 0;
-  while (d >= primero) {
+  // Comparamos fechas en texto (AAAA-MM-DD): así la hora del día no importa.
+  while (fecha(d) >= fechas[0]) {
     if (cumple(fecha(d))) racha++;
     else if (!usados.has(semana(d))) usados.add(semana(d));
     else break;
@@ -6085,6 +6091,15 @@ La lista de temas incluidos en la app. Para añadir uno, sube su archivo a `preg
 {
   "unidades": [
     "constitucion.json",
+    "i-02-cortes-generales-tribunal-constitucional.json",
+    "i-03-el-gobierno-composicion-nombramiento-ces.json",
+    "i-04-transparencia-acceso-a-la-informacion-y.json",
+    "i-05-igualdad-violencia-de-genero-lgtbi-disca.json",
+    "i-06-sociedad-de-la-informacion-identidad-y-f.json",
+    "i-07-proteccion-de-datos-derechos-digitales-y.json",
+    "i-08-procedimiento-administrativo-regimen-jur.json",
+    "i-09-acceso-electronico-ens-eni-y-reutilizaci.json",
+    "i-10-cooperacion-entre-administraciones-e-inf.json",
     "iv-01-administracion-del-sistema-operativo-y-s.json",
     "iv-02-administracion-de-sistemas-de-gestion-de.json",
     "iv-03-mantenimiento-de-equipos-e-incidencias.json",
@@ -6116,6 +6131,7 @@ La lista de temas incluidos en la app. Para añadir uno, sube su archivo a `preg
     "iii-13-calidad-del-software.json",
     "iii-14-accesibilidad-diseno-universal-y-usabili.json",
     "iii-15-mineria-de-datos-big-data-y-nosql.json",
+    "ii-17-fundamentos-de-inteligencia-artificial-t.json",
     "supuestos.json"
   ]
 }

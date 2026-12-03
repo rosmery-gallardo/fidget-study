@@ -94,8 +94,8 @@ Lo haces una sola vez. Son 4 partes y tardas unos 15 minutos.
 ### Tus temas 📚
 
 Pulsa **Ver todos los temas** en el inicio. Están ordenados para estudiar de arriba abajo:
-1. **Bloque I** (la ley): puntos seguros en el test y la base de cualquier supuesto.
-2. **Bloque IV** (sistemas y comunicaciones) y **Bloque III** (desarrollo): 10 preguntas por tema, con explicación y truco.
+1. **Bloque I** (la ley): puntos seguros en el test y la base de cualquier supuesto. Están los 10 temas de 2026.
+2. **Bloque IV** (sistemas y comunicaciones), **Bloque III** (desarrollo) y el tema nuevo **II.17** (Inteligencia Artificial): 10 preguntas por tema, con explicación y truco.
 3. **Exámenes oficiales**, del más reciente al más antiguo (si los has subido).
 
 ### Simulacro de examen ⏱️
