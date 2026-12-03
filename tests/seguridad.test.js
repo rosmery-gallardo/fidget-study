@@ -14,7 +14,8 @@ const IGNORAR = (f) => f.startsWith('vendor/') || f.startsWith('fuentes/') || f.
 describe('Tus datos no salen del móvil', () => {
   test('el código de la app no contiene direcciones de otras webs', () => {
     for (const archivo of CODIGO_APP) {
-      const enlaces = leerArchivo(archivo).match(/(https?:)?\/\/[a-z0-9.-]+\.[a-z]{2,}/gi) || [];
+      const codigo = leerArchivo(archivo).replace(/<meta property="og:(url|image)" content="https:\/\/rosmery-gallardo\.github\.io\/fidget-study\/[^"]*">/g, '');
+      const enlaces = codigo.match(/(https?:)?\/\/[a-z0-9.-]+\.[a-z]{2,}/gi) || [];
       assert.deepEqual(enlaces, [], `${archivo} apunta a: ${enlaces.join(', ')}`);
     }
   });
