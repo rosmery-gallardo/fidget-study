@@ -5,6 +5,8 @@ import { ctx, diaDeHoy, guardar, restaurar } from './estado.js';
 import { LETRAS, procesar } from './importar.js';
 import { textoPregunta } from './lectura.js';
 import { marcarHito, recordatorioICS } from './plan.js';
+import { avanzarTema, contarLeccion, usarComodin } from './juego.js';
+import { leccionesHechas, unidadActiva } from './temas.js';
 import { ir, render } from './navegacion.js';
 import { avanzar, crearSesion, preguntaActual, registrar, siguienteRecomendada } from './sesion.js';
 import { anadirUnidad, importarArchivos } from './subir-varios.js';
@@ -48,9 +50,14 @@ export const acciones = {
   leer: () => { callar(); hablar(textoPregunta(preguntaActual())); },
 
   responder: (valor) => responder(Number(valor) === preguntaActual().correcta, Number(valor)),
+  'tocar-gata': () => { ctx.vista.dato = !ctx.vista.dato; render(); },
+  comodin: () => { if (usarComodin()) { enfocarDespues('.opciones button'); render(); anunciar(T.juego.anuncioComodin); } },
   revelar: () => { ctx.sesion.revelada = true; enfocarDespues('.respuesta-tarjeta'); render(); },
   autoevaluar: (valor) => responder(valor === '1'),
   siguiente: () => {
+    const s = ctx.sesion;
+    const unidad = unidadActiva();
+    const nueva = s.tipo === 'leccion' && s.indice === s.cola.length - 1 && !leccionesHechas(unidadActiva()).includes(s.leccion);
     const resumen = avanzar();
     if (!resumen) {
       window.scrollTo(0, 0);
@@ -60,7 +67,9 @@ export const acciones = {
       return;
     }
     pararTemporizador();
-    ir('fin', { resumen, hito: marcarHito() });
+    const cofre = nueva && contarLeccion();
+    const tema = resumen.tipo === 'leccion' && avanzarTema(unidad);
+    ir('fin', { resumen, hito: marcarHito(), cofre, tema });
   },
 
   'crear-unidad': () => {

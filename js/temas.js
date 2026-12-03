@@ -14,7 +14,7 @@ export function leccionesDe(unidad) {
 }
 
 export function unidadActiva() {
-  return ctx.unidades.find((u) => u.id === ctx.estado.unidadActiva) || ctx.unidades[0];
+  return ctx.unidades.find((u) => u.id === ctx.estado.unidadActiva) || ctx.unidades.find((u) => leccionActual(u) !== -1) || ctx.unidades[0];
 }
 
 export const leccionesHechas = (unidad) => ctx.estado.hechas[unidad.id] || [];

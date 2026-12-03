@@ -1,6 +1,7 @@
 import { CONFIG } from './config.js';
 import { TE } from './textos-estudio.js';
 import { TS } from './textos-supuestos.js';
+import { TJ, TM, TV } from './textos-ventanilla.js';
 import { plural } from './utilidades.js';
 
 export const T = {
@@ -83,6 +84,12 @@ export const T = {
     terminar: 'Terminar por hoy',
     pararBien: 'Parar ahora también está bien',
     pararRacha: ': la racha ya cuenta',
+    frases: {
+      tema: ['¡Tema terminado! Salto al siguiente en el mapa.', '¡Otro tema al saco! Te espero en la siguiente parada.'],
+      perfecta: ['¡Todas bien! Esto ya es tuyo.', 'Ni un fallo. Así se construye una oposición.'],
+      bien: ['¡Muy bien! Las que fallaste volverán para repasarlas.', 'Buen ritmo. Lo que falta, lo repasamos en otra vuelta.'],
+      flojo: ['Los fallos también enseñan: volverán y te saldrán mejor.', 'Hoy has entrenado lo que más cuesta. Eso es avanzar.'],
+    },
   },
 
   subir: {
@@ -140,6 +147,9 @@ export const T = {
   },
 
   supuestos: TS,
+  ventanilla: TV,
+  juego: TJ,
+  mapa: TM,
   ...TE,
 
   escuchar: {

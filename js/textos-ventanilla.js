@@ -1,0 +1,72 @@
+import { plural } from './utilidades.js';
+
+export const TV = {
+  titulo: 'Ventanilla',
+  accion: 'Ventanilla (Bloque I)',
+  accionSub: 'Decide qué haces con cada solicitud',
+  intro: 'Hoy atiendes el registro. Llegan solicitudes una a una: decide si la admites, si pides que la subsanen o si la inadmites. Después verás el porqué y el artículo.',
+  empezar: 'Abrir la ventanilla',
+  contador: (n, total) => `Solicitud ${n} de ${total}`,
+  pregunta: '¿Qué haces con esta solicitud?',
+  decisiones: { admitir: 'Admitir', subsanar: 'Pedir que la subsane', inadmitir: 'Inadmitir' },
+  bien: '¡Bien resuelto!',
+  mal: 'Esta no era la decisión',
+  loCorrecto: (d) => `Lo correcto: ${d}.`,
+  norma: 'Dónde lo dice:',
+  siguiente: 'Siguiente solicitud',
+  verResultado: 'Cerrar la ventanilla',
+  finTitulo: 'Turno terminado',
+  finAciertos: (a, t) => `Has resuelto bien ${a} de ${plural(t, 'solicitud', 'solicitudes')}.`,
+  finTodo: 'Ni un error. El registro funciona gracias a ti.',
+  finRepasa: 'Repasa estas:',
+  otroTurno: 'Otro turno',
+  volver: 'Volver al inicio',
+  anuncio: (bien) => (bien ? 'Correcto.' : 'Incorrecto.'),
+};
+
+export const TM = {
+  progreso: (n, total) => `Tema ${n} de ${total}`,
+  cofre: (n) => (n === 1 ? 'Cofre en 1 lección' : `Cofre en ${n} lecciones`),
+  empezar: (tema, n, total) => (total > 1 ? `Empezar ${tema}, lección ${n} de ${total}` : `Empezar ${tema}`),
+  dominado: 'dominado',
+  terminado: 'terminado, aún sin dominar',
+  pendiente: 'por empezar',
+  tocar: 'Toca a Fidget: dato del día',
+  datoTitulo: 'Dato del día:',
+  sinDato: 'Sube un tema con trucos y aquí verás uno cada día.',
+  verTodo: 'Ver todos los temas',
+};
+
+export const TJ = {
+  cofreTitulo: '¡Cofre abierto!',
+  cofreTexto: 'Has ganado un comodín 50/50. Úsalo en una pregunta difícil y quitará dos opciones incorrectas.',
+  usarComodin: (n) => `Usar comodín 50/50 (te quedan ${n})`,
+  anuncioComodin: 'Comodín usado: quedan dos opciones.',
+};
+
+export const CASOS = [
+  { id: 'v01', tramite: 'Solicitud de subvención', datos: ['La presenta una sociedad limitada.', 'Llega en papel, en la oficina de registro.'],
+    decision: 'subsanar', porque: 'Las personas jurídicas están obligadas a relacionarse por medios electrónicos. Se les requiere que la presenten por vía electrónica, y cuenta como fecha la de esa presentación.', norma: 'Ley 39/2015, artículos 14.2.a y 68.4' },
+  { id: 'v02', tramite: 'Solicitud de una ayuda', datos: ['La presenta una persona física, en su propio nombre.', 'Llega en papel, en la oficina de registro, firmada.'],
+    decision: 'admitir', porque: 'Las personas físicas pueden elegir en cada momento si se relacionan con la Administración en papel o por vía electrónica.', norma: 'Ley 39/2015, artículo 14.1' },
+  { id: 'v03', tramite: 'Solicitud de inscripción en un registro', datos: ['La presenta una persona física por la sede electrónica.', 'Falta la firma o la acreditación de la voluntad de quien la presenta.'],
+    decision: 'subsanar', porque: 'Si la solicitud no reúne los requisitos, se requiere a la persona interesada para que subsane en 10 días. Si no lo hace, se le tiene por desistida.', norma: 'Ley 39/2015, artículos 66 y 68.1' },
+  { id: 'v04', tramite: 'Recurso de alzada', datos: ['Contra una resolución expresa notificada hace dos meses y medio.', 'La resolución no pone fin a la vía administrativa.'],
+    decision: 'inadmitir', porque: 'Contra un acto expreso, el plazo del recurso de alzada es de un mes. Haber pasado el plazo es causa de inadmisión.', norma: 'Ley 39/2015, artículos 116.d y 122.1' },
+  { id: 'v05', tramite: 'Recurso de alzada', datos: ['Contra una resolución expresa notificada hace tres semanas.', 'La resolución no pone fin a la vía administrativa.', 'Lo presenta la persona afectada, identificada y con firma.'],
+    decision: 'admitir', porque: 'Está dentro del plazo de un mes y el acto admite alzada porque no pone fin a la vía administrativa.', norma: 'Ley 39/2015, artículos 121 y 122.1' },
+  { id: 'v06', tramite: '«Recurso de reposición»', datos: ['Contra una resolución de una Dirección General que no pone fin a la vía administrativa.', 'Presentado dentro del mes.'],
+    decision: 'admitir', porque: 'Equivocarse al nombrar el recurso no impide tramitarlo si se deduce su verdadero carácter: se tramita como recurso de alzada.', norma: 'Ley 39/2015, artículo 115.2' },
+  { id: 'v07', tramite: 'Solicitud de acceso a información pública', datos: ['Pide los contratos menores de un ministerio del último año.', 'La persona se identifica, pero no explica para qué los quiere.'],
+    decision: 'admitir', porque: 'No hace falta motivar una solicitud de acceso a la información. La falta de motivación no es causa de rechazo.', norma: 'Ley 19/2013, artículo 17.3' },
+  { id: 'v08', tramite: 'Solicitud de acceso a información pública', datos: ['Pide un informe que el ministerio todavía está redactando.'],
+    decision: 'inadmitir', porque: 'Se inadmiten las solicitudes sobre información que esté en curso de elaboración o de publicación general.', norma: 'Ley 19/2013, artículo 18.1.a' },
+  { id: 'v09', tramite: 'Recurso de alzada', datos: ['Contra el escrito que le comunica que se abre el plazo de alegaciones.', 'Es un acto de trámite: no decide el fondo, no le impide continuar ni le causa indefensión.'],
+    decision: 'inadmitir', porque: 'Los actos de trámite solo se pueden recurrir si son cualificados: si deciden el fondo, impiden continuar el procedimiento o causan indefensión o perjuicio irreparable.', norma: 'Ley 39/2015, artículos 112.1 y 116.c' },
+  { id: 'v10', tramite: 'Escrito de alegaciones', datos: ['Lo presenta una abogada en nombre de su cliente, como parte de su trabajo.', 'Llega en papel, en la oficina de registro.'],
+    decision: 'subsanar', porque: 'Quienes ejercen una actividad profesional con colegiación obligatoria están obligados a usar medios electrónicos en los trámites de esa actividad. Se le requiere la presentación electrónica.', norma: 'Ley 39/2015, artículos 14.2.c y 68.4' },
+  { id: 'v11', tramite: 'Reclamación ante el Consejo de Transparencia y Buen Gobierno', datos: ['Contra una resolución expresa que le denegó el acceso.', 'La resolución se le notificó hace tres meses.'],
+    decision: 'inadmitir', porque: 'La reclamación se presenta en el plazo de un mes desde la notificación de la resolución. Fuera de plazo se inadmite.', norma: 'Ley 19/2013, artículo 24.2' },
+  { id: 'v12', tramite: 'Solicitud dirigida a un ministerio', datos: ['La envía una persona física por Correos, en sobre abierto para sellarla con fecha.', 'Llega firmada y completa.'],
+    decision: 'admitir', porque: 'Las oficinas de Correos son uno de los lugares donde se pueden presentar documentos dirigidos a las Administraciones.', norma: 'Ley 39/2015, artículo 16.4.b' },
+];

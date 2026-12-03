@@ -1,3 +1,4 @@
+import { animarGata } from './juego.js';
 import { enfocarDespues, moverFoco, movimientoReducido } from './accesibilidad.js';
 import { ctx } from './estado.js';
 import { pantallas } from './pantallas/index.js';
@@ -12,6 +13,7 @@ export function render() {
   app.innerHTML = pantallas[ctx.vista.pantalla]();
   if (CON_TEMPORIZADOR.includes(ctx.vista.pantalla)) { actualizarAnillo(); mostrarPanel(app); }
   moverFoco(app);
+  animarGata();
 }
 
 const limpiezas = [];

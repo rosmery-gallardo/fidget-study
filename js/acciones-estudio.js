@@ -5,6 +5,7 @@ import { ir, render } from './navegacion.js';
 import { corregir, crearSimulacro, irA, marcar } from './simulacro.js';
 import { iniciarTemporizador, pararTemporizador } from './temporizador.js';
 import { T } from './textos.js';
+import { crearTurno, decidir, siguienteCaso } from './ventanilla.js';
 
 function empezarSimulacro(tipo) {
   if (!crearSimulacro(tipo)) return;
@@ -15,6 +16,10 @@ function empezarSimulacro(tipo) {
 }
 
 export const accionesEstudio = {
+  'abrir-ventanilla': () => { ctx.vent = null; ir('ventanilla'); },
+  'vent-empezar': () => { crearTurno(); ir('ventanilla', {}, { enfocar: false }); enfocarDespues('.ficha-solicitud h2'); render(); },
+  'vent-decidir': (valor) => { const bien = decidir(valor); enfocarDespues('.panel h2'); render(); anunciar(T.ventanilla.anuncio(bien)); },
+  'vent-siguiente': () => { siguienteCaso(); window.scrollTo(0, 0); enfocarDespues(ctx.vent.terminado ? 'h1' : '.ficha-solicitud h2'); render(); },
   'elegir-unidad': (valor) => { ctx.estado.unidadActiva = valor; guardar(); ir('inicio'); },
 
   'abrir-progreso': () => ir('progreso'),
