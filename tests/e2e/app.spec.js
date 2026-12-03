@@ -41,7 +41,7 @@ test.describe('Funciona de principio a fin', () => {
     await expect(page.locator('.estadistica').first()).toContainText('+110');
     await page.click('[data-accion=ir][data-valor=inicio]');
     await expect(page.locator('.chip-racha')).toContainText('1 día');
-    await expect(page.locator('.nodo-hecho')).toHaveCount(1);
+    await expect(page.locator('.pip-hecho')).toHaveCount(1);
     expect(v.errores).toEqual([]);
   });
 
