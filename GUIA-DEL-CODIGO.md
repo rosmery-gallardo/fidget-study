@@ -1250,6 +1250,19 @@ describe('Mapa del temario y cofres', () => {
 });
 ```
 
+```js
+describe('El mapa solo enseña el temario', () => {
+  test('los exámenes subidos no cuentan como paradas del mapa', async () => {
+    const { unidadesDelMapa } = await import('../js/organizacion.js');
+    reiniciar();
+    const antes = unidadesDelMapa().length;
+    importarTextos([{ texto: examen(2024, 'libre'), nombre: 'e.json' }]);
+    assert.equal(unidadesDelMapa().length, antes);
+    assert.ok(unidadesDelMapa().every((u) => u.meta.bloque));
+  });
+});
+```
+
 #### `tests/e2e/accesibilidad.spec.js`
 
 ```js
@@ -2715,8 +2728,9 @@ Mapa del temario
 .gata-mapa svg { display: block; width: 76px; height: 76px; }
 .gata-contenta svg { animation: maullido 0.6s ease-in-out 1; }
 @keyframes maullido { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-10deg) scale(1.1); } 75% { transform: rotate(10deg) scale(1.1); } }
-.bocadillo { position: absolute; left: 0; right: 0; z-index: 2; margin: 0 auto; max-width: 260px; padding: 10px 12px; border-radius: 14px; background: var(--blanco); border: 2px solid var(--lavanda-borde); color: var(--texto); font-size: 0.875rem; text-align: left; }
-.bocadillo .nota-pequena { margin-top: 4px; color: var(--texto-suave); }
+.dato-dia { width: 100%; margin-top: 8px; border: 2px solid var(--lavanda-borde); font-size: 0.875rem; }
+.dato-dia .nota-pequena { margin-top: 4px; color: var(--texto-suave); }
+.unidad .boton { margin-top: 8px; }
 ```
 
 Cofres y comodín
@@ -3262,6 +3276,10 @@ export const TM = {
   datoTitulo: 'Dato del día:',
   sinDato: 'Sube un tema con trucos y aquí verás uno cada día.',
   verTodo: 'Ver todos los temas',
+  seguir: 'Seguir aquí',
+  volver: (tema) => `Volver al temario: ${tema}`,
+  practicando: 'Estás practicando fuera del temario',
+  empezarFuera: (n, total) => `Empezar lección ${n} de ${total}`,
 };
 ```
 
@@ -4155,6 +4173,13 @@ export function gruposDeTemas(unidades = ctx.unidades) {
   if (otros.length || sinBloque.length) grupos.push({ tipo: 'otros', unidades: [...sinBloque, ...otros] });
   return grupos;
 }
+export const esTemario = (u) => Boolean(u) && grupoDe(u) === 'temario' && Boolean(u.meta.bloque);
+```
+
+Las paradas del mapa: el temario. Si no hay temario (temas propios sin bloque), todos.
+
+```js
+export const unidadesDelMapa = (unidades = ctx.unidades) => (unidades.some(esTemario) ? unidades.filter(esTemario) : unidades);
 export const unidadesOrdenadas = () => gruposDeTemas().flatMap((g) => g.unidades);
 ```
 
@@ -4435,6 +4460,7 @@ export function recordatorioICS(hora = '19:00', url = '', hoy = new Date()) {
 ```js
 import { movimientoReducido } from './accesibilidad.js';
 import { ctx, guardar } from './estado.js';
+import { unidadesDelMapa } from './organizacion.js';
 import { leccionActual, unidadActiva } from './temas.js';
 import { T } from './textos.js';
 import { fecha } from './utilidades.js';
@@ -4459,7 +4485,7 @@ Cuando terminas un tema, la gata pasa al siguiente que tenga lecciones pendiente
 
 ```js
 export function avanzarTema(unidad = unidadActiva()) {
-  const lista = ctx.unidades;
+  const lista = unidadesDelMapa();
   const i = lista.indexOf(unidad);
   if (i === -1) return false;
   if (leccionActual(lista[i]) !== -1) return false;
@@ -4796,6 +4822,7 @@ import { ICONO, fidget } from '../dibujos.js';
 import { calcularRacha, esDiaDificil, metaHoy } from '../racha.js';
 import { planSemana } from '../plan.js';
 import { mapa } from './mapa.js';
+import { esTemario } from '../organizacion.js';
 import { aprendido, leccionActual, leccionesDe, leccionesHechas, pendientesDeRepaso, preguntasConError, unidadActiva } from '../temas.js';
 import { T } from '../textos.js';
 import { esc } from '../utilidades.js';
@@ -4856,7 +4883,8 @@ export function inicio() {
       </div>
 
       <div class="unidad">
-        <div><small>${T.inicio.bloque(esc(unidad.meta.bloque || '—'), hechas.length, lecciones.length)}</small><strong>${esc(unidad.meta.nombre)}</strong></div>
+        <div><small>${esTemario(unidad) ? T.inicio.bloque(esc(unidad.meta.bloque), hechas.length, lecciones.length) : T.mapa.practicando}</small><strong>${esc(unidad.meta.nombre)}</strong>
+        ${esTemario(unidad) ? '' : `<button class="boton boton-pequeno" data-accion="leccion" data-valor="${actual === -1 ? 0 : actual}">${T.mapa.empezarFuera((actual === -1 ? 0 : actual) + 1, lecciones.length)}</button>`}</div>
         <div class="dominio">${aprendido(unidad)}%<br><span style="font-weight:600">${T.inicio.aprendido}</span></div>
       </div>
       ${tarjetaPlan()}
@@ -4887,6 +4915,7 @@ export function inicio() {
 import { ctx } from '../estado.js';
 import { ICONO, fidget, icono } from '../dibujos.js';
 import { datoDelDia, faltanParaCofre } from '../juego.js';
+import { unidadesDelMapa } from '../organizacion.js';
 import { DOMINADO } from '../plan.js';
 import { aprendido, leccionActual, leccionesDe, leccionesHechas, unidadActiva } from '../temas.js';
 import { T } from '../textos.js';
@@ -4898,10 +4927,14 @@ const punto = (i) => ({ x: ANCHO / 2 + ZIG[i % ZIG.length], y: i * ALTO + 44 });
 ```
 
 ```js
-function parada(u, i, esActual) {
+function parada(u, i, esActual, jugable) {
   const { x, y } = punto(i);
   const estilo = `style="left:${x}px;top:${y}px"`;
   const nombre = `<span class="parada-nombre">${esc(u.meta.nombre)}</span>`;
+  if (esActual && !jugable) {
+    return `<div class="parada parada-actual" ${estilo}><button class="nodo nodo-actual" data-accion="elegir-unidad" data-valor="${esc(u.id)}" aria-label="${esc(T.mapa.volver(u.meta.nombre))}">${ICONO.play}</button>
+      <span class="etiqueta-empezar">${T.mapa.seguir}</span>${nombre}</div>`;
+  }
   if (esActual) {
     const lecciones = leccionesDe(u);
     const hechas = leccionesHechas(u);
@@ -4924,9 +4957,11 @@ function parada(u, i, esActual) {
 
 ```js
 export function mapa() {
-  const todas = ctx.unidades;
+  const todas = unidadesDelMapa();
   const activa = unidadActiva();
-  const indice = Math.max(0, todas.indexOf(activa));
+  const jugable = todas.includes(activa);
+  const enMapa = jugable ? activa : todas.find((u) => leccionActual(u) !== -1) || todas[0];
+  const indice = Math.max(0, todas.indexOf(enMapa));
   const desde = Math.max(0, indice - 1);
   const ventana = todas.slice(desde, desde + 5);
   const actualEnVentana = indice - desde;
@@ -4937,14 +4972,14 @@ export function mapa() {
   const gata = punto(actualEnVentana);
   const dato = ctx.vista.dato ? datoDelDia() : null;
   return `<div class="mapa-cabecera"><span>${T.mapa.progreso(indice + 1, todas.length)}</span><span class="chip chip-cofre">${ICONO.cofre}${T.mapa.cofre(faltanParaCofre())}</span></div>
+    <div role="status">${dato ? `<div class="tarjeta dato-dia"><strong>${T.mapa.datoTitulo}</strong> ${esc(dato.texto)}<span class="nota-pequena">${esc(dato.tema)}</span></div>` : ''}</div>
     <div class="mapa" style="height:${ventana.length * ALTO + 20}px">
       <svg class="mapa-linea" width="${ANCHO}" height="${ventana.length * ALTO + 20}" aria-hidden="true">
         <polyline points="${linea}" class="linea-pendiente"/>
         <polyline id="linea-hecha" points="${linea}" class="linea-hecha" stroke-dasharray="${largo}" stroke-dashoffset="${largo - hecho}" data-segmento="${actualEnVentana ? Math.hypot(puntos[actualEnVentana].x - puntos[actualEnVentana - 1].x, puntos[actualEnVentana].y - puntos[actualEnVentana - 1].y) : 0}"/>
       </svg>
-      ${ventana.map((u, i) => parada(u, i, i === actualEnVentana)).join('')}
+      ${ventana.map((u, i) => parada(u, i, i === actualEnVentana, jugable)).join('')}
       <button class="gata-mapa${dato ? ' gata-contenta' : ''}" id="gata-mapa" data-clave="mapa" data-paso="${indice}" style="left:${gata.x + (ZIG[actualEnVentana % ZIG.length] > 0 ? -122 : 50)}px;top:${gata.y - 6}px" data-accion="tocar-gata" aria-label="${T.mapa.tocar}" aria-expanded="${Boolean(dato)}">${fidget(76, dato ? 'feliz' : 'normal')}</button>
-      ${dato ? `<div class="bocadillo" role="status" style="top:${gata.y + 76}px"><strong>${T.mapa.datoTitulo}</strong> ${esc(dato.texto)}<span class="nota-pequena">${esc(dato.tema)}</span></div>` : ''}
     </div>`;
 }
 ```
