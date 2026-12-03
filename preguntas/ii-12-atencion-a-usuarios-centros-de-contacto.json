@@ -1,0 +1,154 @@
+{
+  "meta": {
+    "nombre": "II.12 · Atención a usuarios: centros de contacto, CRM, IVR y VoiceXML",
+    "grupo": "temario",
+    "bloque": "II",
+    "tema": 12,
+    "prioridad": 412,
+    "descripcion": "Refuerzo del Bloque II, tema 12: preguntas escritas para Fidget Study.",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "biit12-01",
+      "tipo": "test",
+      "pregunta": "¿Qué es un CRM?",
+      "opciones": [
+        "Un lenguaje de marcas",
+        "Un sistema para gestionar la relación con clientes o usuarios y su historial",
+        "Un servidor de correo",
+        "Un tipo de red"
+      ],
+      "correcta": "B",
+      "explicacion": "Guarda cada contacto para no tener que preguntar lo mismo cada vez.",
+      "truco": ""
+    },
+    {
+      "id": "biit12-02",
+      "tipo": "test",
+      "pregunta": "¿Qué es un IVR?",
+      "opciones": [
+        "Un sistema de respuesta de voz interactiva que atiende llamadas con menús de voz o teclado",
+        "Una base de datos",
+        "Un tipo de cable",
+        "Una pantalla táctil"
+      ],
+      "correcta": "A",
+      "explicacion": "Ejemplo: «pulse 1 para citas, 2 para información».",
+      "truco": ""
+    },
+    {
+      "id": "biit12-03",
+      "tipo": "test",
+      "pregunta": "¿Qué es VoiceXML?",
+      "opciones": [
+        "Un lenguaje XML del W3C para definir diálogos de voz",
+        "Un protocolo de telefonía móvil",
+        "Un formato de audio comprimido",
+        "Un códec de vídeo"
+      ],
+      "correcta": "A",
+      "explicacion": "Se usa para programar los menús de los IVR.",
+      "truco": ""
+    },
+    {
+      "id": "biit12-04",
+      "tipo": "test",
+      "pregunta": "¿Qué diferencia a la atención omnicanal de la multicanal?",
+      "opciones": [
+        "Son lo mismo",
+        "La omnicanal solo usa el teléfono",
+        "La omnicanal integra todos los canales con un historial único y permite cambiar de canal sin repetir",
+        "La multicanal no usa internet"
+      ],
+      "correcta": "C",
+      "explicacion": "En la multicanal hay varios canales, pero funcionan por separado.",
+      "truco": ""
+    },
+    {
+      "id": "biit12-05",
+      "tipo": "test",
+      "pregunta": "¿Qué hace un ACD en un centro de contacto?",
+      "opciones": [
+        "Imprime informes",
+        "Cifra el correo",
+        "Graba vídeos",
+        "Distribuye automáticamente las llamadas al agente más adecuado"
+      ],
+      "correcta": "D",
+      "explicacion": "Puede repartir según disponibilidad, habilidades o prioridad.",
+      "truco": ""
+    },
+    {
+      "id": "biit12-06",
+      "tipo": "test",
+      "pregunta": "¿Qué es CTI?",
+      "opciones": [
+        "Un tipo de virus",
+        "La integración de la telefonía con la informática, por ejemplo para abrir la ficha al recibir la llamada",
+        "Una norma de cableado",
+        "Un certificado"
+      ],
+      "correcta": "B",
+      "explicacion": "Computer Telephony Integration.",
+      "truco": ""
+    },
+    {
+      "id": "biit12-07",
+      "tipo": "test",
+      "pregunta": "Según ITIL, ¿qué es el service desk?",
+      "opciones": [
+        "El equipo de desarrollo",
+        "El CPD",
+        "El punto único de contacto entre el proveedor de servicios y las personas usuarias",
+        "El almacén de equipos"
+      ],
+      "correcta": "C",
+      "explicacion": "Registra incidencias y peticiones y las escala si no puede resolverlas.",
+      "truco": ""
+    },
+    {
+      "id": "biit12-08",
+      "tipo": "test",
+      "pregunta": "¿Qué es un SLA?",
+      "opciones": [
+        "Un tipo de cable",
+        "Un protocolo de red",
+        "Un lenguaje de script",
+        "Un acuerdo de nivel de servicio con los compromisos medibles del servicio"
+      ],
+      "correcta": "D",
+      "explicacion": "Por ejemplo: resolver el 90 % de las incidencias en menos de 8 horas.",
+      "truco": ""
+    },
+    {
+      "id": "biit12-09",
+      "tipo": "test",
+      "pregunta": "¿Qué mide el indicador FCR?",
+      "opciones": [
+        "El porcentaje de casos resueltos en el primer contacto",
+        "La velocidad de la red",
+        "El coste del hardware",
+        "El número de agentes"
+      ],
+      "correcta": "A",
+      "explicacion": "First Contact Resolution. AHT es el tiempo medio de atención.",
+      "truco": ""
+    },
+    {
+      "id": "biit12-10",
+      "tipo": "test",
+      "pregunta": "¿Qué es un chatbot en atención a usuarios?",
+      "opciones": [
+        "Un cable de red",
+        "Un asistente conversacional automático que responde por texto",
+        "Una impresora",
+        "Una base de datos relacional"
+      ],
+      "correcta": "B",
+      "explicacion": "Los actuales suelen usar modelos de lenguaje y pasan a una persona cuando no saben responder.",
+      "truco": ""
+    }
+  ]
+}

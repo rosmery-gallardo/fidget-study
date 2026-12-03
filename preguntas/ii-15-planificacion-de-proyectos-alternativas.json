@@ -1,0 +1,154 @@
+{
+  "meta": {
+    "nombre": "II.15 · Planificación de proyectos: alternativas, viabilidad, presupuesto y costes",
+    "grupo": "temario",
+    "bloque": "II",
+    "tema": 15,
+    "prioridad": 415,
+    "descripcion": "Refuerzo del Bloque II, tema 15: preguntas escritas para Fidget Study.",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "biit15-01",
+      "tipo": "test",
+      "pregunta": "¿Qué es el camino crítico de un proyecto?",
+      "opciones": [
+        "Las tareas más caras",
+        "La secuencia de tareas con holgura cero: si una se retrasa, se retrasa el proyecto",
+        "Las primeras tareas del plan",
+        "Las tareas más peligrosas"
+      ],
+      "correcta": "B",
+      "explicacion": "Lo calcula el método CPM.",
+      "truco": ""
+    },
+    {
+      "id": "biit15-02",
+      "tipo": "test",
+      "pregunta": "¿Cómo calcula PERT el tiempo esperado de una tarea?",
+      "opciones": [
+        "Más probable × 2",
+        "(Optimista + Pesimista) / 2",
+        "Pesimista − Optimista",
+        "(Optimista + 4 × Más probable + Pesimista) / 6"
+      ],
+      "correcta": "D",
+      "explicacion": "Da más peso al valor más probable.",
+      "truco": "Uno, cuatro, uno, entre seis."
+    },
+    {
+      "id": "biit15-03",
+      "tipo": "test",
+      "pregunta": "¿Qué representa un diagrama de Gantt?",
+      "opciones": [
+        "El organigrama de la empresa",
+        "La red del CPD",
+        "Las tareas como barras en una línea de tiempo",
+        "La estructura de la base de datos"
+      ],
+      "correcta": "C",
+      "explicacion": "Se ve de un vistazo, aunque muestra peor las dependencias que un diagrama PERT.",
+      "truco": ""
+    },
+    {
+      "id": "biit15-04",
+      "tipo": "test",
+      "pregunta": "En la gestión del valor ganado, ¿qué indica un CPI menor que 1?",
+      "opciones": [
+        "Que va por debajo del presupuesto",
+        "Que ha terminado",
+        "Que va adelantado",
+        "Que el proyecto está gastando más de lo previsto para el trabajo hecho"
+      ],
+      "correcta": "D",
+      "explicacion": "CPI = valor ganado / coste real. El SPI mide el plazo.",
+      "truco": ""
+    },
+    {
+      "id": "biit15-05",
+      "tipo": "test",
+      "pregunta": "¿Para qué se usan los puntos de función?",
+      "opciones": [
+        "Para contar errores",
+        "Para fijar sueldos",
+        "Para medir la velocidad de la red",
+        "Para estimar el tamaño del software según la funcionalidad que da a la persona usuaria"
+      ],
+      "correcta": "D",
+      "explicacion": "No dependen del lenguaje de programación.",
+      "truco": ""
+    },
+    {
+      "id": "biit15-06",
+      "tipo": "test",
+      "pregunta": "¿Qué es COCOMO?",
+      "opciones": [
+        "Un modelo de estimación del esfuerzo y coste del software",
+        "Una norma de calidad",
+        "Un lenguaje de programación",
+        "Un sistema operativo"
+      ],
+      "correcta": "A",
+      "explicacion": "Lo propuso Barry Boehm. COCOMO II es su versión actualizada.",
+      "truco": ""
+    },
+    {
+      "id": "biit15-07",
+      "tipo": "test",
+      "pregunta": "¿Cuándo es viable económicamente un proyecto según el VAN?",
+      "opciones": [
+        "Cuando es igual al presupuesto",
+        "Cuando es menor que cero",
+        "Siempre",
+        "Cuando el valor actual neto es mayor que cero"
+      ],
+      "correcta": "D",
+      "explicacion": "El VAN trae al presente los flujos futuros de caja descontados.",
+      "truco": ""
+    },
+    {
+      "id": "biit15-08",
+      "tipo": "test",
+      "pregunta": "En MÉTRICA v3, ¿qué proceso estudia la viabilidad del sistema?",
+      "opciones": [
+        "EVS (Estudio de Viabilidad del Sistema)",
+        "ASI",
+        "DSI",
+        "IAS"
+      ],
+      "correcta": "A",
+      "explicacion": "Después vienen análisis (ASI), diseño (DSI), construcción (CSI) e implantación y aceptación (IAS).",
+      "truco": ""
+    },
+    {
+      "id": "biit15-09",
+      "tipo": "test",
+      "pregunta": "¿Qué dice la ley de Brooks?",
+      "opciones": [
+        "Añadir personas a un proyecto que va con retraso lo retrasa todavía más",
+        "Cada error cuesta diez veces más al final",
+        "Los proyectos siempre cuestan el doble",
+        "El software crece hasta ocupar la memoria"
+      ],
+      "correcta": "A",
+      "explicacion": "Las nuevas personas necesitan formación y aumentan la coordinación.",
+      "truco": ""
+    },
+    {
+      "id": "biit15-10",
+      "tipo": "test",
+      "pregunta": "¿Qué hace un análisis coste-beneficio?",
+      "opciones": [
+        "Compara los costes de cada alternativa con los beneficios que aporta",
+        "Calcula solo el precio del hardware",
+        "Elige siempre la opción más barata",
+        "Mide la satisfacción del personal"
+      ],
+      "correcta": "A",
+      "explicacion": "Los beneficios pueden ser tangibles (ahorro) o intangibles (mejor servicio).",
+      "truco": ""
+    }
+  ]
+}

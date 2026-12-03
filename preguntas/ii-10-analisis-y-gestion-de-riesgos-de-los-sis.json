@@ -1,0 +1,154 @@
+{
+  "meta": {
+    "nombre": "II.10 · Análisis y gestión de riesgos de los sistemas de información",
+    "grupo": "temario",
+    "bloque": "II",
+    "tema": 10,
+    "prioridad": 410,
+    "descripcion": "Refuerzo del Bloque II, tema 10: preguntas escritas para Fidget Study.",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "biit10-01",
+      "tipo": "test",
+      "pregunta": "¿Qué es MAGERIT?",
+      "opciones": [
+        "Una norma ISO de calidad",
+        "La metodología de análisis y gestión de riesgos de las Administraciones españolas",
+        "Un antivirus del CCN",
+        "Un lenguaje de programación"
+      ],
+      "correcta": "B",
+      "explicacion": "La elaboró el antiguo Consejo Superior de Administración Electrónica. Su versión actual es la 3.",
+      "truco": ""
+    },
+    {
+      "id": "biit10-02",
+      "tipo": "test",
+      "pregunta": "¿Qué herramienta del CCN aplica MAGERIT?",
+      "opciones": [
+        "PILAR",
+        "LUCÍA",
+        "CLARA",
+        "ROCÍO"
+      ],
+      "correcta": "A",
+      "explicacion": "LUCÍA es la herramienta del CCN para gestionar incidentes; CLARA analiza el cumplimiento del ENS en equipos.",
+      "truco": ""
+    },
+    {
+      "id": "biit10-03",
+      "tipo": "test",
+      "pregunta": "¿Cómo se suele estimar el riesgo?",
+      "opciones": [
+        "Combinando la probabilidad de que una amenaza ocurra y el impacto que tendría",
+        "Contando los equipos",
+        "Midiendo la velocidad de la red",
+        "Sumando los empleados"
+      ],
+      "correcta": "A",
+      "explicacion": "Se expresa como riesgo = probabilidad × impacto.",
+      "truco": ""
+    },
+    {
+      "id": "biit10-04",
+      "tipo": "test",
+      "pregunta": "¿Qué es el riesgo residual?",
+      "opciones": [
+        "El riesgo que asume otra empresa",
+        "El riesgo antes de analizar",
+        "El riesgo de un equipo apagado",
+        "El riesgo que queda después de aplicar las salvaguardas"
+      ],
+      "correcta": "D",
+      "explicacion": "La dirección debe aceptarlo de forma expresa.",
+      "truco": ""
+    },
+    {
+      "id": "biit10-05",
+      "tipo": "test",
+      "pregunta": "Contratar un seguro frente a un riesgo, ¿qué forma de tratarlo es?",
+      "opciones": [
+        "Evitarlo",
+        "Mitigarlo",
+        "Transferirlo",
+        "Aceptarlo"
+      ],
+      "correcta": "C",
+      "explicacion": "Las opciones son: mitigar (reducir), transferir, aceptar o evitar (dejar la actividad).",
+      "truco": ""
+    },
+    {
+      "id": "biit10-06",
+      "tipo": "test",
+      "pregunta": "¿Qué norma ISO trata la gestión de riesgos de seguridad de la información?",
+      "opciones": [
+        "ISO/IEC 20000",
+        "ISO 14001",
+        "ISO 9001",
+        "ISO/IEC 27005"
+      ],
+      "correcta": "D",
+      "explicacion": "La ISO 31000 da principios de gestión de riesgos para cualquier ámbito.",
+      "truco": ""
+    },
+    {
+      "id": "biit10-07",
+      "tipo": "test",
+      "pregunta": "¿Qué es una vulnerabilidad?",
+      "opciones": [
+        "Un tipo de cortafuegos",
+        "Una copia de seguridad",
+        "Una debilidad de un activo que una amenaza puede aprovechar",
+        "Un ataque ya ocurrido"
+      ],
+      "correcta": "C",
+      "explicacion": "La amenaza es lo que puede causar el daño; la vulnerabilidad, el hueco por donde entra.",
+      "truco": ""
+    },
+    {
+      "id": "biit10-08",
+      "tipo": "test",
+      "pregunta": "En MAGERIT, ¿qué es un activo?",
+      "opciones": [
+        "Solo el dinero de la organización",
+        "Solo el hardware",
+        "Una amenaza externa",
+        "Cualquier recurso del sistema con valor para la organización: datos, servicios, equipos, personas…"
+      ],
+      "correcta": "D",
+      "explicacion": "Los datos y los servicios son los activos esenciales; el resto los soportan.",
+      "truco": ""
+    },
+    {
+      "id": "biit10-09",
+      "tipo": "test",
+      "pregunta": "¿Qué es una salvaguarda?",
+      "opciones": [
+        "Una medida que reduce el riesgo",
+        "Un tipo de activo",
+        "Una amenaza natural",
+        "Un fallo del sistema"
+      ],
+      "correcta": "A",
+      "explicacion": "Puede reducir la probabilidad (preventiva) o limitar el impacto (por ejemplo, las copias de seguridad).",
+      "truco": ""
+    },
+    {
+      "id": "biit10-10",
+      "tipo": "test",
+      "pregunta": "¿Qué documento del ENS relaciona las medidas de seguridad que se aplican al sistema?",
+      "opciones": [
+        "El plan de igualdad",
+        "El contrato de servicios",
+        "La declaración de aplicabilidad",
+        "La memoria económica"
+      ],
+      "correcta": "C",
+      "explicacion": "La firma el responsable de seguridad y justifica las medidas que no se aplican.",
+      "truco": ""
+    }
+  ]
+}

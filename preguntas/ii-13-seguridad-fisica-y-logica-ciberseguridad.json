@@ -1,0 +1,154 @@
+{
+  "meta": {
+    "nombre": "II.13 · Seguridad física y lógica, ciberseguridad, incidentes e informática forense",
+    "grupo": "temario",
+    "bloque": "II",
+    "tema": 13,
+    "prioridad": 413,
+    "descripcion": "Refuerzo del Bloque II, tema 13: preguntas escritas para Fidget Study.",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "biit13-01",
+      "tipo": "test",
+      "pregunta": "¿Qué tres propiedades forman la tríada clásica de la seguridad?",
+      "opciones": [
+        "Velocidad, precio y calidad",
+        "Confidencialidad, integridad y disponibilidad",
+        "Hardware, software y red",
+        "Autenticación, cifrado y copia"
+      ],
+      "correcta": "B",
+      "explicacion": "El ENS añade autenticidad y trazabilidad.",
+      "truco": ""
+    },
+    {
+      "id": "biit13-02",
+      "tipo": "test",
+      "pregunta": "¿Qué algoritmo es de cifrado simétrico?",
+      "opciones": [
+        "Diffie-Hellman",
+        "RSA",
+        "ECDSA",
+        "AES"
+      ],
+      "correcta": "D",
+      "explicacion": "En el simétrico, las dos partes usan la misma clave. RSA y ECDSA son asimétricos; Diffie-Hellman sirve para acordar claves.",
+      "truco": ""
+    },
+    {
+      "id": "biit13-03",
+      "tipo": "test",
+      "pregunta": "¿Para qué sirve una función resumen (hash) como SHA-256?",
+      "opciones": [
+        "Para comprobar la integridad: cualquier cambio da un resumen distinto",
+        "Para comprimir ficheros",
+        "Para asignar direcciones IP",
+        "Para cifrar y descifrar mensajes"
+      ],
+      "correcta": "A",
+      "explicacion": "Un hash no se puede revertir. MD5 y SHA-1 ya no se consideran seguros.",
+      "truco": ""
+    },
+    {
+      "id": "biit13-04",
+      "tipo": "test",
+      "pregunta": "¿Qué diferencia a un IPS de un IDS?",
+      "opciones": [
+        "Son lo mismo",
+        "El IPS es un antivirus",
+        "El IPS bloquea el ataque; el IDS solo lo detecta y avisa",
+        "El IDS bloquea y el IPS solo avisa"
+      ],
+      "correcta": "C",
+      "explicacion": "IDS: sistema de detección de intrusiones. IPS: sistema de prevención de intrusiones.",
+      "truco": "P de parar."
+    },
+    {
+      "id": "biit13-05",
+      "tipo": "test",
+      "pregunta": "¿Qué hace un SIEM?",
+      "opciones": [
+        "Cifra los discos",
+        "Hace las nóminas",
+        "Recoge y correlaciona eventos de seguridad de muchas fuentes para detectar incidentes",
+        "Asigna direcciones IP"
+      ],
+      "correcta": "C",
+      "explicacion": "Un ejemplo del CCN es GLORIA.",
+      "truco": ""
+    },
+    {
+      "id": "biit13-06",
+      "tipo": "test",
+      "pregunta": "¿Qué CERT es la referencia para el sector público español?",
+      "opciones": [
+        "CERT de la Policía Local",
+        "ESPDEF-CERT",
+        "CCN-CERT",
+        "INCIBE-CERT"
+      ],
+      "correcta": "C",
+      "explicacion": "INCIBE-CERT atiende a ciudadanía y empresas; ESPDEF-CERT, a Defensa.",
+      "truco": ""
+    },
+    {
+      "id": "biit13-07",
+      "tipo": "test",
+      "pregunta": "En informática forense, ¿qué es la cadena de custodia?",
+      "opciones": [
+        "Una cadena para atar los servidores",
+        "Un tipo de cifrado",
+        "Una copia de seguridad diaria",
+        "El registro de quién ha tenido una evidencia y qué ha hecho con ella para que sea válida"
+      ],
+      "correcta": "D",
+      "explicacion": "Se suele acompañar del hash de la evidencia para demostrar que no se ha alterado.",
+      "truco": ""
+    },
+    {
+      "id": "biit13-08",
+      "tipo": "test",
+      "pregunta": "Al recoger evidencias, ¿qué se recoge primero según el orden de volatilidad?",
+      "opciones": [
+        "Los discos duros",
+        "La memoria RAM",
+        "La documentación impresa",
+        "Las copias en cinta"
+      ],
+      "correcta": "B",
+      "explicacion": "Lo más volátil se pierde antes; por eso se recoge primero.",
+      "truco": ""
+    },
+    {
+      "id": "biit13-09",
+      "tipo": "test",
+      "pregunta": "¿Qué es el ransomware?",
+      "opciones": [
+        "Un programa malicioso que cifra los datos y pide un rescate",
+        "Una copia de seguridad",
+        "Un tipo de cortafuegos",
+        "Un antivirus gratuito"
+      ],
+      "correcta": "A",
+      "explicacion": "La mejor defensa es tener copias de seguridad desconectadas y probadas.",
+      "truco": ""
+    },
+    {
+      "id": "biit13-10",
+      "tipo": "test",
+      "pregunta": "¿Qué es la autenticación multifactor?",
+      "opciones": [
+        "Usar dos o más factores de tipo distinto: algo que sabes, algo que tienes, algo que eres",
+        "Cambiar la contraseña cada mes",
+        "Usar dos contraseñas",
+        "Usar el mismo PIN en todo"
+      ],
+      "correcta": "A",
+      "explicacion": "Dos contraseñas son el mismo factor.",
+      "truco": ""
+    }
+  ]
+}

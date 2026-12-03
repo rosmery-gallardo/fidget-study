@@ -1,0 +1,154 @@
+{
+  "meta": {
+    "nombre": "II.3 · Lenguajes y paradigmas de programación",
+    "grupo": "temario",
+    "bloque": "II",
+    "tema": 3,
+    "prioridad": 403,
+    "descripcion": "Refuerzo del Bloque II, tema 3: preguntas escritas para Fidget Study.",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "biit03-01",
+      "tipo": "test",
+      "pregunta": "¿Qué caracteriza al paradigma funcional?",
+      "opciones": [
+        "Instrucciones GOTO",
+        "Reglas lógicas y hechos",
+        "Funciones puras sin efectos secundarios y datos inmutables",
+        "Clases y herencia obligatorias"
+      ],
+      "correcta": "C",
+      "explicacion": "Ejemplos: Haskell, Erlang o la parte funcional de JavaScript (map, filter, reduce).",
+      "truco": ""
+    },
+    {
+      "id": "biit03-02",
+      "tipo": "test",
+      "pregunta": "¿A qué paradigma pertenece Prolog?",
+      "opciones": [
+        "Orientado a objetos",
+        "Funcional",
+        "Imperativo estructurado",
+        "Lógico"
+      ],
+      "correcta": "D",
+      "explicacion": "Se escriben hechos y reglas, y el motor busca las respuestas.",
+      "truco": ""
+    },
+    {
+      "id": "biit03-03",
+      "tipo": "test",
+      "pregunta": "¿Cómo se ejecuta normalmente un programa Java?",
+      "opciones": [
+        "Se compila directamente a código máquina de cada CPU",
+        "Se interpreta línea a línea sin compilar",
+        "Solo funciona en el navegador",
+        "Se compila a bytecode y lo ejecuta la máquina virtual de Java (JVM)"
+      ],
+      "correcta": "D",
+      "explicacion": "Así se consigue «escribe una vez, ejecuta en cualquier parte». La JVM usa compilación JIT para acelerar.",
+      "truco": ""
+    },
+    {
+      "id": "biit03-04",
+      "tipo": "test",
+      "pregunta": "¿Qué añade TypeScript a JavaScript?",
+      "opciones": [
+        "Hilos reales",
+        "Ejecución en el servidor",
+        "Tipado estático opcional que se comprueba al compilar",
+        "Recolector de basura"
+      ],
+      "correcta": "C",
+      "explicacion": "TypeScript se transpila a JavaScript; los tipos desaparecen en el código final.",
+      "truco": ""
+    },
+    {
+      "id": "biit03-05",
+      "tipo": "test",
+      "pregunta": "¿Qué hace el recolector de basura?",
+      "opciones": [
+        "Limpia la caché del navegador",
+        "Elimina el código muerto al compilar",
+        "Libera automáticamente la memoria de los objetos que ya no se usan",
+        "Borra ficheros temporales del disco"
+      ],
+      "correcta": "C",
+      "explicacion": "Lo tienen Java, C#, Python o JavaScript. En C hay que liberar la memoria a mano.",
+      "truco": ""
+    },
+    {
+      "id": "biit03-06",
+      "tipo": "test",
+      "pregunta": "¿Qué lenguaje es declarativo?",
+      "opciones": [
+        "Pascal",
+        "SQL",
+        "C",
+        "Ensamblador"
+      ],
+      "correcta": "B",
+      "explicacion": "En SQL dices qué datos quieres, no cómo buscarlos paso a paso.",
+      "truco": "Declarativo = qué; imperativo = cómo."
+    },
+    {
+      "id": "biit03-07",
+      "tipo": "test",
+      "pregunta": "¿Cómo gestiona Rust la memoria sin recolector de basura?",
+      "opciones": [
+        "Con un intérprete",
+        "No usa memoria dinámica",
+        "Con un sistema de propiedad (ownership) y préstamos comprobado al compilar",
+        "Liberándola a mano con free"
+      ],
+      "correcta": "C",
+      "explicacion": "Así evita errores como el uso después de liberar o las condiciones de carrera.",
+      "truco": ""
+    },
+    {
+      "id": "biit03-08",
+      "tipo": "test",
+      "pregunta": "¿Qué tipo de tipado tiene Python?",
+      "opciones": [
+        "Dinámico y fuerte",
+        "Estático y fuerte",
+        "Sin tipos",
+        "Estático y débil"
+      ],
+      "correcta": "A",
+      "explicacion": "Dinámico: el tipo se decide al ejecutar. Fuerte: no convierte tipos sin avisar ('1' + 1 da error).",
+      "truco": ""
+    },
+    {
+      "id": "biit03-09",
+      "tipo": "test",
+      "pregunta": "¿Qué es el polimorfismo en orientación a objetos?",
+      "opciones": [
+        "Ocultar los datos internos de una clase",
+        "Que objetos de clases distintas respondan al mismo mensaje cada uno a su manera",
+        "Crear una clase a partir de otra",
+        "Tener varias bases de datos"
+      ],
+      "correcta": "B",
+      "explicacion": "Ocultar datos es encapsulación y crear una clase a partir de otra, herencia.",
+      "truco": ""
+    },
+    {
+      "id": "biit03-10",
+      "tipo": "test",
+      "pregunta": "¿Qué paradigma usa JavaScript en el navegador para reaccionar a clics y teclas?",
+      "opciones": [
+        "Programación lógica",
+        "Programación por lotes",
+        "Programación orientada a eventos",
+        "Programación concurrente con procesos pesados"
+      ],
+      "correcta": "C",
+      "explicacion": "Un bucle de eventos ejecuta las funciones registradas cuando ocurre cada evento.",
+      "truco": ""
+    }
+  ]
+}

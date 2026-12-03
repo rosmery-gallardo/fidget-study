@@ -1,0 +1,154 @@
+{
+  "meta": {
+    "nombre": "II.1 · Tecnologías actuales de ordenadores y computación en la nube",
+    "grupo": "temario",
+    "bloque": "II",
+    "tema": 1,
+    "prioridad": 401,
+    "descripcion": "Refuerzo del Bloque II, tema 1: preguntas escritas para Fidget Study.",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "biit01-01",
+      "tipo": "test",
+      "pregunta": "En la nube, ¿qué ofrece el modelo SaaS?",
+      "opciones": [
+        "Una aplicación completa lista para usar",
+        "Solo máquinas virtuales y redes",
+        "Solo almacenamiento en bruto",
+        "Una plataforma para desplegar tu propio código"
+      ],
+      "correcta": "A",
+      "explicacion": "IaaS da infraestructura (máquinas, redes), PaaS una plataforma para tu código y SaaS la aplicación terminada (por ejemplo, el correo web).",
+      "truco": "IaaS < PaaS < SaaS: cada vez gestionas menos."
+    },
+    {
+      "id": "biit01-02",
+      "tipo": "test",
+      "pregunta": "¿Cuál NO es una característica esencial de la nube según el NIST?",
+      "opciones": [
+        "Que el cliente sea dueño del hardware físico",
+        "Autoservicio bajo demanda",
+        "Elasticidad rápida",
+        "Servicio medido (pago por uso)"
+      ],
+      "correcta": "A",
+      "explicacion": "Las cinco del NIST: autoservicio bajo demanda, acceso amplio por red, agrupación de recursos, elasticidad rápida y servicio medido.",
+      "truco": ""
+    },
+    {
+      "id": "biit01-03",
+      "tipo": "test",
+      "pregunta": "¿Qué es una nube híbrida?",
+      "opciones": [
+        "La combinación de una nube privada y una pública que funcionan juntas",
+        "Una nube solo para dos organismos",
+        "Una nube sin conexión a internet",
+        "Un servidor con dos discos"
+      ],
+      "correcta": "A",
+      "explicacion": "La nube comunitaria es la que comparten varias organizaciones con intereses comunes.",
+      "truco": ""
+    },
+    {
+      "id": "biit01-04",
+      "tipo": "test",
+      "pregunta": "¿Qué caracteriza a la arquitectura de Von Neumann?",
+      "opciones": [
+        "No tiene unidad de control",
+        "Datos e instrucciones van en memorias separadas",
+        "Solo funciona con procesadores cuánticos",
+        "Datos e instrucciones se guardan en la misma memoria"
+      ],
+      "correcta": "D",
+      "explicacion": "Separar las dos memorias es la arquitectura Harvard, habitual en microcontroladores.",
+      "truco": "Von Neumann: una sola memoria."
+    },
+    {
+      "id": "biit01-05",
+      "tipo": "test",
+      "pregunta": "¿Qué dice la ley de Moore?",
+      "opciones": [
+        "Que añadir personas retrasa los proyectos",
+        "Que el precio de la memoria baja a la mitad cada mes",
+        "Que la velocidad de la red se duplica cada año",
+        "Que el número de transistores de un chip se duplica aproximadamente cada dos años"
+      ],
+      "correcta": "D",
+      "explicacion": "La última opción es la ley de Brooks, de gestión de proyectos.",
+      "truco": ""
+    },
+    {
+      "id": "biit01-06",
+      "tipo": "test",
+      "pregunta": "¿En qué unidad se mide el rendimiento de los superordenadores en la lista TOP500?",
+      "opciones": [
+        "MIPS de memoria",
+        "FLOPS (operaciones en coma flotante por segundo)",
+        "Hercios de pantalla",
+        "Baudios"
+      ],
+      "correcta": "B",
+      "explicacion": "Los más potentes ya superan el exaFLOPS (10^18 FLOPS).",
+      "truco": ""
+    },
+    {
+      "id": "biit01-07",
+      "tipo": "test",
+      "pregunta": "¿Qué es el escalado horizontal?",
+      "opciones": [
+        "Añadir más máquinas o nodos para repartir la carga",
+        "Reducir el número de servidores",
+        "Poner más memoria o CPU en la misma máquina",
+        "Cambiar de sistema operativo"
+      ],
+      "correcta": "A",
+      "explicacion": "Poner más recursos en la misma máquina es el escalado vertical.",
+      "truco": "Horizontal = más máquinas; vertical = máquina más grande."
+    },
+    {
+      "id": "biit01-08",
+      "tipo": "test",
+      "pregunta": "¿Para qué sirve la memoria caché?",
+      "opciones": [
+        "Guarda los ficheros de forma permanente",
+        "Solo guarda la BIOS",
+        "Es una memoria pequeña y muy rápida que guarda los datos más usados cerca de la CPU",
+        "Sustituye al disco duro"
+      ],
+      "correcta": "C",
+      "explicacion": "Suele organizarse en niveles L1, L2 y L3, del más rápido y pequeño al más lento y grande.",
+      "truco": ""
+    },
+    {
+      "id": "biit01-09",
+      "tipo": "test",
+      "pregunta": "¿Por qué se usan GPU para entrenar modelos de IA?",
+      "opciones": [
+        "Porque no necesitan memoria",
+        "Porque tienen más disco duro",
+        "Porque hacen muchísimas operaciones en paralelo",
+        "Porque consumen menos que cualquier CPU"
+      ],
+      "correcta": "C",
+      "explicacion": "El entrenamiento se basa en multiplicaciones de matrices, que se reparten muy bien entre miles de núcleos.",
+      "truco": ""
+    },
+    {
+      "id": "biit01-10",
+      "tipo": "test",
+      "pregunta": "¿Dónde está el superordenador MareNostrum 5?",
+      "opciones": [
+        "En el Barcelona Supercomputing Center",
+        "En la Universidad de Salamanca",
+        "En el CERN de Ginebra",
+        "En el CPD del Ministerio de Hacienda"
+      ],
+      "correcta": "A",
+      "explicacion": "Es uno de los superordenadores de la red europea EuroHPC.",
+      "truco": ""
+    }
+  ]
+}

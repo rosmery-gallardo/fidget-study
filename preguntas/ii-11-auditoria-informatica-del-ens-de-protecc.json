@@ -1,0 +1,154 @@
+{
+  "meta": {
+    "nombre": "II.11 · Auditoría informática, del ENS, de protección de datos y de seguridad física",
+    "grupo": "temario",
+    "bloque": "II",
+    "tema": 11,
+    "prioridad": 411,
+    "descripcion": "Refuerzo del Bloque II, tema 11: preguntas escritas para Fidget Study.",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "biit11-01",
+      "tipo": "test",
+      "pregunta": "¿Cada cuánto deben pasar los sistemas de categoría media o alta una auditoría ordinaria del ENS?",
+      "opciones": [
+        "Solo una vez",
+        "Cada cinco años",
+        "Cada año",
+        "Al menos cada dos años"
+      ],
+      "correcta": "D",
+      "explicacion": "Los de categoría básica pueden hacer una autoevaluación. También hay que auditar tras cambios importantes.",
+      "truco": ""
+    },
+    {
+      "id": "biit11-02",
+      "tipo": "test",
+      "pregunta": "¿Qué es COBIT?",
+      "opciones": [
+        "Un lenguaje de programación",
+        "Un marco de gobierno y gestión de las TI publicado por ISACA",
+        "Un antivirus",
+        "Una norma de cableado"
+      ],
+      "correcta": "B",
+      "explicacion": "ISACA también da la certificación CISA de auditoría de sistemas.",
+      "truco": ""
+    },
+    {
+      "id": "biit11-03",
+      "tipo": "test",
+      "pregunta": "¿Qué norma ISO da directrices para auditar sistemas de gestión?",
+      "opciones": [
+        "ISO 27002",
+        "ISO 22301",
+        "ISO 19011",
+        "ISO 9000"
+      ],
+      "correcta": "C",
+      "explicacion": "Sirve para auditar, por ejemplo, un sistema de gestión ISO 27001 o ISO 9001.",
+      "truco": ""
+    },
+    {
+      "id": "biit11-04",
+      "tipo": "test",
+      "pregunta": "¿Qué requisito fundamental debe cumplir el equipo auditor?",
+      "opciones": [
+        "Pertenecer al área auditada",
+        "Ser el administrador del sistema",
+        "Ser independiente del área que audita",
+        "No tener formación técnica"
+      ],
+      "correcta": "C",
+      "explicacion": "Sin independencia, la opinión de la auditoría pierde valor.",
+      "truco": ""
+    },
+    {
+      "id": "biit11-05",
+      "tipo": "test",
+      "pregunta": "¿Qué son las CAAT?",
+      "opciones": [
+        "Técnicas de auditoría asistidas por ordenador",
+        "Cables de red",
+        "Certificados de firma",
+        "Normas de cableado"
+      ],
+      "correcta": "A",
+      "explicacion": "Por ejemplo, programas que analizan todos los registros en lugar de una muestra.",
+      "truco": ""
+    },
+    {
+      "id": "biit11-06",
+      "tipo": "test",
+      "pregunta": "¿Qué tipo de evidencia debe reunir el auditor?",
+      "opciones": [
+        "Cualquiera, sin comprobar",
+        "Solo la que aporte el auditado",
+        "Solo verbal",
+        "Suficiente y adecuada"
+      ],
+      "correcta": "D",
+      "explicacion": "Suficiente en cantidad y adecuada en calidad y relevancia.",
+      "truco": ""
+    },
+    {
+      "id": "biit11-07",
+      "tipo": "test",
+      "pregunta": "¿Qué es una pista de auditoría?",
+      "opciones": [
+        "El registro de quién hizo qué y cuándo en un sistema",
+        "Un camino del CPD",
+        "Un tipo de cable",
+        "Una contraseña"
+      ],
+      "correcta": "A",
+      "explicacion": "Permite reconstruir hechos y apoya la trazabilidad del ENS.",
+      "truco": ""
+    },
+    {
+      "id": "biit11-08",
+      "tipo": "test",
+      "pregunta": "¿Qué medida es de seguridad física en un CPD?",
+      "opciones": [
+        "Control de acceso, SAI y detección y extinción de incendios",
+        "Cifrado de la base de datos",
+        "Contraseñas robustas",
+        "Antivirus en los equipos"
+      ],
+      "correcta": "A",
+      "explicacion": "Las demás son medidas lógicas.",
+      "truco": ""
+    },
+    {
+      "id": "biit11-09",
+      "tipo": "test",
+      "pregunta": "¿Qué opinión emite un auditor si encuentra incumplimientos que no afectan al conjunto?",
+      "opciones": [
+        "Favorable con salvedades",
+        "Denegada",
+        "Desfavorable",
+        "Favorable sin salvedades"
+      ],
+      "correcta": "A",
+      "explicacion": "Denegada es cuando no puede opinar por falta de evidencia.",
+      "truco": ""
+    },
+    {
+      "id": "biit11-10",
+      "tipo": "test",
+      "pregunta": "En protección de datos, ¿qué principio obliga al responsable a poder demostrar que cumple el RGPD?",
+      "opciones": [
+        "Exactitud",
+        "Limitación del plazo",
+        "Minimización de datos",
+        "Responsabilidad proactiva"
+      ],
+      "correcta": "D",
+      "explicacion": "Las auditorías y los registros de actividades ayudan a demostrarlo.",
+      "truco": ""
+    }
+  ]
+}

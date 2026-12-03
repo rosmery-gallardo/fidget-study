@@ -1,0 +1,154 @@
+{
+  "meta": {
+    "nombre": "II.5 · Bases de datos relacionales, ANSI/SPARC y SQL",
+    "grupo": "temario",
+    "bloque": "II",
+    "tema": 5,
+    "prioridad": 405,
+    "descripcion": "Refuerzo del Bloque II, tema 5: preguntas escritas para Fidget Study.",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "biit05-01",
+      "tipo": "test",
+      "pregunta": "¿Qué tres niveles define la arquitectura ANSI/SPARC?",
+      "opciones": [
+        "Externo, conceptual e interno",
+        "Tablas, vistas e índices",
+        "Cliente, servidor y red",
+        "Físico, enlace y red"
+      ],
+      "correcta": "A",
+      "explicacion": "El externo son las vistas de cada usuario, el conceptual el esquema global y el interno cómo se guarda físicamente.",
+      "truco": ""
+    },
+    {
+      "id": "biit05-02",
+      "tipo": "test",
+      "pregunta": "¿Qué es la independencia física de datos?",
+      "opciones": [
+        "Cambiar las vistas sin tocar las tablas",
+        "Cambiar cómo se almacenan los datos sin afectar al esquema conceptual",
+        "Que cada tabla tenga su propio disco",
+        "Que los datos estén en otro edificio"
+      ],
+      "correcta": "B",
+      "explicacion": "La independencia lógica es cambiar el esquema conceptual sin afectar a las vistas externas.",
+      "truco": ""
+    },
+    {
+      "id": "biit05-03",
+      "tipo": "test",
+      "pregunta": "¿Qué significa la «I» de ACID?",
+      "opciones": [
+        "Integridad",
+        "Aislamiento",
+        "Indexación",
+        "Inmutabilidad"
+      ],
+      "correcta": "B",
+      "explicacion": "Atomicidad, Consistencia, Aislamiento (Isolation) y Durabilidad.",
+      "truco": ""
+    },
+    {
+      "id": "biit05-04",
+      "tipo": "test",
+      "pregunta": "¿A qué sublenguaje de SQL pertenece GRANT?",
+      "opciones": [
+        "DDL (definición de datos)",
+        "DCL (control de datos)",
+        "DML (manipulación de datos)",
+        "TCL (control de transacciones)"
+      ],
+      "correcta": "B",
+      "explicacion": "DDL: CREATE, ALTER, DROP. DML: SELECT, INSERT, UPDATE, DELETE. TCL: COMMIT, ROLLBACK.",
+      "truco": ""
+    },
+    {
+      "id": "biit05-05",
+      "tipo": "test",
+      "pregunta": "¿Qué garantiza una clave foránea?",
+      "opciones": [
+        "Que la consulta sea más rápida",
+        "Que no haya valores repetidos en la tabla",
+        "Que los datos estén cifrados",
+        "La integridad referencial: el valor debe existir en la tabla relacionada"
+      ],
+      "correcta": "D",
+      "explicacion": "Con ON DELETE CASCADE, al borrar la fila padre se borran también las hijas.",
+      "truco": ""
+    },
+    {
+      "id": "biit05-06",
+      "tipo": "test",
+      "pregunta": "¿Para qué sirve HAVING?",
+      "opciones": [
+        "Para unir dos tablas",
+        "Para ordenar resultados",
+        "Para filtrar filas antes de agrupar",
+        "Para filtrar grupos después de un GROUP BY"
+      ],
+      "correcta": "D",
+      "explicacion": "WHERE filtra filas; HAVING filtra grupos, por ejemplo HAVING COUNT(*) > 5.",
+      "truco": "WHERE antes, HAVING después de agrupar."
+    },
+    {
+      "id": "biit05-07",
+      "tipo": "test",
+      "pregunta": "¿Qué devuelve un LEFT JOIN?",
+      "opciones": [
+        "Solo las filas que coinciden en las dos tablas",
+        "El producto cartesiano",
+        "Todas las filas de la tabla derecha",
+        "Todas las filas de la tabla izquierda, con las coincidencias de la derecha o NULL si no hay"
+      ],
+      "correcta": "D",
+      "explicacion": "Solo las coincidencias es INNER JOIN; el producto cartesiano es CROSS JOIN.",
+      "truco": ""
+    },
+    {
+      "id": "biit05-08",
+      "tipo": "test",
+      "pregunta": "¿Qué elimina la tercera forma normal?",
+      "opciones": [
+        "Todas las claves foráneas",
+        "Los grupos repetitivos",
+        "Las dependencias parciales de una clave compuesta",
+        "Las dependencias transitivas de atributos no clave"
+      ],
+      "correcta": "D",
+      "explicacion": "1FN quita grupos repetitivos; 2FN quita dependencias parciales; 3FN quita dependencias transitivas.",
+      "truco": ""
+    },
+    {
+      "id": "biit05-09",
+      "tipo": "test",
+      "pregunta": "¿Qué estándares permiten a una aplicación conectarse a distintos gestores de bases de datos?",
+      "opciones": [
+        "HTTP y FTP",
+        "ODBC y JDBC",
+        "XML y XSLT",
+        "SNMP y SMTP"
+      ],
+      "correcta": "B",
+      "explicacion": "JDBC es para Java; ODBC es independiente del lenguaje.",
+      "truco": ""
+    },
+    {
+      "id": "biit05-10",
+      "tipo": "test",
+      "pregunta": "¿Qué nivel de aislamiento evita las lecturas fantasma?",
+      "opciones": [
+        "READ COMMITTED",
+        "SERIALIZABLE",
+        "Ninguno",
+        "READ UNCOMMITTED"
+      ],
+      "correcta": "B",
+      "explicacion": "De menos a más: READ UNCOMMITTED, READ COMMITTED, REPEATABLE READ y SERIALIZABLE.",
+      "truco": ""
+    }
+  ]
+}

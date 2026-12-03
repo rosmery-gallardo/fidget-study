@@ -1,0 +1,154 @@
+{
+  "meta": {
+    "nombre": "II.16 · Gestión documental y de contenidos, sindicación, buscadores y SEO",
+    "grupo": "temario",
+    "bloque": "II",
+    "tema": 16,
+    "prioridad": 416,
+    "descripcion": "Refuerzo del Bloque II, tema 16: preguntas escritas para Fidget Study.",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "biit16-01",
+      "tipo": "test",
+      "pregunta": "¿Qué formatos se usan para la sindicación de contenidos?",
+      "opciones": [
+        "JPG y PNG",
+        "SQL y NoSQL",
+        "SMTP y POP3",
+        "RSS y Atom"
+      ],
+      "correcta": "D",
+      "explicacion": "Permiten suscribirse a una web y recibir sus novedades.",
+      "truco": ""
+    },
+    {
+      "id": "biit16-02",
+      "tipo": "test",
+      "pregunta": "¿Para qué sirve el fichero robots.txt?",
+      "opciones": [
+        "Para bloquear virus",
+        "Para acelerar la web",
+        "Para guardar contraseñas",
+        "Para indicar a los rastreadores qué partes de la web no deben rastrear"
+      ],
+      "correcta": "D",
+      "explicacion": "Es una indicación, no una protección: no sustituye al control de acceso.",
+      "truco": ""
+    },
+    {
+      "id": "biit16-03",
+      "tipo": "test",
+      "pregunta": "¿Qué hace una araña o rastreador (crawler)?",
+      "opciones": [
+        "Diseña páginas",
+        "Repara enlaces rotos",
+        "Recorre las webs siguiendo enlaces para indexarlas",
+        "Cifra el tráfico"
+      ],
+      "correcta": "C",
+      "explicacion": "Los buscadores usan arañas, como Googlebot.",
+      "truco": ""
+    },
+    {
+      "id": "biit16-04",
+      "tipo": "test",
+      "pregunta": "¿Qué diferencia al SEO del SEM?",
+      "opciones": [
+        "El SEM solo es para redes sociales",
+        "Son lo mismo",
+        "El SEO es de pago y el SEM gratuito",
+        "El SEO mejora el posicionamiento natural; el SEM es publicidad de pago en buscadores"
+      ],
+      "correcta": "D",
+      "explicacion": "Para el SEO cuentan, entre otras cosas, el contenido, los enlaces, la velocidad y la accesibilidad.",
+      "truco": ""
+    },
+    {
+      "id": "biit16-05",
+      "tipo": "test",
+      "pregunta": "¿Qué es un sitemap XML?",
+      "opciones": [
+        "Un esquema de base de datos",
+        "Un diagrama de red",
+        "Un mapa físico del CPD",
+        "Un fichero que lista las URL de una web para ayudar a los buscadores"
+      ],
+      "correcta": "D",
+      "explicacion": "Se puede indicar en el propio robots.txt.",
+      "truco": ""
+    },
+    {
+      "id": "biit16-06",
+      "tipo": "test",
+      "pregunta": "¿Qué es un flujo de trabajo (workflow) en gestión documental?",
+      "opciones": [
+        "La secuencia automatizada de pasos y personas por la que pasa un documento",
+        "Un tipo de cable",
+        "Un buscador",
+        "Una copia de seguridad"
+      ],
+      "correcta": "A",
+      "explicacion": "Por ejemplo: redactar, revisar, aprobar y publicar.",
+      "truco": ""
+    },
+    {
+      "id": "biit16-07",
+      "tipo": "test",
+      "pregunta": "¿Qué es un CMS?",
+      "opciones": [
+        "Un sistema de gestión de contenidos para crear y publicar webs sin programar",
+        "Un tipo de firewall",
+        "Un gestor de nóminas",
+        "Un sistema de cableado"
+      ],
+      "correcta": "A",
+      "explicacion": "Ejemplos: Drupal, WordPress o Joomla.",
+      "truco": ""
+    },
+    {
+      "id": "biit16-08",
+      "tipo": "test",
+      "pregunta": "¿Qué es Dublin Core?",
+      "opciones": [
+        "Un lenguaje de programación",
+        "Un conjunto de metadatos para describir recursos: título, autor, fecha…",
+        "Un procesador",
+        "Un protocolo de red"
+      ],
+      "correcta": "B",
+      "explicacion": "Los metadatos facilitan buscar y conservar los documentos.",
+      "truco": ""
+    },
+    {
+      "id": "biit16-09",
+      "tipo": "test",
+      "pregunta": "¿Qué es una wiki?",
+      "opciones": [
+        "Un sitio web que varias personas editan de forma colaborativa",
+        "Una base de datos relacional",
+        "Un antivirus",
+        "Un tipo de servidor de correo"
+      ],
+      "correcta": "A",
+      "explicacion": "Guarda el historial de versiones de cada página.",
+      "truco": ""
+    },
+    {
+      "id": "biit16-10",
+      "tipo": "test",
+      "pregunta": "¿Qué funciones básicas ofrece un sistema de gestión documental?",
+      "opciones": [
+        "Solo imprimir",
+        "Solo comprimir ficheros",
+        "Solo enviar correos",
+        "Control de versiones, metadatos, búsqueda, permisos y ciclo de vida del documento"
+      ],
+      "correcta": "D",
+      "explicacion": "En la Administración se completa con el archivo electrónico y las normas de conservación.",
+      "truco": ""
+    }
+  ]
+}

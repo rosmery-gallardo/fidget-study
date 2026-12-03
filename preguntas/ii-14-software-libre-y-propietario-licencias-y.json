@@ -1,0 +1,154 @@
+{
+  "meta": {
+    "nombre": "II.14 · Software libre y propietario, licencias y protección jurídica de los programas",
+    "grupo": "temario",
+    "bloque": "II",
+    "tema": 14,
+    "prioridad": 414,
+    "descripcion": "Refuerzo del Bloque II, tema 14: preguntas escritas para Fidget Study.",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "biit14-01",
+      "tipo": "test",
+      "pregunta": "¿Qué caracteriza a la licencia GPL?",
+      "opciones": [
+        "Prohíbe el uso comercial",
+        "Permite cerrar el código derivado",
+        "Es una licencia propietaria",
+        "Es copyleft: las obras derivadas que se distribuyan deben mantener la misma licencia"
+      ],
+      "correcta": "D",
+      "explicacion": "Las licencias permisivas, como MIT o BSD, sí permiten integrar el código en software cerrado.",
+      "truco": ""
+    },
+    {
+      "id": "biit14-02",
+      "tipo": "test",
+      "pregunta": "¿Qué licencia creó la Comisión Europea para el software de las Administraciones?",
+      "opciones": [
+        "GPL",
+        "Apache",
+        "Creative Commons BY",
+        "EUPL"
+      ],
+      "correcta": "D",
+      "explicacion": "La EUPL tiene versiones oficiales en todos los idiomas de la UE.",
+      "truco": ""
+    },
+    {
+      "id": "biit14-03",
+      "tipo": "test",
+      "pregunta": "Según la Ley de Propiedad Intelectual, ¿cómo se protegen los programas de ordenador?",
+      "opciones": [
+        "Como obras literarias, mediante derechos de autor",
+        "Solo mediante patentes",
+        "No están protegidos",
+        "Como marcas comerciales"
+      ],
+      "correcta": "A",
+      "explicacion": "Lo regula el Real Decreto Legislativo 1/1996, que aprueba el texto refundido de la Ley de Propiedad Intelectual.",
+      "truco": ""
+    },
+    {
+      "id": "biit14-04",
+      "tipo": "test",
+      "pregunta": "¿Cuántas libertades del software libre define la Free Software Foundation?",
+      "opciones": [
+        "Una: no pagar",
+        "Siete",
+        "Cuatro: usar, estudiar y modificar, distribuir copias y distribuir versiones mejoradas",
+        "Dos"
+      ],
+      "correcta": "C",
+      "explicacion": "Se numeran de la 0 a la 3. Estudiar y modificar exige acceso al código fuente.",
+      "truco": ""
+    },
+    {
+      "id": "biit14-05",
+      "tipo": "test",
+      "pregunta": "¿Qué es el freeware?",
+      "opciones": [
+        "Software gratuito que no tiene por qué ser libre ni dar el código fuente",
+        "Software de pago",
+        "Software del Estado",
+        "Software libre siempre"
+      ],
+      "correcta": "A",
+      "explicacion": "Gratis no es lo mismo que libre.",
+      "truco": ""
+    },
+    {
+      "id": "biit14-06",
+      "tipo": "test",
+      "pregunta": "¿Qué permite la LGPL frente a la GPL?",
+      "opciones": [
+        "Cerrar el código de la propia biblioteca",
+        "Cobrar por cada copia",
+        "Prohibir su uso",
+        "Enlazar la biblioteca desde programas propietarios"
+      ],
+      "correcta": "D",
+      "explicacion": "Es habitual en bibliotecas.",
+      "truco": ""
+    },
+    {
+      "id": "biit14-07",
+      "tipo": "test",
+      "pregunta": "¿Qué es el DRM?",
+      "opciones": [
+        "Tecnologías que controlan el uso y la copia de contenidos digitales",
+        "Un tipo de licencia libre",
+        "Un protocolo de red",
+        "Un formato de imagen"
+      ],
+      "correcta": "A",
+      "explicacion": "Digital Rights Management: gestión de derechos digitales.",
+      "truco": ""
+    },
+    {
+      "id": "biit14-08",
+      "tipo": "test",
+      "pregunta": "Si una persona empleada crea un programa en el ejercicio de sus funciones, ¿quién tiene los derechos de explotación?",
+      "opciones": [
+        "El empleador, salvo pacto en contrario",
+        "El Estado en todos los casos",
+        "La persona empleada siempre",
+        "Nadie"
+      ],
+      "correcta": "A",
+      "explicacion": "Artículo 97.4 de la Ley de Propiedad Intelectual.",
+      "truco": ""
+    },
+    {
+      "id": "biit14-09",
+      "tipo": "test",
+      "pregunta": "¿Qué añade la licencia AGPL a la GPL?",
+      "opciones": [
+        "Prohíbe modificarlo",
+        "Solo sirve para documentación",
+        "Permite cerrar el código",
+        "Obliga a compartir el código también cuando el programa se ofrece como servicio por red"
+      ],
+      "correcta": "D",
+      "explicacion": "Así cubre las aplicaciones web, que no se «distribuyen» como un programa instalable.",
+      "truco": ""
+    },
+    {
+      "id": "biit14-10",
+      "tipo": "test",
+      "pregunta": "¿Qué licencia es permisiva?",
+      "opciones": [
+        "GPL v3",
+        "AGPL",
+        "EUPL",
+        "MIT"
+      ],
+      "correcta": "D",
+      "explicacion": "MIT, BSD y Apache son permisivas; GPL, AGPL y EUPL son copyleft.",
+      "truco": ""
+    }
+  ]
+}

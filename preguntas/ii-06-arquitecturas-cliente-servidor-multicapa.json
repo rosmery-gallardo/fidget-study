@@ -1,0 +1,154 @@
+{
+  "meta": {
+    "nombre": "II.6 · Arquitecturas cliente-servidor, multicapa y servicios web",
+    "grupo": "temario",
+    "bloque": "II",
+    "tema": 6,
+    "prioridad": 406,
+    "descripcion": "Refuerzo del Bloque II, tema 6: preguntas escritas para Fidget Study.",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "biit06-01",
+      "tipo": "test",
+      "pregunta": "¿Cuáles son las capas típicas de una arquitectura de tres capas?",
+      "opciones": [
+        "Física, enlace y red",
+        "Presentación, lógica de negocio y datos",
+        "Cliente, router y firewall",
+        "HTML, CSS y JavaScript"
+      ],
+      "correcta": "B",
+      "explicacion": "Separar las capas permite cambiar una sin tocar las demás y escalar cada una por separado.",
+      "truco": ""
+    },
+    {
+      "id": "biit06-02",
+      "tipo": "test",
+      "pregunta": "¿Qué es un cliente ligero?",
+      "opciones": [
+        "Un cliente que trabaja siempre sin red",
+        "Un cliente sin pantalla",
+        "Un cliente que apenas procesa y deja casi toda la lógica en el servidor",
+        "Un ordenador muy pequeño"
+      ],
+      "correcta": "C",
+      "explicacion": "Un navegador con una aplicación web es un ejemplo. El cliente pesado lleva mucha lógica en el equipo.",
+      "truco": ""
+    },
+    {
+      "id": "biit06-03",
+      "tipo": "test",
+      "pregunta": "En los servicios web SOAP, ¿qué describe el WSDL?",
+      "opciones": [
+        "Las contraseñas",
+        "Las operaciones del servicio, sus mensajes y cómo invocarlo",
+        "El diseño gráfico",
+        "La base de datos"
+      ],
+      "correcta": "B",
+      "explicacion": "SOAP usa mensajes XML; WSDL también es XML.",
+      "truco": ""
+    },
+    {
+      "id": "biit06-04",
+      "tipo": "test",
+      "pregunta": "¿Cuál es una característica de REST?",
+      "opciones": [
+        "Sin estado: cada petición lleva toda la información necesaria",
+        "Usa obligatoriamente XML y WSDL",
+        "Mantiene una sesión en el servidor por cada llamada",
+        "Solo funciona con el método POST"
+      ],
+      "correcta": "A",
+      "explicacion": "Trabaja con recursos identificados por URI y los métodos HTTP: GET, POST, PUT, DELETE…",
+      "truco": ""
+    },
+    {
+      "id": "biit06-05",
+      "tipo": "test",
+      "pregunta": "¿Qué método HTTP NO es idempotente?",
+      "opciones": [
+        "POST",
+        "DELETE",
+        "GET",
+        "PUT"
+      ],
+      "correcta": "A",
+      "explicacion": "Repetir un POST puede crear dos recursos; repetir un PUT deja el recurso igual.",
+      "truco": ""
+    },
+    {
+      "id": "biit06-06",
+      "tipo": "test",
+      "pregunta": "¿Qué código HTTP indica que se ha creado un recurso?",
+      "opciones": [
+        "201",
+        "500",
+        "200",
+        "404"
+      ],
+      "correcta": "A",
+      "explicacion": "200 correcto, 404 no encontrado, 500 error del servidor.",
+      "truco": "2xx bien, 4xx culpa del cliente, 5xx del servidor."
+    },
+    {
+      "id": "biit06-07",
+      "tipo": "test",
+      "pregunta": "¿Qué es el middleware?",
+      "opciones": [
+        "El sistema operativo del cliente",
+        "El software intermedio que conecta aplicaciones y servicios distintos",
+        "La placa base del servidor",
+        "Un tipo de virus"
+      ],
+      "correcta": "B",
+      "explicacion": "Ejemplos: colas de mensajes, servidores de aplicaciones o buses de servicios (ESB).",
+      "truco": ""
+    },
+    {
+      "id": "biit06-08",
+      "tipo": "test",
+      "pregunta": "¿Qué hace un balanceador de carga?",
+      "opciones": [
+        "Hace copias de seguridad",
+        "Cifra el disco",
+        "Asigna direcciones IP",
+        "Reparte las peticiones entre varios servidores"
+      ],
+      "correcta": "D",
+      "explicacion": "Mejora la disponibilidad: si un servidor cae, envía el tráfico a los demás.",
+      "truco": ""
+    },
+    {
+      "id": "biit06-09",
+      "tipo": "test",
+      "pregunta": "¿Qué formato de datos es el más habitual en las API REST actuales?",
+      "opciones": [
+        "CSV binario",
+        "SGML",
+        "JSON",
+        "WSDL"
+      ],
+      "correcta": "C",
+      "explicacion": "Es ligero y JavaScript lo lee directamente.",
+      "truco": ""
+    },
+    {
+      "id": "biit06-10",
+      "tipo": "test",
+      "pregunta": "¿Qué busca una arquitectura multidispositivo?",
+      "opciones": [
+        "Que cada dispositivo tenga su propio servidor",
+        "Que el mismo servicio funcione en móvil, tableta y ordenador",
+        "Duplicar la base de datos en cada equipo",
+        "Que solo se use desde el ordenador"
+      ],
+      "correcta": "B",
+      "explicacion": "Se apoya en diseño adaptable (responsive) y en una API común para todas las versiones.",
+      "truco": ""
+    }
+  ]
+}

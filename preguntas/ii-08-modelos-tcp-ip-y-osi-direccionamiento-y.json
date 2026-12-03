@@ -1,0 +1,154 @@
+{
+  "meta": {
+    "nombre": "II.8 · Modelos TCP/IP y OSI, direccionamiento y encaminamiento",
+    "grupo": "temario",
+    "bloque": "II",
+    "tema": 8,
+    "prioridad": 408,
+    "descripcion": "Refuerzo del Bloque II, tema 8: preguntas escritas para Fidget Study.",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "biit08-01",
+      "tipo": "test",
+      "pregunta": "¿Cuántas capas tiene el modelo OSI?",
+      "opciones": [
+        "5",
+        "9",
+        "4",
+        "7"
+      ],
+      "correcta": "D",
+      "explicacion": "Física, enlace, red, transporte, sesión, presentación y aplicación.",
+      "truco": "De abajo arriba: F-E-R-T-S-P-A."
+    },
+    {
+      "id": "biit08-02",
+      "tipo": "test",
+      "pregunta": "¿En qué capa OSI trabajan TCP y UDP?",
+      "opciones": [
+        "Enlace (capa 2)",
+        "Transporte (capa 4)",
+        "Red (capa 3)",
+        "Aplicación (capa 7)"
+      ],
+      "correcta": "B",
+      "explicacion": "IP trabaja en la capa de red.",
+      "truco": ""
+    },
+    {
+      "id": "biit08-03",
+      "tipo": "test",
+      "pregunta": "¿Cómo establece TCP una conexión?",
+      "opciones": [
+        "No establece conexión",
+        "Con un solo paquete",
+        "Con un mensaje ARP",
+        "Con el saludo en tres pasos: SYN, SYN-ACK y ACK"
+      ],
+      "correcta": "D",
+      "explicacion": "UDP no establece conexión: es más rápido pero no garantiza la entrega.",
+      "truco": ""
+    },
+    {
+      "id": "biit08-04",
+      "tipo": "test",
+      "pregunta": "¿Cuántas direcciones de equipo utilizables tiene una subred /26?",
+      "opciones": [
+        "64",
+        "30",
+        "126",
+        "62"
+      ],
+      "correcta": "D",
+      "explicacion": "Quedan 6 bits para equipos: 2^6 = 64, menos la dirección de red y la de difusión.",
+      "truco": "2^(32−prefijo) − 2."
+    },
+    {
+      "id": "biit08-05",
+      "tipo": "test",
+      "pregunta": "¿Qué rango de direcciones IPv4 es privado?",
+      "opciones": [
+        "192.168.0.0/16",
+        "1.1.1.0/24",
+        "200.0.0.0/8",
+        "8.8.8.0/24"
+      ],
+      "correcta": "A",
+      "explicacion": "Los privados de la RFC 1918 son 10.0.0.0/8, 172.16.0.0/12 y 192.168.0.0/16.",
+      "truco": ""
+    },
+    {
+      "id": "biit08-06",
+      "tipo": "test",
+      "pregunta": "¿Cuántos bits tiene una dirección IPv6?",
+      "opciones": [
+        "32",
+        "64",
+        "256",
+        "128"
+      ],
+      "correcta": "D",
+      "explicacion": "Se escribe en ocho grupos hexadecimales separados por dos puntos.",
+      "truco": ""
+    },
+    {
+      "id": "biit08-07",
+      "tipo": "test",
+      "pregunta": "¿Qué hace el protocolo ARP?",
+      "opciones": [
+        "Averigua la dirección MAC que corresponde a una dirección IP",
+        "Cifra los paquetes",
+        "Traduce nombres a direcciones IP",
+        "Asigna direcciones IP automáticamente"
+      ],
+      "correcta": "A",
+      "explicacion": "Los nombres los traduce DNS y las IP las asigna DHCP. En IPv6, ARP se sustituye por NDP.",
+      "truco": ""
+    },
+    {
+      "id": "biit08-08",
+      "tipo": "test",
+      "pregunta": "¿Qué puerto usa por defecto HTTPS?",
+      "opciones": [
+        "80",
+        "443",
+        "25",
+        "53"
+      ],
+      "correcta": "B",
+      "explicacion": "80 es HTTP, 53 DNS y 25 SMTP.",
+      "truco": ""
+    },
+    {
+      "id": "biit08-09",
+      "tipo": "test",
+      "pregunta": "¿Cuántas capas tiene el modelo TCP/IP clásico?",
+      "opciones": [
+        "7, igual que OSI",
+        "3",
+        "5 en todos los casos",
+        "4: acceso a red, internet, transporte y aplicación"
+      ],
+      "correcta": "D",
+      "explicacion": "Algunos libros lo explican con 5 capas al separar la física del enlace.",
+      "truco": ""
+    },
+    {
+      "id": "biit08-10",
+      "tipo": "test",
+      "pregunta": "¿Para qué sirve el campo TTL de un paquete IP?",
+      "opciones": [
+        "Para cifrar el paquete",
+        "Para evitar que un paquete dé vueltas sin fin: cada router lo resta y al llegar a 0 se descarta",
+        "Para indicar el puerto",
+        "Para indicar la prioridad"
+      ],
+      "correcta": "B",
+      "explicacion": "La herramienta traceroute se basa en él para descubrir los saltos del camino.",
+      "truco": ""
+    }
+  ]
+}

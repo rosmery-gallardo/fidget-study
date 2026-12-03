@@ -1,0 +1,154 @@
+{
+  "meta": {
+    "nombre": "II.9 · Lenguajes de marcas y de script: SGML, HTML, XML",
+    "grupo": "temario",
+    "bloque": "II",
+    "tema": 9,
+    "prioridad": 409,
+    "descripcion": "Refuerzo del Bloque II, tema 9: preguntas escritas para Fidget Study.",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "biit09-01",
+      "tipo": "test",
+      "pregunta": "¿De qué metalenguaje derivan HTML y XML?",
+      "opciones": [
+        "PostScript",
+        "SQL",
+        "JSON",
+        "SGML"
+      ],
+      "correcta": "D",
+      "explicacion": "SGML es la norma ISO 8879. XML es una versión simplificada de SGML.",
+      "truco": ""
+    },
+    {
+      "id": "biit09-02",
+      "tipo": "test",
+      "pregunta": "¿Cuándo es válido un documento XML, además de estar bien formado?",
+      "opciones": [
+        "Cuando cumple su DTD o esquema XSD",
+        "Cuando tiene colores",
+        "Cuando pesa menos de 1 MB",
+        "Cuando no tiene atributos"
+      ],
+      "correcta": "A",
+      "explicacion": "Bien formado: etiquetas bien cerradas y anidadas, y un único elemento raíz.",
+      "truco": "Bien formado = sintaxis; válido = sigue las reglas de su esquema."
+    },
+    {
+      "id": "biit09-03",
+      "tipo": "test",
+      "pregunta": "¿Para qué sirve XSLT?",
+      "opciones": [
+        "Para validar contraseñas",
+        "Para dibujar gráficos",
+        "Para transformar un documento XML en otro formato (HTML, otro XML, texto)",
+        "Para comprimir XML"
+      ],
+      "correcta": "C",
+      "explicacion": "Usa XPath para seleccionar los nodos que transforma.",
+      "truco": ""
+    },
+    {
+      "id": "biit09-04",
+      "tipo": "test",
+      "pregunta": "¿Qué es XPath?",
+      "opciones": [
+        "Un lenguaje para seleccionar nodos de un documento XML",
+        "Un protocolo de red",
+        "Un editor de texto",
+        "Un navegador"
+      ],
+      "correcta": "A",
+      "explicacion": "Ejemplo: /biblioteca/libro[@anio>2020]/titulo.",
+      "truco": ""
+    },
+    {
+      "id": "biit09-05",
+      "tipo": "test",
+      "pregunta": "¿Qué elemento HTML5 es semántico?",
+      "opciones": [
+        "<nav>",
+        "<b>",
+        "<span>",
+        "<div>"
+      ],
+      "correcta": "A",
+      "explicacion": "Otros: <header>, <main>, <article>, <section>, <footer>. Ayudan a los lectores de pantalla y al SEO.",
+      "truco": ""
+    },
+    {
+      "id": "biit09-06",
+      "tipo": "test",
+      "pregunta": "¿Qué es XHTML?",
+      "opciones": [
+        "HTML escrito siguiendo las reglas estrictas de XML",
+        "Un lenguaje de bases de datos",
+        "Una versión de CSS",
+        "HTML sin etiquetas"
+      ],
+      "correcta": "A",
+      "explicacion": "Exige cerrar todas las etiquetas y escribirlas en minúsculas.",
+      "truco": ""
+    },
+    {
+      "id": "biit09-07",
+      "tipo": "test",
+      "pregunta": "¿Qué es el DOM?",
+      "opciones": [
+        "La representación en árbol de la página que JavaScript puede leer y modificar",
+        "Un tipo de base de datos",
+        "Un servidor web",
+        "El dominio de la web"
+      ],
+      "correcta": "A",
+      "explicacion": "Por ejemplo, document.querySelector('h1') busca un nodo del DOM.",
+      "truco": ""
+    },
+    {
+      "id": "biit09-08",
+      "tipo": "test",
+      "pregunta": "¿Qué separa CSS del HTML?",
+      "opciones": [
+        "El servidor del cliente",
+        "La presentación (aspecto visual) de la estructura y el contenido",
+        "Los datos de la base de datos",
+        "El texto de las imágenes"
+      ],
+      "correcta": "B",
+      "explicacion": "Separarlos facilita el mantenimiento y la accesibilidad.",
+      "truco": ""
+    },
+    {
+      "id": "biit09-09",
+      "tipo": "test",
+      "pregunta": "¿Cuál es un lenguaje de script que se ejecuta en el servidor?",
+      "opciones": [
+        "HTML",
+        "SVG",
+        "CSS",
+        "PHP"
+      ],
+      "correcta": "D",
+      "explicacion": "JavaScript también puede ejecutarse en el servidor con Node.js.",
+      "truco": ""
+    },
+    {
+      "id": "biit09-10",
+      "tipo": "test",
+      "pregunta": "¿Qué es SVG?",
+      "opciones": [
+        "Un lenguaje de bases de datos",
+        "Un formato XML para gráficos vectoriales",
+        "Un protocolo de correo",
+        "Un formato de vídeo"
+      ],
+      "correcta": "B",
+      "explicacion": "Al ser vectorial, se ve nítido a cualquier tamaño.",
+      "truco": ""
+    }
+  ]
+}

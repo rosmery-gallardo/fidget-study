@@ -1,0 +1,154 @@
+{
+  "meta": {
+    "nombre": "II.2 · Sistemas operativos, también para dispositivos móviles",
+    "grupo": "temario",
+    "bloque": "II",
+    "tema": 2,
+    "prioridad": 402,
+    "descripcion": "Refuerzo del Bloque II, tema 2: preguntas escritas para Fidget Study.",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "biit02-01",
+      "tipo": "test",
+      "pregunta": "¿Qué es el quantum en la planificación Round Robin?",
+      "opciones": [
+        "El número de hilos",
+        "El tamaño de una página de memoria",
+        "El tiempo máximo que un proceso usa la CPU antes de ceder el turno",
+        "La prioridad del proceso"
+      ],
+      "correcta": "C",
+      "explicacion": "Si el quantum es muy pequeño, se pierde tiempo cambiando de proceso; si es muy grande, se comporta como FIFO.",
+      "truco": ""
+    },
+    {
+      "id": "biit02-02",
+      "tipo": "test",
+      "pregunta": "¿Cuál NO es una condición de Coffman para que haya interbloqueo?",
+      "opciones": [
+        "Espera circular",
+        "Retención y espera",
+        "Que haya memoria virtual",
+        "Exclusión mutua"
+      ],
+      "correcta": "C",
+      "explicacion": "Son cuatro: exclusión mutua, retención y espera, no expropiación y espera circular. Basta romper una para evitarlo.",
+      "truco": ""
+    },
+    {
+      "id": "biit02-03",
+      "tipo": "test",
+      "pregunta": "¿Qué es un fallo de página?",
+      "opciones": [
+        "Acceder a una página que no está en memoria principal, y el sistema la trae del disco",
+        "Un fallo del disco duro",
+        "Un error de impresión",
+        "Que un proceso termina mal"
+      ],
+      "correcta": "A",
+      "explicacion": "Es normal en la memoria virtual. Si ocurre continuamente, hablamos de hiperpaginación (thrashing).",
+      "truco": ""
+    },
+    {
+      "id": "biit02-04",
+      "tipo": "test",
+      "pregunta": "¿Qué diferencia a un hilo de un proceso?",
+      "opciones": [
+        "Los hilos tienen siempre su propia memoria separada",
+        "Los hilos solo existen en Windows",
+        "Los hilos de un mismo proceso comparten su espacio de memoria",
+        "Un proceso no puede tener hilos"
+      ],
+      "correcta": "C",
+      "explicacion": "Por eso crear y cambiar de hilo es más ligero, pero hay que sincronizar el acceso a los datos compartidos.",
+      "truco": ""
+    },
+    {
+      "id": "biit02-05",
+      "tipo": "test",
+      "pregunta": "¿Qué mecanismo propuso Dijkstra para sincronizar procesos?",
+      "opciones": [
+        "La paginación",
+        "El interfaz gráfico",
+        "El DMA",
+        "El semáforo"
+      ],
+      "correcta": "D",
+      "explicacion": "Tiene dos operaciones: esperar (P o wait) y señalar (V o signal).",
+      "truco": ""
+    },
+    {
+      "id": "biit02-06",
+      "tipo": "test",
+      "pregunta": "¿Qué tipo de núcleo tiene Linux?",
+      "opciones": [
+        "Microkernel puro",
+        "No tiene núcleo",
+        "Exokernel",
+        "Monolítico, aunque modular"
+      ],
+      "correcta": "D",
+      "explicacion": "Carga módulos (controladores) en caliente. Un microkernel deja casi todo fuera del núcleo.",
+      "truco": ""
+    },
+    {
+      "id": "biit02-07",
+      "tipo": "test",
+      "pregunta": "¿Sobre qué núcleo está construido Android?",
+      "opciones": [
+        "XNU (Darwin)",
+        "MS-DOS",
+        "Linux",
+        "Windows NT"
+      ],
+      "correcta": "C",
+      "explicacion": "iOS se basa en Darwin, con núcleo XNU.",
+      "truco": ""
+    },
+    {
+      "id": "biit02-08",
+      "tipo": "test",
+      "pregunta": "¿Qué sistema de ficheros es el habitual de Windows?",
+      "opciones": [
+        "NTFS",
+        "ext4",
+        "Btrfs",
+        "APFS"
+      ],
+      "correcta": "A",
+      "explicacion": "ext4 y Btrfs son de Linux y APFS es de Apple.",
+      "truco": ""
+    },
+    {
+      "id": "biit02-09",
+      "tipo": "test",
+      "pregunta": "¿Qué es la hiperpaginación (thrashing)?",
+      "opciones": [
+        "Copiar ficheros muy rápido",
+        "Un tipo de virus",
+        "Que el sistema pasa más tiempo moviendo páginas entre memoria y disco que ejecutando",
+        "Usar varios monitores"
+      ],
+      "correcta": "C",
+      "explicacion": "Se soluciona con más memoria o reduciendo el número de procesos activos.",
+      "truco": ""
+    },
+    {
+      "id": "biit02-10",
+      "tipo": "test",
+      "pregunta": "En un sistema operativo móvil, ¿para qué sirve el aislamiento (sandbox) de las apps?",
+      "opciones": [
+        "Para cambiar el idioma",
+        "Para ahorrar batería",
+        "Para que cada app solo acceda a sus datos y a los permisos concedidos",
+        "Para que las apps vayan más rápido"
+      ],
+      "correcta": "C",
+      "explicacion": "Junto con los permisos en tiempo de ejecución, protege los datos de otras apps y del sistema.",
+      "truco": ""
+    }
+  ]
+}

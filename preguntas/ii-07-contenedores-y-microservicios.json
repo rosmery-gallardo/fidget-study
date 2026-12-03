@@ -1,0 +1,154 @@
+{
+  "meta": {
+    "nombre": "II.7 · Contenedores y microservicios",
+    "grupo": "temario",
+    "bloque": "II",
+    "tema": 7,
+    "prioridad": 407,
+    "descripcion": "Refuerzo del Bloque II, tema 7: preguntas escritas para Fidget Study.",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "biit07-01",
+      "tipo": "test",
+      "pregunta": "¿En qué se diferencia un contenedor de una máquina virtual?",
+      "opciones": [
+        "El contenedor comparte el núcleo del sistema anfitrión y es más ligero",
+        "No hay diferencia",
+        "La máquina virtual no necesita hipervisor",
+        "El contenedor lleva su propio sistema operativo completo"
+      ],
+      "correcta": "A",
+      "explicacion": "Por eso un contenedor arranca en segundos y ocupa menos.",
+      "truco": ""
+    },
+    {
+      "id": "biit07-02",
+      "tipo": "test",
+      "pregunta": "En Docker, ¿qué es una imagen?",
+      "opciones": [
+        "Un disco físico",
+        "Un contenedor en ejecución",
+        "Una plantilla de solo lectura a partir de la cual se crean contenedores",
+        "Una foto de la pantalla"
+      ],
+      "correcta": "C",
+      "explicacion": "Se construye con un Dockerfile y se guarda en un registro, como Docker Hub.",
+      "truco": "Imagen = receta; contenedor = plato servido."
+    },
+    {
+      "id": "biit07-03",
+      "tipo": "test",
+      "pregunta": "¿Qué fichero describe cómo se construye una imagen Docker?",
+      "opciones": [
+        "docker.ini",
+        "manifest.xml",
+        "package.json",
+        "Dockerfile"
+      ],
+      "correcta": "D",
+      "explicacion": "Docker Compose (compose.yaml) define varios contenedores que trabajan juntos.",
+      "truco": ""
+    },
+    {
+      "id": "biit07-04",
+      "tipo": "test",
+      "pregunta": "¿Cuál es la unidad mínima que despliega Kubernetes?",
+      "opciones": [
+        "El pod",
+        "El nodo",
+        "El clúster",
+        "El namespace"
+      ],
+      "correcta": "A",
+      "explicacion": "Un pod tiene uno o varios contenedores que comparten red y almacenamiento.",
+      "truco": ""
+    },
+    {
+      "id": "biit07-05",
+      "tipo": "test",
+      "pregunta": "¿Qué hace el Horizontal Pod Autoscaler de Kubernetes?",
+      "opciones": [
+        "Cambia la CPU de cada nodo",
+        "Aumenta o reduce el número de pods según la carga",
+        "Actualiza el sistema operativo",
+        "Hace copias de seguridad"
+      ],
+      "correcta": "B",
+      "explicacion": "Suele basarse en el uso de CPU o en métricas personalizadas.",
+      "truco": ""
+    },
+    {
+      "id": "biit07-06",
+      "tipo": "test",
+      "pregunta": "¿Cuál es una característica de los microservicios?",
+      "opciones": [
+        "Toda la aplicación se despliega en un único bloque",
+        "Todos comparten una sola base de datos obligatoriamente",
+        "Solo se pueden escribir en Java",
+        "Cada servicio se despliega de forma independiente y gestiona sus propios datos"
+      ],
+      "correcta": "D",
+      "explicacion": "Lo contrario es la aplicación monolítica.",
+      "truco": ""
+    },
+    {
+      "id": "biit07-07",
+      "tipo": "test",
+      "pregunta": "¿Qué hace un API Gateway?",
+      "opciones": [
+        "Monitoriza la CPU",
+        "Es el punto de entrada único que dirige las peticiones a los microservicios",
+        "Cifra la base de datos",
+        "Guarda las imágenes Docker"
+      ],
+      "correcta": "B",
+      "explicacion": "También suele encargarse de la autenticación, los límites de peticiones y el registro.",
+      "truco": ""
+    },
+    {
+      "id": "biit07-08",
+      "tipo": "test",
+      "pregunta": "¿Para qué sirve el patrón circuit breaker?",
+      "opciones": [
+        "Para cortar las llamadas a un servicio que falla y evitar que el fallo se propague",
+        "Para cifrar comunicaciones",
+        "Para apagar los servidores por la noche",
+        "Para dividir la base de datos"
+      ],
+      "correcta": "A",
+      "explicacion": "Tras un tiempo, deja pasar alguna petición de prueba para ver si el servicio se ha recuperado.",
+      "truco": ""
+    },
+    {
+      "id": "biit07-09",
+      "tipo": "test",
+      "pregunta": "¿Qué herramientas se usan a menudo para monitorizar contenedores?",
+      "opciones": [
+        "Git y GitHub",
+        "Word y Excel",
+        "Prometheus para recoger métricas y Grafana para verlas",
+        "Nmap y Wireshark"
+      ],
+      "correcta": "C",
+      "explicacion": "Para los registros (logs) se usan herramientas como Elasticsearch, Loki o Fluentd.",
+      "truco": ""
+    },
+    {
+      "id": "biit07-10",
+      "tipo": "test",
+      "pregunta": "¿Qué es una service mesh, como Istio?",
+      "opciones": [
+        "Un lenguaje de programación",
+        "Una red Wi-Fi para servidores",
+        "Una capa que gestiona la comunicación entre microservicios: seguridad, tráfico y observabilidad",
+        "Un tipo de base de datos"
+      ],
+      "correcta": "C",
+      "explicacion": "Suele usar un proxy junto a cada servicio (patrón sidecar).",
+      "truco": ""
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "meta": {
+    "nombre": "II.4 · Inteligencia de negocio, almacenes de datos, OLTP y OLAP",
+    "grupo": "temario",
+    "bloque": "II",
+    "tema": 4,
+    "prioridad": 404,
+    "descripcion": "Refuerzo del Bloque II, tema 4: preguntas escritas para Fidget Study.",
+    "autor": "Fidget Study",
+    "legislacion_a_fecha": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "biit04-01",
+      "tipo": "test",
+      "pregunta": "¿Qué diferencia a OLAP de OLTP?",
+      "opciones": [
+        "OLTP es para informes de dirección",
+        "OLAP solo sirve para insertar datos",
+        "Son lo mismo",
+        "OLAP analiza grandes volúmenes de datos históricos; OLTP registra muchas transacciones pequeñas del día a día"
+      ],
+      "correcta": "D",
+      "explicacion": "Un sistema de nóminas o de registro es OLTP; un cuadro de análisis por años y provincias es OLAP.",
+      "truco": "OLTP = transacción; OLAP = análisis."
+    },
+    {
+      "id": "biit04-02",
+      "tipo": "test",
+      "pregunta": "Según Inmon, ¿cómo es un almacén de datos (data warehouse)?",
+      "opciones": [
+        "Volátil y sin histórico",
+        "Solo de un departamento",
+        "Normalizado al máximo y en tiempo real",
+        "Orientado a temas, integrado, variable en el tiempo y no volátil"
+      ],
+      "correcta": "D",
+      "explicacion": "No volátil: los datos se cargan y consultan, pero no se modifican uno a uno.",
+      "truco": ""
+    },
+    {
+      "id": "biit04-03",
+      "tipo": "test",
+      "pregunta": "¿Qué es un esquema en estrella?",
+      "opciones": [
+        "Varias tablas de hechos sin dimensiones",
+        "Una tabla de hechos en el centro rodeada de tablas de dimensiones",
+        "Un índice especial",
+        "Una red de servidores"
+      ],
+      "correcta": "B",
+      "explicacion": "Si las dimensiones se normalizan en más tablas, es un esquema en copo de nieve.",
+      "truco": ""
+    },
+    {
+      "id": "biit04-04",
+      "tipo": "test",
+      "pregunta": "¿Qué significa ETL?",
+      "opciones": [
+        "Encriptar, transmitir y leer",
+        "Evaluar, testear y lanzar",
+        "Extraer, transformar y cargar",
+        "Enviar, trazar y listar"
+      ],
+      "correcta": "C",
+      "explicacion": "Es el proceso que lleva los datos de los sistemas de origen al almacén.",
+      "truco": ""
+    },
+    {
+      "id": "biit04-05",
+      "tipo": "test",
+      "pregunta": "¿Qué es un data mart?",
+      "opciones": [
+        "Un informe en papel",
+        "Una tienda de datos en internet",
+        "Un tipo de base NoSQL",
+        "Un subconjunto del almacén pensado para un área o departamento"
+      ],
+      "correcta": "D",
+      "explicacion": "Por ejemplo, un data mart solo de recursos humanos.",
+      "truco": ""
+    },
+    {
+      "id": "biit04-06",
+      "tipo": "test",
+      "pregunta": "¿Qué operación OLAP baja de un nivel resumido a otro más detallado (de año a mes)?",
+      "opciones": [
+        "Pivot",
+        "Slice",
+        "Drill-down",
+        "Roll-up"
+      ],
+      "correcta": "C",
+      "explicacion": "Roll-up sube al nivel resumido; slice corta por un valor de una dimensión; pivot gira los ejes.",
+      "truco": ""
+    },
+    {
+      "id": "biit04-07",
+      "tipo": "test",
+      "pregunta": "¿Cuáles son las cuatro perspectivas del cuadro de mando integral de Kaplan y Norton?",
+      "opciones": [
+        "Corto, medio, largo plazo y riesgos",
+        "Seguridad, red, hardware y software",
+        "Financiera, clientes, procesos internos y aprendizaje y crecimiento",
+        "Ventas, compras, almacén y personal"
+      ],
+      "correcta": "C",
+      "explicacion": "En inglés se llama Balanced Scorecard.",
+      "truco": ""
+    },
+    {
+      "id": "biit04-08",
+      "tipo": "test",
+      "pregunta": "¿Qué es un EIS?",
+      "opciones": [
+        "Un protocolo de red",
+        "Un sistema de gestión de nóminas",
+        "Un sistema de información para la dirección, con indicadores clave fáciles de consultar",
+        "Un editor de imágenes"
+      ],
+      "correcta": "C",
+      "explicacion": "Un DSS (sistema de apoyo a la decisión) además permite simular escenarios.",
+      "truco": ""
+    },
+    {
+      "id": "biit04-09",
+      "tipo": "test",
+      "pregunta": "¿Qué es ROLAP?",
+      "opciones": [
+        "Un tipo de OLTP",
+        "Un lenguaje de consulta",
+        "OLAP que trabaja sobre una base de datos relacional",
+        "OLAP sobre cubos multidimensionales propios"
+      ],
+      "correcta": "C",
+      "explicacion": "MOLAP usa cubos multidimensionales precalculados; HOLAP combina los dos.",
+      "truco": ""
+    },
+    {
+      "id": "biit04-10",
+      "tipo": "test",
+      "pregunta": "¿Qué es un KPI en un cuadro de mando?",
+      "opciones": [
+        "Una clave primaria",
+        "Un indicador clave que mide si se cumple un objetivo",
+        "Un formato de fichero",
+        "Un tipo de servidor"
+      ],
+      "correcta": "B",
+      "explicacion": "Por ejemplo, el tiempo medio de resolución de un expediente.",
+      "truco": ""
+    }
+  ]
+}
