@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <!-- viewport: que el móvil no "aleje" la página. viewport-fit=cover: usar toda la pantalla,
+       incluida la zona de la cámara; el CSS deja margen con env(safe-area-inset-*) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Fidget Study</title>
+  <meta name="description" content="Fidget Study: estudia en bucles cortitos. App de estudio pensada para personas con TDAH.">
+  <!-- Color de la barra del navegador: el mismo crema del fondo, para que no se note el corte -->
+  <meta name="theme-color" content="#FBF8F3">
+  <!-- Vista previa al compartir el enlace (LinkedIn, WhatsApp…): las redes necesitan la dirección completa de la imagen -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fidget Study: estudia oposiciones en bucles cortitos">
+  <meta property="og:description" content="App gratuita y accesible para preparar oposiciones, pensada para personas con TDAH. Funciona sin conexión.">
+  <meta property="og:url" content="https://rosmery-gallardo.github.io/fidget-study/">
+  <meta property="og:image" content="https://rosmery-gallardo.github.io/fidget-study/docs/vista-previa-github.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="Pantalla de inicio de Fidget Study junto al título de la app">
+  <meta property="og:locale" content="es_ES">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- El manifest dice al móvil cómo instalarla: nombre, icono, colores y pantalla completa -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="iconos/icono-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="iconos/icono-192.png">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <!-- Toda la app se dibuja dentro de este contenedor desde app.js -->
+  <main id="app"></main>
+  <!-- Zona invisible para avisos de lectores de pantalla ("Correcto. Más 10 XP"). Está fuera de #app
+       para que el lector no vuelva a leer toda la pantalla cada vez que se redibuja. -->
+  <div id="anuncios" class="oculto-visual" role="status" aria-live="polite"></div>
+
+  <!-- ts-fsrs (repaso espaciado, licencia MIT) es una librería clásica: crea la variable global FSRS.
+       Está copiada en vendor/ y no se carga de internet, para que funcione sin conexión. -->
+  <script src="vendor/ts-fsrs.umd.js"></script>
+  <!-- La app está dividida en módulos (carpeta js/). type="module" deja que cada archivo
+       importe solo lo que necesita, sin herramientas de compilación. Los módulos se
+       ejecutan cuando la página ya está lista, así que la página se pinta antes. -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
