@@ -6695,7 +6695,9 @@ self.addEventListener('fetch', (e) => {
   // Solo guardamos archivos de la propia app, nunca de otras webs
   if (new URL(e.request.url).origin !== self.location.origin) return;
   e.respondWith(
-    fetch(e.request)
+    // no-cache: pregunta siempre al servidor si el archivo ha cambiado, para
+    // que una versión nueva se vea al momento y no a los 10 minutos.
+    fetch(e.request, { cache: 'no-cache' })
       .then((resp) => {
         const copia = resp.clone();
         caches.open(CACHE).then((c) => c.put(e.request, copia));
