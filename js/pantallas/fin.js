@@ -17,6 +17,7 @@ export function fin() {
   return `<div class="pantalla celebracion">
     <div class="fidget-salta">${fidget(170, 'feliz')}</div>
     <h1>${titulo}</h1>
+    ${ctx.vista.hito ? `<div class="hito" role="status"><span class="hito-numero">${icono('llama', 28)}${ctx.vista.hito}</span><strong>${T.hito.titulo(ctx.vista.hito)}</strong><span>${T.hito.texto(ctx.vista.hito)}</span></div>` : ''}
     <p>${dia.xp >= meta ? T.fin.metaCumplida : T.fin.faltaMeta(meta - dia.xp)}</p>
     <div class="estadisticas">
       ${estadistica('--menta', '--menta-texto', T.fin.xp, `+${r.xp}`)}

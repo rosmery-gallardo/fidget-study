@@ -1,6 +1,7 @@
 import { ctx, diaDeHoy } from '../estado.js';
 import { ICONO, fidget } from '../dibujos.js';
 import { calcularRacha, esDiaDificil, metaHoy } from '../racha.js';
+import { planSemana } from '../plan.js';
 import { aprendido, leccionActual, leccionesDe, leccionesHechas, pendientesDeRepaso, preguntasConError, unidadActiva } from '../temas.js';
 import { T } from '../textos.js';
 import { esc } from '../utilidades.js';
@@ -21,6 +22,18 @@ function nodo(grupo, i, hechas, actual) {
       <span class="etiqueta-empezar">${T.inicio.empezar(minutos)}</span></div>`;
   }
   return `<div class="nodo nodo-bloqueado" ${estilo} role="img" aria-label="${T.inicio.leccionBloqueada(i + 1)}">${ICONO.candado}</div>`;
+}
+
+function tarjetaPlan() {
+  const plan = planSemana();
+  if (!plan) return '';
+  const temas = plan.temas.map((u) => `<li><button class="boton-enlace" data-accion="elegir-unidad" data-valor="${esc(u.id)}">${esc(T.plan.estudiar(u.meta.nombre))}</button></li>`).join('');
+  return `<div class="tarjeta tarjeta-plan">
+    <h2>${T.plan.titulo}</h2>
+    <p class="dato">${T.plan.faltan(plan.dias)}</p>
+    ${plan.pendientes ? `<p class="nota">${T.plan.resumen(plan.pendientes, plan.total)}</p>
+    <p><strong>${T.plan.estaSemana(plan.temas.length)}</strong></p><ul class="lista-plan">${temas}</ul>` : `<p class="nota">${T.plan.todoDominado}</p>`}
+  </div>`;
 }
 
 export function inicio() {
@@ -62,6 +75,7 @@ export function inicio() {
         <div><small>${T.inicio.bloque(esc(unidad.meta.bloque || '—'), hechas.length, lecciones.length)}</small><strong>${esc(unidad.meta.nombre)}</strong></div>
         <div class="dominio">${aprendido(unidad)}%<br><span style="font-weight:600">${T.inicio.aprendido}</span></div>
       </div>
+      ${tarjetaPlan()}
       ${unidades.length > 1 ? `<button class="boton boton-secundario boton-pequeno" data-accion="ir" data-valor="temas">${T.temas.abrir}</button>` : ''}
     </section>
 

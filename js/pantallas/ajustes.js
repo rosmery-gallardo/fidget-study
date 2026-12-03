@@ -31,6 +31,16 @@ export function ajustes() {
     <label class="campo" for="nombre">${t.nombre}</label>
     <input class="texto" id="nombre" data-ajuste="nombre" value="${esc(a.nombre)}" autocomplete="nickname" maxlength="30" placeholder="${t.nombrePista}">
 
+    <fieldset class="grupo"><legend>${T.plan.ajustes}</legend>
+      <label class="campo" for="fecha-examen">${T.plan.fecha}</label>
+      <input class="texto" type="date" id="fecha-examen" data-ajuste="fechaExamen" value="${esc(a.fechaExamen)}" aria-describedby="fecha-examen-pista">
+      <p class="nota" id="fecha-examen-pista">${T.plan.fechaPista}</p>
+      <label class="campo" for="hora-recordatorio">${T.plan.hora}</label>
+      <input class="texto" type="time" id="hora-recordatorio" data-ajuste="horaRecordatorio" value="${esc(a.horaRecordatorio)}">
+      <button class="boton boton-secundario" data-accion="descargar-recordatorio">${T.plan.descargar}</button>
+      <p class="nota">${T.plan.descargarNota}</p>
+    </fieldset>
+
     ${grupoRadio('letra', t.letra, t.letras, a.letra)}
     ${grupoRadio('tema', t.colores, t.temas, a.tema)}
 
