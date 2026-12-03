@@ -179,3 +179,14 @@ describe('Mapa del temario y cofres', () => {
     assert.equal(ctx.estado.comodines, 1);
   });
 });
+
+describe('El mapa solo enseña el temario', () => {
+  test('los exámenes subidos no cuentan como paradas del mapa', async () => {
+    const { unidadesDelMapa } = await import('../js/organizacion.js');
+    reiniciar();
+    const antes = unidadesDelMapa().length;
+    importarTextos([{ texto: examen(2024, 'libre'), nombre: 'e.json' }]);
+    assert.equal(unidadesDelMapa().length, antes);
+    assert.ok(unidadesDelMapa().every((u) => u.meta.bloque));
+  });
+});
