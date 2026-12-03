@@ -3,6 +3,7 @@ import { ICONO, fidget } from '../dibujos.js';
 import { calcularRacha, esDiaDificil, metaHoy } from '../racha.js';
 import { planSemana } from '../plan.js';
 import { mapa } from './mapa.js';
+import { esTemario } from '../organizacion.js';
 import { aprendido, leccionActual, leccionesDe, leccionesHechas, pendientesDeRepaso, preguntasConError, unidadActiva } from '../temas.js';
 import { T } from '../textos.js';
 import { esc } from '../utilidades.js';
@@ -57,7 +58,8 @@ export function inicio() {
       </div>
 
       <div class="unidad">
-        <div><small>${T.inicio.bloque(esc(unidad.meta.bloque || '—'), hechas.length, lecciones.length)}</small><strong>${esc(unidad.meta.nombre)}</strong></div>
+        <div><small>${esTemario(unidad) ? T.inicio.bloque(esc(unidad.meta.bloque), hechas.length, lecciones.length) : T.mapa.practicando}</small><strong>${esc(unidad.meta.nombre)}</strong>
+        ${esTemario(unidad) ? '' : `<button class="boton boton-pequeno" data-accion="leccion" data-valor="${actual === -1 ? 0 : actual}">${T.mapa.empezarFuera((actual === -1 ? 0 : actual) + 1, lecciones.length)}</button>`}</div>
         <div class="dominio">${aprendido(unidad)}%<br><span style="font-weight:600">${T.inicio.aprendido}</span></div>
       </div>
       ${tarjetaPlan()}
