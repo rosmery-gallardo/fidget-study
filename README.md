@@ -75,7 +75,18 @@ Lo haces una sola vez. Son 4 partes y tardas unos 15 minutos.
 
 ## 2. Cómo usarla
 
+### La barra de abajo
+
+- **🏠 Inicio:** tu racha, tu meta de hoy, el botón **Tu siguiente paso** y el mapa del temario.
+- **📚 Temas:** todos los temas, ordenados para estudiar de arriba abajo.
+- **🎯 Practicar:** todos los atajos de estudio: Solo 1 pregunta, Repaso de hoy, Practicar errores, Ventanilla, Modo escuchar, Simulacro y Prueba escrita.
+- **📈 Progreso:** qué temas te cuestan más, tus simulacros y tus supuestos.
+
+**Ajustes** se abre con el engranaje de arriba a la derecha del inicio. Dentro están también **Subir preguntas o supuestos** y la **copia de seguridad**.
+
 ### Pantalla de inicio
+
+- **▶ Tu siguiente paso:** el botón grande de arriba. La app decide por ti qué toca: primero el repaso de hoy, luego la siguiente lección, luego tus errores y, si no queda nada, un simulacro corto.
 
 - **🔥 Racha:** los días seguidos que has estudiado. Un día cuenta en cuanto respondes **10 preguntas**. Al llegar a 3, 7, 14, 30, 50, 100, 200 y 365 días, Fidget lo celebra.
 - **🛡 Protector:** cada semana tienes 1. Si un día no estudias, el protector salva tu racha automáticamente.
@@ -86,7 +97,7 @@ Lo haces una sola vez. Son 4 partes y tardas unos 15 minutos.
 - **Cofres:** cada 3 lecciones nuevas se abre un cofre con un **comodín 50/50**, que quita dos opciones incorrectas en una pregunta de test.
 - **% aprendido:** las preguntas del tema que ya has acertado.
 
-### Botones de ayuda para el TDAH
+### Botones de ayuda para el TDAH (en Practicar)
 
 - **⚡ Solo 1 pregunta:** para cuando cuesta arrancar. Respondes una y decides si sigues.
 - **🔁 Repaso de hoy:** las preguntas que el algoritmo de repaso espaciado calcula que estás a punto de olvidar.
@@ -103,7 +114,7 @@ Lo haces una sola vez. Son 4 partes y tardas unos 15 minutos.
 
 ### Tus temas 📚
 
-Pulsa **Ver todos los temas** en el inicio. Están ordenados para estudiar de arriba abajo:
+Pulsa **Temas** en la barra de abajo (o **Ver todos los temas** debajo del mapa). Están ordenados para estudiar de arriba abajo:
 1. **Bloque I** (la ley): puntos seguros en el test y la base de cualquier supuesto. Están los 10 temas de 2026.
 2. **Bloque IV** (sistemas y comunicaciones), **Bloque III** (desarrollo) y **Bloque II** (tecnología básica, con el tema nuevo II.17 de Inteligencia Artificial): 10 preguntas por tema, con explicación y truco.
 3. **Exámenes oficiales**, del más reciente al más antiguo (si los has subido).
@@ -114,7 +125,9 @@ Un juego del Bloque I: atiendes el registro y decides con cada solicitud si la a
 
 ### Simulacro de examen ⏱️
 
-Como el primer ejercicio de 2026: **100 preguntas en 100 minutos**, cada error resta un tercio y las preguntas en blanco no restan. Al final ves tu nota sobre 50 (se aprueba con 25), el resumen por bloque y los fallos con su respuesta. También hay un **simulacro corto** de 25 preguntas en 25 minutos.
+En **Practicar** → **Simulacro de examen**. Como el primer ejercicio según las bases: **100 preguntas en 90 minutos**, cada error resta un tercio y las preguntas en blanco no restan. Al final ves tu nota sobre 50 (se aprueba con 25), el resumen por bloque y los fallos con su respuesta. También hay un **simulacro corto** de 25 preguntas en 25 minutos.
+
+Debajo de la pregunta ves **los minutos que quedan**, y la app te avisa **a mitad de tiempo** y cuando **quedan 10 minutos**, como en el aula. Si has desactivado el temporizador en Ajustes, no sale nada de esto.
 
 ### Tu progreso 📈
 
@@ -122,7 +135,7 @@ Te dice qué temas te cuestan más (**Para repasar primero**), cuánto llevas de
 
 ### Prueba escrita ✍️
 
-En el inicio, pulsa **Prueba escrita**. Cada supuesto práctico tiene varios apartados y cada apartado se practica en **4 niveles**, de más ayuda a menos:
+En **Practicar**, pulsa **Prueba escrita**. Cada supuesto práctico tiene varios apartados y cada apartado se practica en **4 niveles**, de más ayuda a menos:
 
 1. **Ver:** lees la solución paso a paso. Antes de ver el porqué de cada paso, piensa tú por qué va ahí.
 2. **Ordenar:** los pasos salen desordenados. Muévelos con las flechas y pulsa **Comprobar el orden**.
@@ -131,14 +144,16 @@ En el inicio, pulsa **Prueba escrita**. Cada supuesto práctico tiene varios apa
 
 En Resolver, además, marcas los tres criterios que el tribunal valora en conjunto (análisis, sistemática y expresión escrita) y ves una **nota estimada sobre 50**. En Completar y Resolver comparas lo que escribiste con una buena respuesta y marcas cada punto: **Lo tengo**, **A medias** o **Me faltó**. Lo que te faltó vuelve más tarde para repasarlo. Si no sabes por dónde empezar, pulsa **Siguiente recomendado**.
 
+Debajo de los supuestos y antes de escribir en Resolver verás **las reglas del examen**: resuelve solo uno de los dos supuestos, no pongas nada que te identifique y escribe sin abreviaturas. Si no las cumples, en el examen pueden no corregirte el ejercicio.
+
 ### Modo escuchar 🎧
 
-Pulsa **Escuchar** en la barra de abajo y luego **Empezar**. Fidget lee la pregunta, espera 4 segundos para que pienses y luego lee la respuesta con el truco. Puedes guardar el móvil en el bolsillo.
+En **Practicar**, pulsa **Modo escuchar** y luego **Empezar**. Fidget lee la pregunta, espera 4 segundos para que pienses y luego lee la respuesta con el truco. Puedes guardar el móvil en el bolsillo.
 
 ### Copia de seguridad
 
 Tu progreso se guarda solo en el navegador de tu móvil. Si borras los datos del navegador, se pierde. Por eso, de vez en cuando:
-**Subir** → **Descargar copia**. Para recuperarla: **Subir** → **Restaurar copia**.
+**Ajustes** (el engranaje del inicio) → **Descargar copia**. Para recuperarla: **Ajustes** → **Restaurar copia**.
 
 ---
 
@@ -146,7 +161,7 @@ Tu progreso se guarda solo en el navegador de tu móvil. Si borras los datos del
 
 Hay dos formas:
 
-| | Desde la app (pantalla **Subir**) | En el repositorio de GitHub |
+| | Desde la app (**Ajustes** → **Subir preguntas o supuestos**) | En el repositorio de GitHub |
 |---|---|---|
 | Dónde queda | Solo en tu móvil | En la web, para todos los dispositivos |
 | Ideal para | Preguntas privadas, como las de exámenes del INAP | Preguntas escritas por ti |
@@ -226,7 +241,7 @@ pregunta;A;B;C;D;correcta;explicacion;truco
 ¿Qué regula la Ley 39/2015?;;;;;;El Procedimiento Administrativo Común;
 ```
 
-Puedes elegir **varios archivos a la vez** en **Subir**: se añaden todos de golpe.
+Puedes elegir **varios archivos a la vez** en **Ajustes** → **Subir preguntas o supuestos**: se añaden todos de golpe.
 
 Si dejas vacías las columnas A, B, C y D, la fila se convierte en una **tarjeta** y su respuesta es la columna `explicacion`. El nombre del tema será el nombre del archivo.
 
@@ -281,14 +296,14 @@ Para un supuesto práctico:
 
 Revisa siempre lo que te devuelva antes de estudiarlo: una IA también se equivoca.
 
-Guarda lo que te devuelva en un archivo `.json` y súbelo en **Subir**.
+Guarda lo que te devuelva en un archivo `.json` y súbelo en **Ajustes** → **Subir preguntas o supuestos**.
 
 ### Opción A · Añadir preguntas desde la app
 
-1. Abre Fidget Study → **Subir** → **Elegir archivo**.
+1. Abre Fidget Study → el engranaje del inicio (**Ajustes**) → **Subir preguntas o supuestos** → **Elegir archivo**.
 2. Elige tu `.json` o `.csv`. La app lo revisa y te dice cuántas preguntas ha encontrado o qué error tiene.
 3. Cambia el nombre del tema si quieres y pulsa **Crear tema**.
-4. En el inicio, pulsa **Cambiar de tema** para moverte entre temas.
+4. Pulsa **Temas** en la barra de abajo para moverte entre temas.
 
 ### Opción B · Añadir preguntas al repositorio (para siempre)
 
@@ -305,7 +320,7 @@ No hay que tocar nada más. Las pruebas de GitHub (pestaña **Actions**) comprue
 
 ## 4. Ajustes que puedes cambiar
 
-### Desde la app (pantalla **Ajustes**)
+### Desde la app (pantalla **Ajustes**, con el engranaje del inicio)
 
 - **Día difícil:** baja la meta de hoy a 20 XP, y con 5 preguntas mantienes la racha. No pide explicaciones.
 - **Tu nombre:** para el saludo. Es opcional y solo se guarda en tu móvil.
@@ -352,6 +367,7 @@ fidget-study/
 │   ├── organizacion.js   el orden de los temas: por prioridad y por año
 │   ├── simulacro.js      el simulacro de examen con penalización
 │   ├── progreso.js       los datos de la pantalla Tu progreso
+│   ├── siguiente-paso.js qué abre el botón «Tu siguiente paso»
 │   ├── subir-varios.js   subir varios archivos a la vez
 │   ├── textos-estudio.js las frases de temas, simulacro y progreso
 │   ├── textos-supuestos.js    las frases de la prueba escrita
@@ -364,7 +380,7 @@ fidget-study/
 │   ├── voz.js            el modo escuchar
 │   ├── lectura.js        cómo se lee en voz alta una pregunta
 │   ├── dibujos.js        Fidget, los iconos y la espiral
-│   └── pantallas/        una pantalla por archivo (inicio, lección, fin, subir, ajustes, escuchar, supuestos, caso, temas, simulacro y progreso)
+│   └── pantallas/        una pantalla por archivo (inicio, lección, fin, practicar, subir, ajustes, escuchar, supuestos, caso, temas, simulacro y progreso)
 ├── preguntas/
 │   ├── indice.json       la lista de temas incluidos
 │   ├── constitucion.json 25 preguntas de la Constitución Española

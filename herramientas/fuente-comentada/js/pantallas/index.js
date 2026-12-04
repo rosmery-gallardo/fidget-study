@@ -8,6 +8,7 @@ import { inicio } from './inicio.js';
 import { leccion } from './leccion.js';
 import { subir } from './subir.js';
 import { supuestos } from './supuestos.js';
+import { practicar } from './practicar.js';
 import { progreso } from './progreso.js';
 import { simulacro } from './simulacro.js';
 import { temas } from './temas.js';
@@ -29,5 +30,6 @@ export const pantallas = {
   temas,
   simulacro,
   progreso,
+  practicar,
   ventanilla,
 };

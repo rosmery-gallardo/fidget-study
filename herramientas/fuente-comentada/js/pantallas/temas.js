@@ -27,5 +27,5 @@ export function temas() {
       <h2 class="seccion" id="grupo-${i}">${esc(titulo(g))}</h2>
       <ul class="lista-temas">${g.unidades.map((u) => fila(u, activa)).join('')}</ul></section>`).join('')}
     ${espacioFinal}
-  </div>${nav('inicio')}`;
+  </div>${nav('temas')}`;
 }

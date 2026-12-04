@@ -18,9 +18,12 @@ export const CONFIG = {
   xpSupuesto: 10,
   xpPaso: 2,
   preguntasSimulacro: 100,
-  minutosSimulacro: 100,
+  // Las bases de GSI dan un máximo de 90 minutos para las 100 preguntas.
+  minutosSimulacro: 90,
   preguntasSimulacroCorto: 25,
   minutosSimulacroCorto: 25,
+  // Aviso del simulacro cuando quedan estos minutos (además del aviso a mitad).
+  minutosAvisoFinal: 10,
   penalizacionError: 1 / 3,
   notaMaxima: 50,
   notaAprobado: 25,

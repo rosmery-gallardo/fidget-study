@@ -13,7 +13,7 @@ const S = T.simulacro;
 // Pantalla del simulacro: elegir tipo, hacer el examen y ver el resultado.
 function eleccion() {
   const n = preguntasDeTest().length;
-  if (!n) return `<div class="pantalla">${cabecera(S.titulo)}<p class="nota">${S.sinPreguntas}</p></div>${nav('inicio')}`;
+  if (!n) return `<div class="pantalla">${cabecera(S.titulo)}<p class="nota">${S.sinPreguntas}</p></div>${nav('practicar')}`;
   return `<div class="pantalla">${cabecera(S.titulo)}
     <p class="nota">${S.intro}</p>
     <div class="consejo">${S.consejo}</div>
@@ -21,7 +21,7 @@ function eleccion() {
     ${botonAccion('simulacro-completo', 'accion-simulacro', 'reloj', S.completo, S.completoSub)}
     ${botonAccion('simulacro-corto', 'accion-una', 'rayo', S.corto, S.cortoSub)}
     ${espacioFinal}
-  </div>${nav('inicio')}`;
+  </div>${nav('practicar')}`;
 }
 
 function opciones(q, elegida) {
@@ -45,6 +45,7 @@ function examen(s) {
       ${espiralTemporizador(conTiempo, conTiempo ? S.temporizador(s.minutos) : T.leccion.girar)}
     </div>
     <h1 class="contexto">${esc(S.contexto(s.indice + 1, total))} · ${esc(S.respondidas(respondidas(), total))}</h1>
+    ${conTiempo ? `<p class="minutos-restantes" id="minutos-restantes">${esc(S.quedan(s.minutos))}</p>` : ''}
     <div id="aviso-tiempo"></div>
     <div class="pregunta"><p>${esc(q.pregunta)}</p></div>
     ${opciones(q, r)}

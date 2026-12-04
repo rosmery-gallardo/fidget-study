@@ -2,7 +2,8 @@ import { ctx } from '../estado.js';
 import { esDiaDificil } from '../racha.js';
 import { T } from '../textos.js';
 import { esc } from '../utilidades.js';
-import { cabecera, espacioFinal, nav } from './componentes.js';
+import { botonAccion, cabecera, nav } from './componentes.js';
+import { copiaSeguridad } from './subir.js';
 
 const radio = (grupo, valor, texto, actual) =>
   `<label><input type="radio" name="${grupo}" value="${valor}" data-ajuste="${grupo}" ${actual === valor ? 'checked' : ''}>${texto}</label>`;
@@ -54,6 +55,9 @@ export function ajustes() {
       <button class="boton boton-secundario" data-accion="probar-voz">${t.probarVoz}</button>
     </fieldset>
     <p class="nota">${t.nota}</p>
-    ${espacioFinal}
-  </div>${nav('ajustes')}`;
+
+    <h2 class="seccion">${t.contenido}</h2>
+    ${botonAccion('abrir-subir', 'accion-una', 'subir', T.subir.abrir, T.subir.abrirSub)}
+    ${copiaSeguridad()}
+  </div>${nav('')}`;
 }

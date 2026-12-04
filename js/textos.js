@@ -8,8 +8,9 @@ export const T = {
   app: 'Fidget Study',
   cargando: 'Despertando a Fidget…',
 
-  nav: { inicio: 'Inicio', escuchar: 'Escuchar', subir: 'Subir', ajustes: 'Ajustes', etiqueta: 'Navegación' },
+  nav: { inicio: 'Inicio', temas: 'Temas', practicar: 'Practicar', progreso: 'Progreso', etiqueta: 'Navegación' },
   volver: 'Volver al inicio',
+  volverAjustes: 'Volver a Ajustes',
 
   inicio: {
     saludo: (nombre) => (nombre ? `Hola, ${nombre}` : 'Hola'),
@@ -30,13 +31,18 @@ export const T = {
     empezar: (min) => `Empezar · ${min} min`,
     zonaProgreso: 'Tu progreso',
     zonaCamino: 'Camino de lecciones',
-    zonaAtajos: 'Atajos de estudio',
     una: 'Solo 1 pregunta',
     unaSub: 'Para arrancar cuando cuesta empezar',
     repaso: 'Repaso de hoy',
     repasoSub: (n) => `${plural(n, 'pregunta toca', 'preguntas tocan')} hoy`,
     errores: 'Practicar errores',
     erroresSub: (n) => plural(n, 'pregunta que fallaste', 'preguntas que fallaste'),
+    abrirAjustes: 'Ajustes',
+    siguientePaso: 'Tu siguiente paso',
+    pasoRepaso: (n) => `Repaso de hoy · ${plural(n, 'pregunta', 'preguntas')}`,
+    pasoLeccion: (n, tema) => `Lección ${n} · ${tema}`,
+    pasoErrores: (n) => `Practicar errores · ${plural(n, 'pregunta', 'preguntas')}`,
+    pasoSimulacro: 'Tema terminado: prueba un simulacro corto',
   },
 
   leccion: {
@@ -114,6 +120,8 @@ export const T = {
     copiaNota: 'Tu progreso se guarda solo en este móvil. Descarga una copia de vez en cuando.',
     descargar: 'Descargar copia',
     restaurar: 'Restaurar copia',
+    abrir: 'Subir preguntas o supuestos',
+    abrirSub: 'Archivos JSON o CSV, también los exámenes del INAP',
     restaurada: 'Copia restaurada. Tu progreso ha vuelto.',
     noEsCopia: 'Ese archivo no es una copia de Fidget Study.',
   },
@@ -144,6 +152,7 @@ export const T = {
     probarVoz: 'Probar la voz',
     frasePrueba: 'Hola, soy Fidget. Así sonará el modo escuchar.',
     nota: 'Los ajustes se guardan solo en este móvil.',
+    contenido: 'Tu contenido',
   },
 
   supuestos: TS,

@@ -46,4 +46,4 @@ export const progreso = () => `<div class="pantalla">${cabecera(P.titulo)}
   <h2 class="seccion">${P.simulacros}</h2>${simulacros()}
   <h2 class="seccion">${P.supuestos}</h2>${supuestos()}
   ${espacioFinal}
-</div>${nav('inicio')}`;
+</div>${nav('progreso')}`;

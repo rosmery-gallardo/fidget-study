@@ -3,6 +3,7 @@ import { anunciar, enfocarDespues } from './accesibilidad.js';
 import { ctx, guardar } from './estado.js';
 import { ir, render } from './navegacion.js';
 import { corregir, crearSimulacro, irA, marcar } from './simulacro.js';
+import { siguientePaso } from './siguiente-paso.js';
 import { iniciarTemporizador, pararTemporizador } from './temporizador.js';
 import { T } from './textos.js';
 import { crearTurno, decidir, siguienteCaso } from './ventanilla.js';
@@ -17,6 +18,15 @@ function empezarSimulacro(tipo) {
 }
 
 export const accionesEstudio = {
+  // El botón «Tu siguiente paso» del inicio (la decisión está en siguiente-paso.js).
+  'siguiente-paso': () => {
+    const paso = siguientePaso();
+    if (!paso) return;
+    if (paso.tipo === 'simulacro') empezarSimulacro('corto');
+    else empezar(paso.tipo, paso.valor);
+  },
+  'abrir-escuchar': () => ir('escuchar'),
+  'abrir-subir': () => ir('subir'),
   'abrir-ventanilla': () => { ctx.vent = null; ir('ventanilla'); },
   'vent-empezar': () => { crearTurno(); ir('ventanilla', {}, { enfocar: false }); enfocarDespues('.ficha-solicitud h2'); render(); },
   'vent-decidir': (valor) => { const bien = decidir(valor); enfocarDespues('.panel h2'); render(); anunciar(T.ventanilla.anuncio(bien)); },

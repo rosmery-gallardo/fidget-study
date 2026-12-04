@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node tests/servidor.js",
     "preparar": "node scripts/lista-offline.js",
-    "test": "node --test tests/unitarios.test.js tests/seguridad.test.js tests/lenguaje.test.js tests/arquitectura.test.js tests/supuestos.test.js tests/estudio.test.js",
+    "test": "node --test tests/unitarios.test.js tests/seguridad.test.js tests/lenguaje.test.js tests/arquitectura.test.js tests/supuestos.test.js tests/estudio.test.js tests/estructura.test.js",
     "test:e2e": "playwright test",
     "test:todo": "npm test && npm run test:e2e"
   },

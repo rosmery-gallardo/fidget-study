@@ -2,7 +2,7 @@ import { ICONO } from '../dibujos.js';
 import { T } from '../textos.js';
 
 const SECCIONES = [
-  ['inicio', 'casa'], ['escuchar', 'cascos'], ['subir', 'subir'], ['ajustes', 'ajustes'],
+  ['inicio', 'casa'], ['temas', 'libro'], ['practicar', 'diana'], ['progreso', 'grafica'],
 ];
 
 export function nav(actual) {
@@ -11,10 +11,13 @@ export function nav(actual) {
   return `<nav class="nav" aria-label="${T.nav.etiqueta}">${botones}</nav>`;
 }
 
-export const cabecera = (titulo) =>
-  `<div class="titulo-pantalla"><button class="boton-icono" data-accion="ir" data-valor="inicio" aria-label="${T.volver}">${ICONO.atras}</button><h1>${titulo}</h1></div>`;
+export const cabecera = (titulo, destino = 'inicio', etiqueta = T.volver) =>
+  `<div class="titulo-pantalla"><button class="boton-icono" data-accion="ir" data-valor="${destino}" aria-label="${etiqueta}">${ICONO.atras}</button><h1>${titulo}</h1></div>`;
 
 export const botonAccion = (accion, clase, icono, titulo, sub) =>
   `<button class="accion ${clase}" data-accion="${accion}">${ICONO[icono]}<span><strong>${titulo}</strong><span class="sub">${sub}</span></span>${ICONO.flecha}</button>`;
+
+export const reglasExamen = () => `<div class="consejo reglas-examen"><strong>${T.supuestos.reglasTitulo}</strong>
+  <ul>${T.supuestos.reglas.map((r) => `<li>${r}</li>`).join('')}</ul></div>`;
 
 export const espacioFinal = '<div style="height:16px"></div>';

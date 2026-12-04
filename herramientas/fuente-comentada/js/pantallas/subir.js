@@ -6,9 +6,11 @@ import { T } from '../textos.js';
 import { esc } from '../utilidades.js';
 import { cabecera, espacioFinal, nav } from './componentes.js';
 
-// SUBIR: elegir un archivo, ver qué ha encontrado la app (o sus errores),
-// tus temas subidos y la copia de seguridad. El cuerpo se reutiliza en el
+// SUBIR: elegir un archivo, ver qué ha encontrado la app (o sus errores) y
+// tus temas subidos. Se abre desde Ajustes. El cuerpo se reutiliza en el
 // inicio cuando todavía no hay ningún tema.
+// La copia de seguridad está en su propia función porque sale en Ajustes y
+// en ese inicio vacío (para recuperar tu progreso en un móvil nuevo).
 
 function resultado(p) {
   if (p?.errores) {
@@ -54,8 +56,12 @@ export function cuerpoSubir() {
 
     ${propias.length ? `<h2 class="seccion">${T.subir.tusTemas}</h2><div class="lista-unidades">${propias.map((u) => `
       <div class="fila-unidad"><span>${esc(u.meta.nombre)} · ${u.preguntas.length ? T.subir.preguntas(u.preguntas.length) : T.supuestos.subirEncontrados((u.supuestos || []).length)}</span>
-      <button data-accion="quitar-unidad" data-valor="${esc(u.id)}">${vista.confirmarQuitar === u.id ? T.subir.confirmarQuitar : T.subir.quitar}</button></div>`).join('')}</div>` : ''}
+      <button data-accion="quitar-unidad" data-valor="${esc(u.id)}">${vista.confirmarQuitar === u.id ? T.subir.confirmarQuitar : T.subir.quitar}</button></div>`).join('')}</div>` : ''}`;
+}
 
+export function copiaSeguridad() {
+  const { vista } = ctx;
+  return `
     <h2 class="seccion">${T.subir.copia}</h2>
     <p class="nota">${T.subir.copiaNota}</p>
     <div class="fila-botones">
@@ -67,4 +73,5 @@ export function cuerpoSubir() {
     ${espacioFinal}`;
 }
 
-export const subir = () => `<div class="pantalla">${cabecera(T.subir.titulo)}${cuerpoSubir()}</div>${nav('subir')}`;
+// Subir cuelga de Ajustes: la flecha vuelve allí y ninguna pestaña de la barra queda marcada.
+export const subir = () => `<div class="pantalla">${cabecera(T.subir.titulo, 'ajustes', T.volverAjustes)}${cuerpoSubir()}${espacioFinal}</div>${nav('')}`;

@@ -42,12 +42,12 @@ export const TE = {
 
   simulacro: {
     accion: 'Simulacro de examen',
-    accionSub: `Como el real: ${CONFIG.preguntasSimulacro} preguntas y penalización`,
+    accionSub: `Como el real: ${CONFIG.preguntasSimulacro} preguntas en ${CONFIG.minutosSimulacro} minutos`,
     titulo: 'Simulacro de examen',
     intro: `Preguntas mezcladas de todos tus temas y exámenes. Cada error resta un tercio de un acierto y las preguntas en blanco no restan. Para aprobar hacen falta ${CONFIG.notaAprobado} de ${CONFIG.notaMaxima}.`,
     consejo: 'Con 4 opciones, contestar al azar no suma nada de media. Si puedes descartar al menos una opción, sí compensa arriesgar.',
     completo: `Completo · ${CONFIG.preguntasSimulacro} preguntas en ${CONFIG.minutosSimulacro} min`,
-    completoSub: 'Igual que el examen de 2026',
+    completoSub: 'Con el tiempo de las bases: 90 minutos',
     corto: `Corto · ${CONFIG.preguntasSimulacroCorto} preguntas en ${CONFIG.minutosSimulacroCorto} min`,
     cortoSub: 'Para el bus o un día difícil',
     pocas: (n) => `Solo hay ${plural(n, 'pregunta de test', 'preguntas de test')} en tus temas: el simulacro usará todas.`,
@@ -64,6 +64,10 @@ export const TE = {
     confirmarListo: 'Toca otra vez para corregir.',
     respondidas: (r, total) => `${r} de ${total} respondidas`,
     finTiempo: 'Se ha acabado el tiempo del examen real. Puedes seguir, pero en el examen ya no contaría.',
+    // Los avisos de tiempo, como en el aula: a mitad y al final.
+    quedan: (min) => `Quedan ${plural(min, 'minuto', 'minutos')}`,
+    avisoMitad: (min) => `Vas por la mitad del tiempo: quedan ${plural(min, 'minuto', 'minutos')}. Mira cuántas te faltan.`,
+    avisoFinal: (min) => `Quedan ${plural(min, 'minuto', 'minutos')}. Repasa las que dejaste en blanco.`,
     resultado: 'Tu resultado',
     nota: (n) => `${n} / ${CONFIG.notaMaxima}`,
     aprobado: 'Por encima del 25: ¡aprobarías el primer ejercicio!',
@@ -81,6 +85,16 @@ export const TE = {
     volver: 'Volver al inicio',
     anuncioFin: (nota) => `Simulacro corregido. Nota: ${nota} de ${CONFIG.notaMaxima}.`,
     elegida: '(elegida)',
+  },
+
+  // La pestaña Practicar: todos los atajos de estudio en un solo sitio.
+  practicar: {
+    titulo: 'Practicar',
+    intro: 'Elige cómo quieres estudiar hoy.',
+    rapido: 'Para un rato corto',
+    examen: 'Como en el examen',
+    escuchar: 'Modo escuchar',
+    escucharSub: 'Fidget te lee las preguntas. Ideal para el bus',
   },
 
   progreso: {

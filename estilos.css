@@ -155,7 +155,7 @@ button { cursor: pointer; }
 }
 
 .barra-superior { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .chip {
   display: inline-flex; align-items: center; gap: 4px;
   padding: 6px 12px; border-radius: 999px;
@@ -223,6 +223,10 @@ button { cursor: pointer; }
 .accion-errores { background: var(--rosa); color: var(--rosa-texto); }
 .accion-repaso { background: var(--menta); color: var(--menta-texto); }
 .accion-una { background: var(--blanco); color: var(--lavanda-texto); border: 2px solid var(--lavanda); }
+.accion-escuchar { background: var(--melocoton); color: var(--melocoton-texto); }
+.accion-siguiente { background: var(--boton); color: var(--sobre-boton); padding: 16px; margin-top: 14px; font-size: 1rem; }
+.accion-siguiente strong { font-size: 1.0625rem; }
+.boton-ajustes { margin-right: -8px; }
 
 .nav {
   position: sticky; bottom: 0; margin-top: auto;
@@ -360,6 +364,8 @@ input.texto:focus { border-color: var(--boton); }
   margin-top: 14px; background: var(--melocoton); color: var(--melocoton-texto);
   border-radius: var(--radio); padding: 12px 14px; font-size: 0.875rem; line-height: 1.45;
 }
+.reglas-examen ul { margin: 6px 0 0; padding-left: 18px; }
+.reglas-examen li + li { margin-top: 4px; }
 .lista-unidades { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
 .fila-unidad { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.875rem; }
 .fila-unidad button { background: none; border: none; color: var(--rosa-texto); font-weight: 800; min-height: 44px; }
@@ -395,12 +401,11 @@ h2.seccion { font-size: 1rem; font-weight: 800; margin: 22px 0 0; }
   #app { max-width: 1040px; }
   .inicio {
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-areas: "estado camino" "acciones camino";
-    column-gap: 48px; align-content: start; padding-top: 32px;
+    grid-template-areas: "estado camino";
+    column-gap: 48px; align-content: start; align-items: start; padding-top: 32px;
   }
-  .zona-estado { grid-area: estado; }
-  .zona-camino { grid-area: camino; background: var(--blanco); border: 1px solid var(--linea); border-radius: 24px; padding: 16px 0 24px; align-self: start; }
-  .zona-acciones { grid-area: acciones; }
+  .zona-estado { grid-area: estado; position: sticky; top: 24px; }
+  .zona-camino { grid-area: camino; background: var(--blanco); border: 1px solid var(--linea); border-radius: 24px; padding: 16px 0 24px; }
   .nav { max-width: 1040px; width: 100%; margin-left: auto; margin-right: auto; border-radius: 20px 20px 0 0; }
   .pantalla:not(.inicio) { width: 100%; max-width: 720px; margin: 0 auto; }
   .panel { margin-left: 0; margin-right: 0; border-radius: 24px; margin-bottom: 24px; }
@@ -504,6 +509,7 @@ textarea.texto:focus { border-color: var(--boton); }
 }
 
 .accion-simulacro { background: var(--lavanda); color: var(--lavanda-texto); }
+.minutos-restantes { margin: 4px 0 0; font-size: 0.875rem; font-weight: 800; color: var(--lavanda-texto); }
 .accion-progreso { background: var(--menta); color: var(--menta-texto); }
 .lista-temas { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
 .fila-tema {

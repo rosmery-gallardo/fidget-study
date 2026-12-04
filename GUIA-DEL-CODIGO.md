@@ -1263,6 +1263,113 @@ describe('El mapa solo enseña el temario', () => {
 });
 ```
 
+#### `tests/estructura.test.js`
+
+```js
+import assert from 'node:assert/strict';
+import { describe, test } from 'node:test';
+import { reiniciar } from './entorno.js';
+import { CONFIG } from '../js/config.js';
+import { ctx } from '../js/estado.js';
+import { crearSimulacro } from '../js/simulacro.js';
+import { siguientePaso } from '../js/siguiente-paso.js';
+import { leccionesDe, unidadActiva } from '../js/temas.js';
+import { pantallas } from '../js/pantallas/index.js';
+```
+
+Pruebas de la estructura nueva: la barra Inicio · Temas · Practicar · Progreso, el botón «Tu siguiente paso» y el simulacro con el tiempo de las bases (90 minutos).
+
+```js
+describe('Tu siguiente paso', () => {
+  test('sin nada hecho, toca la primera lección del tema', () => {
+    reiniciar();
+    assert.deepEqual({ tipo: siguientePaso().tipo, valor: siguientePaso().valor }, { tipo: 'leccion', valor: 0 });
+  });
+
+  test('si hay repaso pendiente, el repaso va antes que la lección', () => {
+    reiniciar();
+    const q = unidadActiva().preguntas[0];
+    ctx.estado.tarjetas[q.id] = { due: new Date(Date.now() - 1000).toISOString() };
+    assert.equal(siguientePaso().tipo, 'repaso');
+  });
+
+  test('con el tema terminado, tocan los errores y, si no hay, un simulacro corto', () => {
+    reiniciar();
+    const u = unidadActiva();
+    ctx.estado.unidadActiva = u.id;
+    ctx.estado.hechas[u.id] = leccionesDe(u).map((_, i) => i);
+    ctx.estado.errores = [u.preguntas[0].id];
+    assert.equal(siguientePaso().tipo, 'errores');
+    ctx.estado.errores = [];
+    assert.equal(siguientePaso().tipo, 'simulacro');
+  });
+});
+```
+
+```js
+describe('Barra y pantallas', () => {
+  test('la barra es Inicio · Temas · Practicar · Progreso, sin Subir ni Ajustes', () => {
+    reiniciar();
+    const html = pantallas.inicio();
+    const barra = html.slice(html.indexOf('<nav'));
+    const destinos = [...barra.matchAll(/data-valor="([a-z]+)"/g)].map((m) => m[1]);
+    assert.deepEqual(destinos, ['inicio', 'temas', 'practicar', 'progreso']);
+  });
+
+  test('el inicio tiene «Tu siguiente paso» y el engranaje de Ajustes, pero no la lista de atajos', () => {
+    reiniciar();
+    const html = pantallas.inicio();
+    assert.match(html, /data-accion="siguiente-paso"/);
+    assert.match(html, /data-accion="ir" data-valor="ajustes"/);
+    assert.doesNotMatch(html, /data-accion="abrir-simulacro"/);
+  });
+
+  test('Practicar tiene todos los atajos de estudio', () => {
+    reiniciar();
+    const html = pantallas.practicar();
+    for (const accion of ['una', 'abrir-ventanilla', 'abrir-escuchar', 'abrir-simulacro', 'prueba-escrita']) {
+      assert.match(html, new RegExp(`data-accion="${accion}"`), accion);
+    }
+  });
+
+  test('Ajustes tiene Subir y la copia de seguridad', () => {
+    reiniciar();
+    const html = pantallas.ajustes();
+    assert.match(html, /data-accion="abrir-subir"/);
+    assert.match(html, /data-accion="exportar"/);
+    assert.match(html, /for="restaurar"/);
+  });
+
+  test('Subir vuelve a Ajustes', () => {
+    reiniciar();
+    assert.match(pantallas.subir(), /data-accion="ir" data-valor="ajustes"/);
+  });
+
+  test('la prueba escrita recuerda las reglas del examen', () => {
+    reiniciar();
+    assert.match(pantallas.supuestos(), /reglas-examen/);
+  });
+});
+```
+
+```js
+describe('Simulacro con el tiempo de las bases', () => {
+  test('el simulacro completo dura 90 minutos', () => {
+    reiniciar();
+    crearSimulacro('completo', () => 0.3);
+    assert.equal(ctx.sim.minutos, 90);
+    assert.equal(CONFIG.minutosSimulacro, 90);
+  });
+
+  test('el simulacro enseña los minutos que quedan', () => {
+    reiniciar();
+    crearSimulacro('completo', () => 0.3);
+    ctx.vista = { pantalla: 'simulacro' };
+    assert.match(pantallas.simulacro(), /id="minutos-restantes">Quedan 90 minutos/);
+  });
+});
+```
+
 #### `tests/e2e/accesibilidad.spec.js`
 
 ```js
@@ -1309,12 +1416,18 @@ for (const [nombre, ajustes] of Object.entries(COMBINACIONES)) {
   test.describe(`WCAG 2.2 AA · ${nombre}`, () => {
     test.beforeEach(async ({ page }) => { await page.goto('/'); await ajustar(page, ajustes); });
 
-    test('inicio, subir, ajustes y escuchar', async ({ page }) => {
+    test('inicio, practicar, ajustes, subir y escuchar', async ({ page }) => {
       await revisar(page, 'inicio');
-      for (const p of ['subir', 'ajustes', 'escuchar']) {
-        await page.click(`nav [data-valor=${p}]`);
-        await revisar(page, p);
-      }
+      await page.click('nav [data-valor=practicar]');
+      await revisar(page, 'practicar');
+      await page.click('nav [data-valor=inicio]');
+      await page.click('[data-accion=ir][data-valor=ajustes]');
+      await revisar(page, 'ajustes');
+      await page.click('[data-accion=abrir-subir]');
+      await revisar(page, 'subir');
+      await page.click('nav [data-valor=practicar]');
+      await page.click('[data-accion=abrir-escuchar]');
+      await revisar(page, 'escuchar');
     });
 
     test('lección antes y después de responder, acierto y fallo, y celebración', async ({ page }) => {
@@ -1333,12 +1446,11 @@ for (const [nombre, ajustes] of Object.entries(COMBINACIONES)) {
     });
 
     test('temas, progreso y simulacro', async ({ page }) => {
-      await page.click('[data-accion=ir][data-valor=temas]');
+      await page.click('nav [data-valor=temas]');
       await revisar(page, 'lista de temas');
-      await page.click('nav [data-valor=inicio]');
-      await page.click('[data-accion=abrir-progreso]');
+      await page.click('nav [data-valor=progreso]');
       await revisar(page, 'progreso');
-      await page.click('nav [data-valor=inicio]');
+      await page.click('nav [data-valor=practicar]');
       await page.click('[data-accion=abrir-simulacro]');
       await revisar(page, 'elegir simulacro');
       await page.click('[data-accion=simulacro-corto]');
@@ -1350,6 +1462,7 @@ for (const [nombre, ajustes] of Object.entries(COMBINACIONES)) {
     });
 
     test('prueba escrita: lista y los 4 niveles', async ({ page }) => {
+      await page.click('nav [data-valor=practicar]');
       await page.click('[data-accion=prueba-escrita]');
       await revisar(page, 'lista de supuestos');
       await page.click('[data-accion=caso-recomendado]');
@@ -1445,8 +1558,9 @@ test.describe('Movilidad, visión y movimiento', () => {
     await page.setViewportSize({ width: 320, height: 640 });
     await page.goto('/');
     await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
-    for (const p of ['inicio', 'ajustes']) {
-      if (p !== 'inicio') await page.click(`nav [data-valor=${p}]`);
+    for (const p of ['inicio', 'ajustes', 'practicar']) {
+      if (p === 'ajustes') await page.click('[data-accion=ir][data-valor=ajustes]');
+      if (p === 'practicar') await page.click('nav [data-valor=practicar]');
       await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), p).toBeLessThanOrEqual(0);
     }
@@ -1465,13 +1579,13 @@ test.describe('Movilidad, visión y movimiento', () => {
   test('con el modo de alto contraste del sistema (forced-colors) los botones tienen borde', async ({ page }) => {
     await page.emulateMedia({ forcedColors: 'active' });
     await page.goto('/');
-    const borde = await page.locator('.accion-una').evaluate((el) => getComputedStyle(el).borderTopStyle);
+    const borde = await page.locator('.accion-siguiente').evaluate((el) => getComputedStyle(el).borderTopStyle);
     expect(borde).toBe('solid');
   });
 
   test('los ajustes se aplican y se recuerdan al volver', async ({ page }) => {
     await page.goto('/');
-    await page.click('nav [data-valor=ajustes]');
+    await page.click('[data-accion=ir][data-valor=ajustes]');
     await page.check('input[value=muy-grande]');
     await page.check('[data-ajuste=contraste]');
     await page.fill('#nombre', 'Ana');
@@ -1483,7 +1597,7 @@ test.describe('Movilidad, visión y movimiento', () => {
 
   test('el día difícil baja la meta sin pedir explicaciones', async ({ page }) => {
     await page.goto('/');
-    await page.click('nav [data-valor=ajustes]');
+    await page.click('[data-accion=ir][data-valor=ajustes]');
     await page.click('[data-accion=dia-dificil]');
     await expect(page.locator('[data-accion=dia-dificil]')).toHaveAttribute('aria-pressed', 'true');
     await page.click('nav [data-valor=inicio]');
@@ -1525,6 +1639,16 @@ async function responderLeccion(page) {
 }
 ```
 
+Subir está dentro de Ajustes, que se abre con el engranaje del inicio.
+
+```js
+async function abrirSubir(page) {
+  await page.click('nav [data-valor=inicio]');
+  await page.click('[data-accion=ir][data-valor=ajustes]');
+  await page.click('[data-accion=abrir-subir]');
+}
+```
+
 ```js
 test.describe('Funciona de principio a fin', () => {
   test('carga el inicio sin errores', async ({ page }) => {
@@ -1555,11 +1679,14 @@ test.describe('Funciona de principio a fin', () => {
     await page.click(`[data-accion=responder][data-valor="${(q.correcta + 1) % q.opciones.length}"]`);
     await expect(page.locator('.panel-mal')).toBeVisible();
     await page.click('[data-accion=salir]');
+    await expect(page.locator('.accion-siguiente')).toContainText('Lección 1');
+    await page.click('nav [data-valor=practicar]');
     await expect(page.locator('.accion-errores')).toContainText('1 pregunta que fallaste');
   });
 
   test('el progreso sigue ahí al recargar', async ({ page }) => {
     await page.goto('/');
+    await page.click('nav [data-valor=practicar]');
     await page.click('[data-accion=una]');
     const q = await page.evaluate(() => __fidget.ctx.sesion.cola[0].q);
     if (q.tipo === 'test') await page.click(`[data-accion=responder][data-valor="${q.correcta}"]`);
@@ -1586,6 +1713,7 @@ test.describe('Prueba escrita', () => {
   test('recorre los 4 niveles de un apartado y lo programa para repasar', async ({ page }) => {
     const { errores } = vigilar(page);
     await page.goto('/');
+    await page.click('nav [data-valor=practicar]');
     await page.click('[data-accion=prueba-escrita]');
     await expect(page.locator('h1')).toHaveText('Prueba escrita');
 
@@ -1628,6 +1756,7 @@ test.describe('Prueba escrita', () => {
     await page.goto('/');
     await page.evaluate(() => localStorage.setItem('fidget-study-v1', JSON.stringify({ tarjetas: {}, supuestos: { 'sp-ayudas/a': { nivel: 1, faltan: [], completados: 0, tarjeta: null } } })));
     await page.reload();
+    await page.click('nav [data-valor=practicar]');
     await page.click('[data-accion=prueba-escrita]');
     await page.click('[data-accion=caso][data-valor="sp-ayudas/a|1"]');
     await page.focus('[data-accion=caso-mover][data-valor="1|-1"]');
@@ -1638,6 +1767,7 @@ test.describe('Prueba escrita', () => {
   test('en un móvil pequeño los supuestos no se salen de la pantalla', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 568 });
     await page.goto('/');
+    await page.click('nav [data-valor=practicar]');
     await page.click('[data-accion=prueba-escrita]');
     await page.click('[data-accion=caso-recomendado]');
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
@@ -1650,6 +1780,7 @@ test.describe('Simulacro, temas y progreso', () => {
   test('un simulacro corto se corrige con la penalización y queda en el progreso', async ({ page }) => {
     const { errores } = vigilar(page);
     await page.goto('/');
+    await page.click('nav [data-valor=practicar]');
     await page.click('[data-accion=abrir-simulacro]');
     await page.click('[data-accion=simulacro-corto]');
     const q = await page.evaluate(() => __fidget.ctx.sim.cola[0].q);
@@ -1662,14 +1793,14 @@ test.describe('Simulacro, temas y progreso', () => {
     await page.click('[data-accion=sim-terminar]');
     await expect(page.locator('.nota-grande')).toContainText('1,33 / 50');
     await page.click('[data-accion=salir-simulacro]');
-    await page.click('[data-accion=abrir-progreso]');
+    await page.click('nav [data-valor=progreso]');
     await expect(page.locator('main, #app')).toContainText('1,33 / 50');
     expect(errores).toEqual([]);
   });
 
   test('elegir un tema desde la lista ordenada lo pone en el inicio', async ({ page }) => {
     await page.goto('/');
-    await page.click('[data-accion=ir][data-valor=temas]');
+    await page.click('nav [data-valor=temas]');
     await expect(page.locator('h2.seccion').first()).toContainText('Bloque I');
     await page.locator('[data-accion=elegir-unidad]', { hasText: 'IV.8' }).click();
     await expect(page.locator('.unidad')).toContainText('IV.8 · Redes locales');
@@ -1677,11 +1808,49 @@ test.describe('Simulacro, temas y progreso', () => {
 
   test('se pueden subir varios archivos a la vez', async ({ page }) => {
     await page.goto('/');
-    await page.click('nav [data-valor=subir]');
+    await abrirSubir(page);
     const f = (n, t) => { const p = path.join(os.tmpdir(), n); fs.writeFileSync(p, t); return p; };
     const tema = (n) => JSON.stringify({ meta: { nombre: `Tema ${n}` }, preguntas: [{ tipo: 'tarjeta', pregunta: '¿Hola?', respuesta: 'Hola' }] });
     await page.setInputFiles('#archivo', [f('uno.json', tema(1)), f('dos.json', tema(2))]);
     await expect(page.locator('[role=status]').first()).toContainText('2 temas añadidos');
+  });
+});
+```
+
+```js
+test.describe('Barra, Practicar y Ajustes', () => {
+  test('la barra es Inicio · Temas · Practicar · Progreso', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('nav button')).toHaveText(['Inicio', 'Temas', 'Practicar', 'Progreso']);
+  });
+
+  test('«Tu siguiente paso» abre la lección que toca', async ({ page }) => {
+    await page.goto('/');
+    await page.click('[data-accion=siguiente-paso]');
+    expect(await page.evaluate(() => [__fidget.ctx.sesion.tipo, __fidget.ctx.sesion.leccion])).toEqual(['leccion', 0]);
+  });
+
+  test('desde Ajustes se llega a Subir y se vuelve a Ajustes', async ({ page }) => {
+    await page.goto('/');
+    await page.click('[data-accion=ir][data-valor=ajustes]');
+    await expect(page.locator('[data-accion=exportar]')).toBeVisible();
+    await page.click('[data-accion=abrir-subir]');
+    await expect(page.locator('h1')).toHaveText('Añadir contenido');
+    await page.click('.titulo-pantalla [data-valor=ajustes]');
+    await expect(page.locator('h1')).toHaveText('Ajustes');
+  });
+
+  test('el simulacro enseña los minutos y avisa a mitad de tiempo y al final', async ({ page }) => {
+    await page.goto('/');
+    await page.click('nav [data-valor=practicar]');
+    await page.click('[data-accion=abrir-simulacro]');
+    await page.click('[data-accion=simulacro-completo]');
+    await expect(page.locator('#minutos-restantes')).toHaveText('Quedan 90 minutos');
+    await page.evaluate(() => { __fidget.ctx.sim.inicio = Date.now() - 46 * 60 * 1000; });
+    await expect(page.locator('.aviso-tiempo')).toContainText('mitad del tiempo');
+    await page.evaluate(() => { __fidget.ctx.sim.inicio = Date.now() - 81 * 60 * 1000; });
+    await expect(page.locator('.aviso-tiempo')).toContainText('Quedan 9 minutos');
+    await expect(page.locator('#minutos-restantes')).toHaveText('Quedan 9 minutos');
   });
 });
 ```
@@ -1692,14 +1861,14 @@ test.describe('Subir contenido', () => {
 
   test('un JSON con una coma de más muestra un error claro', async ({ page }) => {
     await page.goto('/');
-    await page.click('nav [data-valor=subir]');
+    await abrirSubir(page);
     await page.setInputFiles('#archivo', temporal('malo.json', '{"meta":{"nombre":"x"},"preguntas":[1,]}'));
     await expect(page.locator('.errores-lista')).toContainText('coma de más');
   });
 
   test('un CSV correcto crea un tema nuevo', async ({ page }) => {
     await page.goto('/');
-    await page.click('nav [data-valor=subir]');
+    await abrirSubir(page);
     await page.setInputFiles('#archivo', temporal('mates.csv', 'pregunta;A;B;C;D;correcta;explicacion;truco\n¿2+2?;3;4;5;6;B;Suma;\n'));
     await page.click('[data-accion=crear-unidad]');
     await expect(page.locator('.unidad')).toContainText('mates');
@@ -1715,8 +1884,9 @@ test.describe('Seguridad y privacidad', () => {
     await page.click('[data-accion=leccion][data-valor="0"]');
     await responderLeccion(page);
     await page.click('[data-accion=ir][data-valor=inicio]');
-    await page.click('nav [data-valor=subir]');
-    await page.click('nav [data-valor=escuchar]');
+    await abrirSubir(page);
+    await page.click('nav [data-valor=practicar]');
+    await page.click('[data-accion=abrir-escuchar]');
     expect(v.externas).toEqual([]);
   });
 
@@ -1726,7 +1896,7 @@ test.describe('Seguridad y privacidad', () => {
     const ataque = '<img src=x onerror="window.__atacado=true">';
     const archivo = path.join(os.tmpdir(), 'ataque.json');
     fs.writeFileSync(archivo, JSON.stringify({ meta: { nombre: ataque }, preguntas: [{ tipo: 'test', pregunta: ataque, opciones: [ataque, 'b'], correcta: 'A', explicacion: ataque }] }));
-    await page.click('nav [data-valor=subir]');
+    await abrirSubir(page);
     await page.setInputFiles('#archivo', archivo);
     await page.click('[data-accion=crear-unidad]');
     await page.click('[data-accion=leccion][data-valor="0"]');
@@ -1770,6 +1940,15 @@ test.describe('Responsive', () => {
     const estado = await page.locator('.zona-estado').boundingBox();
     const camino = await page.locator('.zona-camino').boundingBox();
     expect(camino.x).toBeGreaterThan(estado.x + estado.width - 1);
+  });
+
+  test('en ordenador la columna izquierda se queda arriba al bajar por el mapa (sin hueco)', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/');
+    await page.evaluate(() => window.scrollTo(0, 500));
+    const estado = await page.locator('.zona-estado').boundingBox();
+    expect(estado.y).toBeGreaterThanOrEqual(0);
+    expect(estado.y).toBeLessThan(100);
   });
 });
 ```
@@ -1860,7 +2039,7 @@ export default defineConfig({
   "scripts": {
     "start": "node tests/servidor.js",
     "preparar": "node scripts/lista-offline.js",
-    "test": "node --test tests/unitarios.test.js tests/seguridad.test.js tests/lenguaje.test.js tests/arquitectura.test.js tests/supuestos.test.js tests/estudio.test.js",
+    "test": "node --test tests/unitarios.test.js tests/seguridad.test.js tests/lenguaje.test.js tests/arquitectura.test.js tests/supuestos.test.js tests/estudio.test.js tests/estructura.test.js",
     "test:e2e": "playwright test",
     "test:todo": "npm test && npm run test:e2e"
   },
@@ -2209,7 +2388,7 @@ Oculta algo a la vista pero no a los lectores de pantalla. Lo usamos con el &lt;
 
 ```css
 .barra-superior { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .chip {
   display: inline-flex; align-items: center; gap: 4px;
   padding: 6px 12px; border-radius: 999px;
@@ -2294,6 +2473,15 @@ La lección actual es más grande y "late" despacio: así la vista sabe dónde e
 .accion-errores { background: var(--rosa); color: var(--rosa-texto); }
 .accion-repaso { background: var(--menta); color: var(--menta-texto); }
 .accion-una { background: var(--blanco); color: var(--lavanda-texto); border: 2px solid var(--lavanda); }
+.accion-escuchar { background: var(--melocoton); color: var(--melocoton-texto); }
+```
+
+«Tu siguiente paso»: el botón más visible del inicio, del color del botón principal.
+
+```css
+.accion-siguiente { background: var(--boton); color: var(--sobre-boton); padding: 16px; margin-top: 14px; font-size: 1rem; }
+.accion-siguiente strong { font-size: 1.0625rem; }
+.boton-ajustes { margin-right: -8px; }
 ```
 
 ##### Barra de navegación inferior
@@ -2464,6 +2652,8 @@ input.texto:focus { border-color: var(--boton); }
   margin-top: 14px; background: var(--melocoton); color: var(--melocoton-texto);
   border-radius: var(--radio); padding: 12px 14px; font-size: 0.875rem; line-height: 1.45;
 }
+.reglas-examen ul { margin: 6px 0 0; padding-left: 18px; }
+.reglas-examen li + li { margin-top: 4px; }
 .lista-unidades { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
 .fila-unidad { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.875rem; }
 .fila-unidad button { background: none; border: none; color: var(--rosa-texto); font-weight: 800; min-height: 44px; }
@@ -2523,14 +2713,18 @@ Ordenador (desde 960 px): el inicio pasa a dos columnas. A la izquierda, tu prog
 ```css
 @media (min-width: 960px) {
   #app { max-width: 1040px; }
+```
+
+Dos columnas: tu progreso a la izquierda y el mapa a la derecha. La columna izquierda es más corta que el mapa; con sticky se queda fija arriba mientras bajas por el mapa, así no queda un hueco vacío.
+
+```css
   .inicio {
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-areas: "estado camino" "acciones camino";
-    column-gap: 48px; align-content: start; padding-top: 32px;
+    grid-template-areas: "estado camino";
+    column-gap: 48px; align-content: start; align-items: start; padding-top: 32px;
   }
-  .zona-estado { grid-area: estado; }
-  .zona-camino { grid-area: camino; background: var(--blanco); border: 1px solid var(--linea); border-radius: 24px; padding: 16px 0 24px; align-self: start; }
-  .zona-acciones { grid-area: acciones; }
+  .zona-estado { grid-area: estado; position: sticky; top: 24px; }
+  .zona-camino { grid-area: camino; background: var(--blanco); border: 1px solid var(--linea); border-radius: 24px; padding: 16px 0 24px; }
   .nav { max-width: 1040px; width: 100%; margin-left: auto; margin-right: auto; border-radius: 20px 20px 0 0; }
   .pantalla:not(.inicio) { width: 100%; max-width: 720px; margin: 0 auto; }
   .panel { margin-left: 0; margin-right: 0; border-radius: 24px; margin-bottom: 24px; }
@@ -2658,6 +2852,7 @@ textarea.texto:focus { border-color: var(--boton); }
 }
 
 .accion-simulacro { background: var(--lavanda); color: var(--lavanda-texto); }
+.minutos-restantes { margin: 4px 0 0; font-size: 0.875rem; font-weight: 800; color: var(--lavanda-texto); }
 .accion-progreso { background: var(--menta); color: var(--menta-texto); }
 .lista-temas { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
 .fila-tema {
@@ -2787,9 +2982,12 @@ export const CONFIG = {
   xpSupuesto: 10,
   xpPaso: 2,
   preguntasSimulacro: 100,
-  minutosSimulacro: 100,
+  // Las bases de GSI dan un máximo de 90 minutos para las 100 preguntas.
+  minutosSimulacro: 90,
   preguntasSimulacroCorto: 25,
   minutosSimulacroCorto: 25,
+  // Aviso del simulacro cuando quedan estos minutos (además del aviso a mitad).
+  minutosAvisoFinal: 10,
   penalizacionError: 1 / 3,
   notaMaxima: 50,
   notaAprobado: 25,
@@ -2856,8 +3054,9 @@ export const T = {
   app: 'Fidget Study',
   cargando: 'Despertando a Fidget…',
 
-  nav: { inicio: 'Inicio', escuchar: 'Escuchar', subir: 'Subir', ajustes: 'Ajustes', etiqueta: 'Navegación' },
+  nav: { inicio: 'Inicio', temas: 'Temas', practicar: 'Practicar', progreso: 'Progreso', etiqueta: 'Navegación' },
   volver: 'Volver al inicio',
+  volverAjustes: 'Volver a Ajustes',
 
   inicio: {
     saludo: (nombre) => (nombre ? `Hola, ${nombre}` : 'Hola'),
@@ -2878,13 +3077,19 @@ export const T = {
     empezar: (min) => `Empezar · ${min} min`,
     zonaProgreso: 'Tu progreso',
     zonaCamino: 'Camino de lecciones',
-    zonaAtajos: 'Atajos de estudio',
     una: 'Solo 1 pregunta',
     unaSub: 'Para arrancar cuando cuesta empezar',
     repaso: 'Repaso de hoy',
     repasoSub: (n) => `${plural(n, 'pregunta toca', 'preguntas tocan')} hoy`,
     errores: 'Practicar errores',
     erroresSub: (n) => plural(n, 'pregunta que fallaste', 'preguntas que fallaste'),
+    abrirAjustes: 'Ajustes',
+    // «Tu siguiente paso»: la app decide por ti qué toca ahora.
+    siguientePaso: 'Tu siguiente paso',
+    pasoRepaso: (n) => `Repaso de hoy · ${plural(n, 'pregunta', 'preguntas')}`,
+    pasoLeccion: (n, tema) => `Lección ${n} · ${tema}`,
+    pasoErrores: (n) => `Practicar errores · ${plural(n, 'pregunta', 'preguntas')}`,
+    pasoSimulacro: 'Tema terminado: prueba un simulacro corto',
   },
 
   leccion: {
@@ -2962,6 +3167,8 @@ export const T = {
     copiaNota: 'Tu progreso se guarda solo en este móvil. Descarga una copia de vez en cuando.',
     descargar: 'Descargar copia',
     restaurar: 'Restaurar copia',
+    abrir: 'Subir preguntas o supuestos',
+    abrirSub: 'Archivos JSON o CSV, también los exámenes del INAP',
     restaurada: 'Copia restaurada. Tu progreso ha vuelto.',
     noEsCopia: 'Ese archivo no es una copia de Fidget Study.',
   },
@@ -2992,6 +3199,7 @@ export const T = {
     probarVoz: 'Probar la voz',
     frasePrueba: 'Hola, soy Fidget. Así sonará el modo escuchar.',
     nota: 'Los ajustes se guardan solo en este móvil.',
+    contenido: 'Tu contenido',
   },
 
   supuestos: TS,
@@ -3042,7 +3250,14 @@ export const TS = {
   recomendado: 'Siguiente recomendado',
   recomendadoSub: (titulo, nivel) => `${titulo} · ${nivel}`,
   pendientes: (n) => `${plural(n, 'apartado para repasar', 'apartados para repasar')}`,
-  sinSupuestos: 'Todavía no hay supuestos. Sube un archivo con una lista "supuestos" desde Subir.',
+  sinSupuestos: 'Todavía no hay supuestos. Sube un archivo con una lista "supuestos" desde Ajustes → Subir preguntas o supuestos.',
+  // Las reglas de las bases que hacen que no te corrijan el ejercicio o te bajen nota.
+  reglasTitulo: 'En el examen, recuerda',
+  reglas: [
+    'Resuelve solo uno de los dos supuestos. Si resuelves los dos, no te lo corrigen.',
+    'No pongas tu nombre, tu firma ni nada que te identifique.',
+    'Escribe sin abreviaturas ni signos raros: lo tiene que entender cualquier persona del tribunal.',
+  ],
   apartado: (letra) => `Apartado ${letra}`,
   nivelBloqueado: (nivel) => `${nivel}: se desbloquea al terminar el nivel anterior`,
   empezarNivel: (nivel, apartado) => `${nivel} · apartado ${apartado}`,
@@ -3156,12 +3371,12 @@ export const TE = {
 
   simulacro: {
     accion: 'Simulacro de examen',
-    accionSub: `Como el real: ${CONFIG.preguntasSimulacro} preguntas y penalización`,
+    accionSub: `Como el real: ${CONFIG.preguntasSimulacro} preguntas en ${CONFIG.minutosSimulacro} minutos`,
     titulo: 'Simulacro de examen',
     intro: `Preguntas mezcladas de todos tus temas y exámenes. Cada error resta un tercio de un acierto y las preguntas en blanco no restan. Para aprobar hacen falta ${CONFIG.notaAprobado} de ${CONFIG.notaMaxima}.`,
     consejo: 'Con 4 opciones, contestar al azar no suma nada de media. Si puedes descartar al menos una opción, sí compensa arriesgar.',
     completo: `Completo · ${CONFIG.preguntasSimulacro} preguntas en ${CONFIG.minutosSimulacro} min`,
-    completoSub: 'Igual que el examen de 2026',
+    completoSub: 'Con el tiempo de las bases: 90 minutos',
     corto: `Corto · ${CONFIG.preguntasSimulacroCorto} preguntas en ${CONFIG.minutosSimulacroCorto} min`,
     cortoSub: 'Para el bus o un día difícil',
     pocas: (n) => `Solo hay ${plural(n, 'pregunta de test', 'preguntas de test')} en tus temas: el simulacro usará todas.`,
@@ -3178,6 +3393,10 @@ export const TE = {
     confirmarListo: 'Toca otra vez para corregir.',
     respondidas: (r, total) => `${r} de ${total} respondidas`,
     finTiempo: 'Se ha acabado el tiempo del examen real. Puedes seguir, pero en el examen ya no contaría.',
+    // Los avisos de tiempo, como en el aula: a mitad y al final.
+    quedan: (min) => `Quedan ${plural(min, 'minuto', 'minutos')}`,
+    avisoMitad: (min) => `Vas por la mitad del tiempo: quedan ${plural(min, 'minuto', 'minutos')}. Mira cuántas te faltan.`,
+    avisoFinal: (min) => `Quedan ${plural(min, 'minuto', 'minutos')}. Repasa las que dejaste en blanco.`,
     resultado: 'Tu resultado',
     nota: (n) => `${n} / ${CONFIG.notaMaxima}`,
     aprobado: 'Por encima del 25: ¡aprobarías el primer ejercicio!',
@@ -3195,6 +3414,16 @@ export const TE = {
     volver: 'Volver al inicio',
     anuncioFin: (nota) => `Simulacro corregido. Nota: ${nota} de ${CONFIG.notaMaxima}.`,
     elegida: '(elegida)',
+  },
+
+  // La pestaña Practicar: todos los atajos de estudio en un solo sitio.
+  practicar: {
+    titulo: 'Practicar',
+    intro: 'Elige cómo quieres estudiar hoy.',
+    rapido: 'Para un rato corto',
+    examen: 'Como en el examen',
+    escuchar: 'Modo escuchar',
+    escucharSub: 'Fidget te lee las preguntas. Ideal para el bus',
   },
 
   progreso: {
@@ -4331,6 +4560,33 @@ export function notasDeSupuestos() {
 }
 ```
 
+#### `js/siguiente-paso.js`
+
+```js
+import { leccionActual, pendientesDeRepaso, preguntasConError, unidadActiva } from './temas.js';
+import { T } from './textos.js';
+```
+
+«Tu siguiente paso»: un solo botón en el inicio que decide por ti qué toca ahora. Decidir por dónde empezar es lo que más cuesta con TDAH, así que la app lo decide con este orden:
+1. el repaso de hoy, porque son preguntas que estás a punto de olvidar;
+2. la siguiente lección del tema que estás estudiando;
+3. si ya terminaste el tema, practicar los errores;
+4. si no hay nada pendiente, un simulacro corto. Se calcula otra vez al tocar el botón, así nunca abre algo que ya no toca.
+
+```js
+export function siguientePaso() {
+  const unidad = unidadActiva();
+  if (!unidad) return null;
+  const repaso = pendientesDeRepaso().length;
+  if (repaso) return { tipo: 'repaso', texto: T.inicio.pasoRepaso(repaso) };
+  const actual = leccionActual(unidad);
+  if (actual !== -1) return { tipo: 'leccion', valor: actual, texto: T.inicio.pasoLeccion(actual + 1, unidad.meta.nombre) };
+  const errores = preguntasConError().length;
+  if (errores) return { tipo: 'errores', texto: T.inicio.pasoErrores(errores) };
+  return { tipo: 'simulacro', texto: T.inicio.pasoSimulacro };
+}
+```
+
 #### `js/subir-varios.js`
 
 ```js
@@ -4709,6 +4965,9 @@ export const ICONO = {
   cofre: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 5 0 0 1 16 0v9H4z"/><path d="M4 12h16M11 11h2v3h-2z"/></svg>',
   sello: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v5l-1 3h4v4H6v-4h4l-1-3z"/><path d="M5 20h14"/></svg>',
   bandera: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>',
+  libro: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 2h13v-4"/></svg>',
+  diana: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>',
+  engranaje: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
   rayo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg>',
 };
 ```
@@ -4753,6 +5012,7 @@ import { inicio } from './inicio.js';
 import { leccion } from './leccion.js';
 import { subir } from './subir.js';
 import { supuestos } from './supuestos.js';
+import { practicar } from './practicar.js';
 import { progreso } from './progreso.js';
 import { simulacro } from './simulacro.js';
 import { temas } from './temas.js';
@@ -4775,6 +5035,7 @@ export const pantallas = {
   temas,
   simulacro,
   progreso,
+  practicar,
   ventanilla,
 };
 ```
@@ -4786,11 +5047,11 @@ import { ICONO } from '../dibujos.js';
 import { T } from '../textos.js';
 ```
 
-Piezas que se repiten en varias pantallas. Si cambias la barra de abajo o la cabecera aquí, cambia en todas a la vez. Las pantallas de la barra inferior. Para añadir una: una línea aquí y su archivo en esta carpeta (registrado en index.js).
+Piezas que se repiten en varias pantallas. Si cambias la barra de abajo o la cabecera aquí, cambia en todas a la vez. Las pantallas de la barra inferior. Para añadir una: una línea aquí y su archivo en esta carpeta (registrado en index.js). Son 4 porque es lo que cabe bien en un móvil pequeño. Ajustes no está en la barra: se abre con el engranaje del inicio y dentro tiene Subir y la copia de seguridad, que se usan poco.
 
 ```js
 const SECCIONES = [
-  ['inicio', 'casa'], ['escuchar', 'cascos'], ['subir', 'subir'], ['ajustes', 'ajustes'],
+  ['inicio', 'casa'], ['temas', 'libro'], ['practicar', 'diana'], ['progreso', 'grafica'],
 ];
 ```
 
@@ -4802,8 +5063,13 @@ export function nav(actual) {
     `<button data-accion="ir" data-valor="${id}" ${actual === id ? 'aria-current="page"' : ''}>${ICONO[ico]}${T.nav[id]}</button>`).join('');
   return `<nav class="nav" aria-label="${T.nav.etiqueta}">${botones}</nav>`;
 }
-export const cabecera = (titulo) =>
-  `<div class="titulo-pantalla"><button class="boton-icono" data-accion="ir" data-valor="inicio" aria-label="${T.volver}">${ICONO.atras}</button><h1>${titulo}</h1></div>`;
+```
+
+La flecha de volver lleva al inicio, salvo en pantallas que cuelgan de otra (Subir cuelga de Ajustes): entonces se le pasa adónde volver.
+
+```js
+export const cabecera = (titulo, destino = 'inicio', etiqueta = T.volver) =>
+  `<div class="titulo-pantalla"><button class="boton-icono" data-accion="ir" data-valor="${destino}" aria-label="${etiqueta}">${ICONO.atras}</button><h1>${titulo}</h1></div>`;
 ```
 
 Botón grande de atajo del inicio (Solo 1 pregunta, Repaso, Errores).
@@ -4811,6 +5077,13 @@ Botón grande de atajo del inicio (Solo 1 pregunta, Repaso, Errores).
 ```js
 export const botonAccion = (accion, clase, icono, titulo, sub) =>
   `<button class="accion ${clase}" data-accion="${accion}">${ICONO[icono]}<span><strong>${titulo}</strong><span class="sub">${sub}</span></span>${ICONO.flecha}</button>`;
+```
+
+Las reglas de las bases que hacen que no te corrijan el supuesto o te bajen nota. Salen en la lista de supuestos y antes de escribir en Resolver.
+
+```js
+export const reglasExamen = () => `<div class="consejo reglas-examen"><strong>${T.supuestos.reglasTitulo}</strong>
+  <ul>${T.supuestos.reglas.map((r) => `<li>${r}</li>`).join('')}</ul></div>`;
 export const espacioFinal = '<div style="height:16px"></div>';
 ```
 
@@ -4823,14 +5096,15 @@ import { calcularRacha, esDiaDificil, metaHoy } from '../racha.js';
 import { planSemana } from '../plan.js';
 import { mapa } from './mapa.js';
 import { esTemario } from '../organizacion.js';
-import { aprendido, leccionActual, leccionesDe, leccionesHechas, pendientesDeRepaso, preguntasConError, unidadActiva } from '../temas.js';
+import { siguientePaso } from '../siguiente-paso.js';
+import { aprendido, leccionActual, leccionesDe, leccionesHechas, unidadActiva } from '../temas.js';
 import { T } from '../textos.js';
 import { esc } from '../utilidades.js';
 import { botonAccion, espacioFinal, nav } from './componentes.js';
-import { cuerpoSubir } from './subir.js';
+import { copiaSeguridad, cuerpoSubir } from './subir.js';
 ```
 
-INICIO: tu progreso, el mapa del temario (en mapa.js) y los atajos. En ordenador se ve en dos columnas (lo decide el CSS con las tres &lt;section>).
+INICIO: tu progreso, el botón «Tu siguiente paso» y el mapa del temario (en mapa.js). Los demás atajos están en la pestaña Practicar. En ordenador se ve en dos columnas (lo decide el CSS con las dos &lt;section>).
 
 ```js
 function tarjetaPlan() {
@@ -4850,7 +5124,8 @@ function tarjetaPlan() {
 export function inicio() {
   const { estado, unidades } = ctx;
   const unidad = unidadActiva();
-  if (!unidad) return `<div class="pantalla">${cuerpoSubir()}</div>`;
+  // Sin ningún tema todavía: subir uno o recuperar una copia (por ejemplo, en un móvil nuevo).
+  if (!unidad) return `<div class="pantalla">${cuerpoSubir()}${copiaSeguridad()}</div>`;
   const racha = calcularRacha();
   const dia = diaDeHoy();
   const lecciones = leccionesDe(unidad);
@@ -4858,8 +5133,7 @@ export function inicio() {
   const actual = leccionActual(unidad);
   const meta = metaHoy();
   const hechoHoy = Math.min(dia.xp, meta);
-  const errores = preguntasConError().length;
-  const repaso = pendientesDeRepaso().length;
+  const paso = siguientePaso();
 
   return `<div class="pantalla inicio">
     <section class="zona-estado" aria-label="${T.inicio.zonaProgreso}">
@@ -4868,13 +5142,18 @@ export function inicio() {
           <span class="chip chip-racha">${ICONO.llama}${T.inicio.racha(racha.dias)}</span>
           <span class="chip chip-protector" title="${T.inicio.protector}"><span class="oculto-visual">${T.inicio.protector}:</span>${ICONO.escudo}${racha.protector ? 1 : 0}</span>
         </div>
-        <span class="chip chip-xp">${ICONO.estrella}${estado.xp} XP</span>
+        <div class="chips">
+          <span class="chip chip-xp">${ICONO.estrella}${estado.xp} XP</span>
+          <button class="boton-icono boton-ajustes" data-accion="ir" data-valor="ajustes" aria-label="${T.inicio.abrirAjustes}">${ICONO.engranaje}</button>
+        </div>
       </div>
 
       <div class="saludo">${fidget(52)}<div>
         <h1>${esc(T.inicio.saludo(estado.ajustes.nombre))}</h1>
         <p>${racha.hoyCumplido ? T.inicio.hoyCuenta : T.inicio.teEspera}</p>
       </div></div>
+
+      ${botonAccion('siguiente-paso', 'accion-siguiente', 'play', T.inicio.siguientePaso, esc(paso.texto))}
 
       <div class="tarjeta" style="margin-top:10px">
         <div class="meta-fila"><span>${esDiaDificil() ? T.inicio.metaDificil : T.inicio.meta}</span><span>${hechoHoy} / ${meta} XP</span></div>
@@ -4895,15 +5174,6 @@ export function inicio() {
       <button class="boton boton-secundario boton-pequeno" data-accion="ir" data-valor="temas">${T.mapa.verTodo}</button>
     </section>
 
-    <section class="zona-acciones" aria-label="${T.inicio.zonaAtajos}">
-      ${botonAccion('una', 'accion-una', 'rayo', T.inicio.una, T.inicio.unaSub)}
-      ${botonAccion('abrir-ventanilla', 'accion-ventanilla', 'sello', T.ventanilla.accion, T.ventanilla.accionSub)}
-      ${ctx.supuestos.length ? botonAccion('prueba-escrita', 'accion-escrita', 'lapiz', T.supuestos.accion, T.supuestos.accionSub) : ''}
-      ${botonAccion('abrir-simulacro', 'accion-simulacro', 'reloj', T.simulacro.accion, T.simulacro.accionSub)}
-      ${botonAccion('abrir-progreso', 'accion-progreso', 'grafica', T.progreso.accion, T.progreso.accionSub)}
-      ${repaso ? botonAccion('repaso', 'accion-repaso', 'repetir', T.inicio.repaso, T.inicio.repasoSub(repaso)) : ''}
-      ${errores ? botonAccion('errores', 'accion-errores', 'repetir', T.inicio.errores, T.inicio.erroresSub(errores)) : ''}
-    </section>
     ${espacioFinal}
   </div>${nav('inicio')}`;
 }
@@ -4981,6 +5251,44 @@ export function mapa() {
       ${ventana.map((u, i) => parada(u, i, i === actualEnVentana, jugable)).join('')}
       <button class="gata-mapa${dato ? ' gata-contenta' : ''}" id="gata-mapa" data-clave="mapa" data-paso="${indice}" style="left:${gata.x + (ZIG[actualEnVentana % ZIG.length] > 0 ? -122 : 50)}px;top:${gata.y - 6}px" data-accion="tocar-gata" aria-label="${T.mapa.tocar}" aria-expanded="${Boolean(dato)}">${fidget(76, dato ? 'feliz' : 'normal')}</button>
     </div>`;
+}
+```
+
+#### `js/pantallas/practicar.js`
+
+```js
+import { ctx } from '../estado.js';
+import { pendientesDeRepaso, preguntasConError } from '../temas.js';
+import { T } from '../textos.js';
+import { botonAccion, cabecera, espacioFinal, nav } from './componentes.js';
+```
+
+PRACTICAR: todos los atajos de estudio en una sola pestaña. Antes estaban en el inicio, debajo del mapa, y había que bajar mucho para verlos. Están en dos grupos: lo que sirve para un rato corto y lo que se parece al examen. Repaso y errores solo salen si hay algo pendiente.
+
+```js
+export function practicar() {
+  const P = T.practicar;
+  const repaso = pendientesDeRepaso().length;
+  const errores = preguntasConError().length;
+  return `<div class="pantalla">${cabecera(P.titulo)}
+    <p class="nota">${P.intro}</p>
+
+    <section aria-labelledby="practicar-rapido">
+      <h2 class="seccion" id="practicar-rapido">${P.rapido}</h2>
+      ${repaso ? botonAccion('repaso', 'accion-repaso', 'repetir', T.inicio.repaso, T.inicio.repasoSub(repaso)) : ''}
+      ${errores ? botonAccion('errores', 'accion-errores', 'repetir', T.inicio.errores, T.inicio.erroresSub(errores)) : ''}
+      ${botonAccion('una', 'accion-una', 'rayo', T.inicio.una, T.inicio.unaSub)}
+      ${botonAccion('abrir-ventanilla', 'accion-ventanilla', 'sello', T.ventanilla.accion, T.ventanilla.accionSub)}
+      ${botonAccion('abrir-escuchar', 'accion-escuchar', 'cascos', P.escuchar, P.escucharSub)}
+    </section>
+
+    <section aria-labelledby="practicar-examen">
+      <h2 class="seccion" id="practicar-examen">${P.examen}</h2>
+      ${botonAccion('abrir-simulacro', 'accion-simulacro', 'reloj', T.simulacro.accion, T.simulacro.accionSub)}
+      ${ctx.supuestos.length ? botonAccion('prueba-escrita', 'accion-escrita', 'lapiz', T.supuestos.accion, T.supuestos.accionSub) : ''}
+    </section>
+    ${espacioFinal}
+  </div>${nav('practicar')}`;
 }
 ```
 
@@ -5141,7 +5449,7 @@ import { esc } from '../utilidades.js';
 import { cabecera, espacioFinal, nav } from './componentes.js';
 ```
 
-SUBIR: elegir un archivo, ver qué ha encontrado la app (o sus errores), tus temas subidos y la copia de seguridad. El cuerpo se reutiliza en el inicio cuando todavía no hay ningún tema.
+SUBIR: elegir un archivo, ver qué ha encontrado la app (o sus errores) y tus temas subidos. Se abre desde Ajustes. El cuerpo se reutiliza en el inicio cuando todavía no hay ningún tema. La copia de seguridad está en su propia función porque sale en Ajustes y en ese inicio vacío (para recuperar tu progreso en un móvil nuevo).
 
 ```js
 function resultado(p) {
@@ -5192,8 +5500,14 @@ export function cuerpoSubir() {
 
     ${propias.length ? `<h2 class="seccion">${T.subir.tusTemas}</h2><div class="lista-unidades">${propias.map((u) => `
       <div class="fila-unidad"><span>${esc(u.meta.nombre)} · ${u.preguntas.length ? T.subir.preguntas(u.preguntas.length) : T.supuestos.subirEncontrados((u.supuestos || []).length)}</span>
-      <button data-accion="quitar-unidad" data-valor="${esc(u.id)}">${vista.confirmarQuitar === u.id ? T.subir.confirmarQuitar : T.subir.quitar}</button></div>`).join('')}</div>` : ''}
+      <button data-accion="quitar-unidad" data-valor="${esc(u.id)}">${vista.confirmarQuitar === u.id ? T.subir.confirmarQuitar : T.subir.quitar}</button></div>`).join('')}</div>` : ''}`;
+}
+```
 
+```js
+export function copiaSeguridad() {
+  const { vista } = ctx;
+  return `
     <h2 class="seccion">${T.subir.copia}</h2>
     <p class="nota">${T.subir.copiaNota}</p>
     <div class="fila-botones">
@@ -5204,7 +5518,12 @@ export function cuerpoSubir() {
     ${vista.mensaje ? `<p class="nota" role="status" style="font-weight:800">${esc(vista.mensaje)}</p>` : ''}
     ${espacioFinal}`;
 }
-export const subir = () => `<div class="pantalla">${cabecera(T.subir.titulo)}${cuerpoSubir()}</div>${nav('subir')}`;
+```
+
+Subir cuelga de Ajustes: la flecha vuelve allí y ninguna pestaña de la barra queda marcada.
+
+```js
+export const subir = () => `<div class="pantalla">${cabecera(T.subir.titulo, 'ajustes', T.volverAjustes)}${cuerpoSubir()}${espacioFinal}</div>${nav('')}`;
 ```
 
 #### `js/pantallas/ajustes.js`
@@ -5214,10 +5533,11 @@ import { ctx } from '../estado.js';
 import { esDiaDificil } from '../racha.js';
 import { T } from '../textos.js';
 import { esc } from '../utilidades.js';
-import { cabecera, espacioFinal, nav } from './componentes.js';
+import { botonAccion, cabecera, nav } from './componentes.js';
+import { copiaSeguridad } from './subir.js';
 ```
 
-AJUSTES: accesibilidad y comodidad. Son controles de formulario de verdad (radio, checkbox, range) con su &lt;label>, para que funcionen con teclado, lector de pantalla y control por voz. data-ajuste="clave" conecta cada control con estado.ajustes (lo gestiona acciones.js sin redibujar, para que el foco se quede donde está).
+AJUSTES: accesibilidad y comodidad. Son controles de formulario de verdad (radio, checkbox, range) con su &lt;label>, para que funcionen con teclado, lector de pantalla y control por voz. data-ajuste="clave" conecta cada control con estado.ajustes (lo gestiona acciones.js sin redibujar, para que el foco se quede donde está). Al final están Subir y la copia de seguridad: se usan poco y por eso no ocupan sitio en la barra de abajo.
 
 ```js
 const radio = (grupo, valor, texto, actual) =>
@@ -5273,8 +5593,11 @@ export function ajustes() {
       <button class="boton boton-secundario" data-accion="probar-voz">${t.probarVoz}</button>
     </fieldset>
     <p class="nota">${t.nota}</p>
-    ${espacioFinal}
-  </div>${nav('ajustes')}`;
+
+    <h2 class="seccion">${t.contenido}</h2>
+    ${botonAccion('abrir-subir', 'accion-una', 'subir', T.subir.abrir, T.subir.abrirSub)}
+    ${copiaSeguridad()}
+  </div>${nav('')}`;
 }
 ```
 
@@ -5308,7 +5631,7 @@ export function escuchar() {
       ? `<div class="fila-botones" style="width:100%"><button class="boton boton-secundario" data-accion="escucha-parar">${t.parar}</button><button class="boton" data-accion="escucha-saltar">${t.siguiente}</button></div>`
       : `<button class="boton" data-accion="escucha-empezar">${q ? t.seguir : t.empezar}</button>`}
     ${espacioFinal}
-  </div>${nav('escuchar')}`;
+  </div>${nav('practicar')}`;
 }
 ```
 
@@ -5320,7 +5643,7 @@ import { ICONO } from '../dibujos.js';
 import { NIVELES, nivelSiguiente, pendientesSupuestos, progresoDe, recomendado } from '../supuestos.js';
 import { T } from '../textos.js';
 import { esc } from '../utilidades.js';
-import { botonAccion, cabecera, espacioFinal, nav } from './componentes.js';
+import { botonAccion, cabecera, espacioFinal, nav, reglasExamen } from './componentes.js';
 ```
 
 Pantalla "Prueba escrita": la lista de supuestos con sus apartados y, para cada apartado, un botón por nivel.
@@ -5376,7 +5699,7 @@ El botón de arriba abre el siguiente recomendado: así no hay que decidir por d
 export function supuestos() {
   const casos = ctx.supuestos;
   if (!casos.length) {
-    return `<div class="pantalla">${cabecera(S.titulo)}<p class="nota">${S.sinSupuestos}</p></div>${nav('inicio')}`;
+    return `<div class="pantalla">${cabecera(S.titulo)}<p class="nota">${S.sinSupuestos}</p></div>${nav('practicar')}`;
   }
   const rec = recomendado();
   const pendientes = pendientesSupuestos().length;
@@ -5385,8 +5708,9 @@ export function supuestos() {
     <p class="nota">${S.intro}</p>
     ${rec ? botonAccion('caso-recomendado', 'accion-una', 'rayo', S.recomendado, `${recSub}${pendientes ? ` · ${S.pendientes(pendientes)}` : ''}`) : ''}
     ${casos.map(supuesto).join('')}
+    ${reglasExamen()}
     ${espacioFinal}
-  </div>${nav('inicio')}`;
+  </div>${nav('practicar')}`;
 }
 ```
 
@@ -5460,6 +5784,7 @@ import { icono } from '../dibujos.js';
 import { CRITERIOS, NOTA, notaEstimada, pasosAEvaluar, pasosEvaluados, todoEvaluado } from '../supuestos.js';
 import { T } from '../textos.js';
 import { esc } from '../utilidades.js';
+import { reglasExamen } from './componentes.js';
 ```
 
 Cómo se dibuja cada uno de los 4 niveles. Un nivel = una función. Para añadir un nivel nuevo: su función aquí, su nombre en NIVEL_PANTALLA y en NIVELES (supuestos.js), y sus textos en textos-supuestos.js.
@@ -5601,7 +5926,7 @@ Resolver: un solo cuadro para toda la solución. Vale un esquema.
 ```js
 export function nivelResolver(c) {
   if (!c.comparando) {
-    return `<label class="campo" for="escrito-todo">${S.tuSolucion}</label>
+    return `${reglasExamen()}<label class="campo" for="escrito-todo">${S.tuSolucion}</label>
       <p class="nota-pequena" id="ayuda-todo">${S.resolverAyuda}</p>
       <textarea class="texto" id="escrito-todo" data-escrito="todo" rows="10" aria-describedby="ayuda-todo">${esc(c.escrito.todo || '')}</textarea>
       <div class="espaciador"></div>${panelComparar(c)}`;
@@ -5655,7 +5980,7 @@ export function temas() {
       <h2 class="seccion" id="grupo-${i}">${esc(titulo(g))}</h2>
       <ul class="lista-temas">${g.unidades.map((u) => fila(u, activa)).join('')}</ul></section>`).join('')}
     ${espacioFinal}
-  </div>${nav('inicio')}`;
+  </div>${nav('temas')}`;
 }
 ```
 
@@ -5679,7 +6004,7 @@ Pantalla del simulacro: elegir tipo, hacer el examen y ver el resultado.
 ```js
 function eleccion() {
   const n = preguntasDeTest().length;
-  if (!n) return `<div class="pantalla">${cabecera(S.titulo)}<p class="nota">${S.sinPreguntas}</p></div>${nav('inicio')}`;
+  if (!n) return `<div class="pantalla">${cabecera(S.titulo)}<p class="nota">${S.sinPreguntas}</p></div>${nav('practicar')}`;
   return `<div class="pantalla">${cabecera(S.titulo)}
     <p class="nota">${S.intro}</p>
     <div class="consejo">${S.consejo}</div>
@@ -5687,7 +6012,7 @@ function eleccion() {
     ${botonAccion('simulacro-completo', 'accion-simulacro', 'reloj', S.completo, S.completoSub)}
     ${botonAccion('simulacro-corto', 'accion-una', 'rayo', S.corto, S.cortoSub)}
     ${espacioFinal}
-  </div>${nav('inicio')}`;
+  </div>${nav('practicar')}`;
 }
 ```
 
@@ -5715,6 +6040,7 @@ function examen(s) {
       ${espiralTemporizador(conTiempo, conTiempo ? S.temporizador(s.minutos) : T.leccion.girar)}
     </div>
     <h1 class="contexto">${esc(S.contexto(s.indice + 1, total))} · ${esc(S.respondidas(respondidas(), total))}</h1>
+    ${conTiempo ? `<p class="minutos-restantes" id="minutos-restantes">${esc(S.quedan(s.minutos))}</p>` : ''}
     <div id="aviso-tiempo"></div>
     <div class="pregunta"><p>${esc(q.pregunta)}</p></div>
     ${opciones(q, r)}
@@ -5868,7 +6194,7 @@ export const progreso = () => `<div class="pantalla">${cabecera(P.titulo)}
   <h2 class="seccion">${P.simulacros}</h2>${simulacros()}
   <h2 class="seccion">${P.supuestos}</h2>${supuestos()}
   ${espacioFinal}
-</div>${nav('inicio')}`;
+</div>${nav('progreso')}`;
 ```
 
 #### `js/pantallas/ventanilla.js`
@@ -6335,6 +6661,7 @@ import { anunciar, enfocarDespues } from './accesibilidad.js';
 import { ctx, guardar } from './estado.js';
 import { ir, render } from './navegacion.js';
 import { corregir, crearSimulacro, irA, marcar } from './simulacro.js';
+import { siguientePaso } from './siguiente-paso.js';
 import { iniciarTemporizador, pararTemporizador } from './temporizador.js';
 import { T } from './textos.js';
 import { crearTurno, decidir, siguienteCaso } from './ventanilla.js';
@@ -6354,6 +6681,15 @@ function empezarSimulacro(tipo) {
 
 ```js
 export const accionesEstudio = {
+  // El botón «Tu siguiente paso» del inicio (la decisión está en siguiente-paso.js).
+  'siguiente-paso': () => {
+    const paso = siguientePaso();
+    if (!paso) return;
+    if (paso.tipo === 'simulacro') empezarSimulacro('corto');
+    else empezar(paso.tipo, paso.valor);
+  },
+  'abrir-escuchar': () => ir('escuchar'),
+  'abrir-subir': () => ir('subir'),
   'abrir-ventanilla': () => { ctx.vent = null; ir('ventanilla'); },
   'vent-empezar': () => { crearTurno(); ir('ventanilla', {}, { enfocar: false }); enfocarDespues('.ficha-solicitud h2'); render(); },
   'vent-decidir': (valor) => { const bien = decidir(valor); enfocarDespues('.panel h2'); render(); anunciar(T.ventanilla.anuncio(bien)); },
@@ -6488,10 +6824,38 @@ export function actualizarAnillo() {
   const minutos = s.minutos || CONFIG.minutosSesion;
   const frac = Math.min(1, (Date.now() - s.inicio) / (minutos * 60 * 1000));
   anillo.setAttribute('stroke-dashoffset', (CIRCUNFERENCIA * (1 - frac)).toFixed(1));
+  if (ctx.vista.pantalla === 'simulacro') avisosSimulacro(s, minutos, frac);
   if (frac >= 1 && !s.avisado) {
     s.avisado = true;
-    const aviso = document.getElementById('aviso-tiempo');
-    if (aviso) aviso.innerHTML = `<div class="aviso-tiempo" role="status">${ctx.vista.pantalla === 'simulacro' ? T.simulacro.finTiempo : T.leccion.avisoTiempoDe(minutos)}</div>`;
+    avisar(ctx.vista.pantalla === 'simulacro' ? T.simulacro.finTiempo : T.leccion.avisoTiempoDe(minutos));
+  }
+}
+```
+
+```js
+const avisar = (texto) => {
+  const aviso = document.getElementById('aviso-tiempo');
+  if (aviso) aviso.innerHTML = `<div class="aviso-tiempo" role="status">${texto}</div>`;
+};
+```
+
+En el simulacro, como en el aula: los minutos que quedan con número y dos avisos, uno a mitad de tiempo y otro cuando quedan pocos minutos. Cada aviso sale una sola vez (s.avisos guarda los que ya salieron). Si has desactivado el temporizador en Ajustes, no se muestra nada de esto.
+
+```js
+function avisosSimulacro(s, minutos, frac) {
+  const reloj = document.getElementById('minutos-restantes');
+  if (!reloj) return;
+  const quedan = Math.ceil(minutos * (1 - frac));
+  const texto = T.simulacro.quedan(quedan);
+  if (reloj.textContent !== texto) reloj.textContent = texto;
+  if (frac >= 1) return;
+  s.avisos = s.avisos || {};
+  if (quedan <= CONFIG.minutosAvisoFinal && !s.avisos.final) {
+    s.avisos.final = s.avisos.mitad = true;
+    avisar(T.simulacro.avisoFinal(quedan));
+  } else if (frac >= 0.5 && !s.avisos.mitad) {
+    s.avisos.mitad = true;
+    avisar(T.simulacro.avisoMitad(quedan));
   }
 }
 ```
@@ -6912,6 +7276,7 @@ Lo genera `npm run preparar`. No lo edites a mano.
   "js/pantallas/inicio.js",
   "js/pantallas/leccion.js",
   "js/pantallas/mapa.js",
+  "js/pantallas/practicar.js",
   "js/pantallas/progreso.js",
   "js/pantallas/simulacro-resultado.js",
   "js/pantallas/simulacro.js",
@@ -6924,6 +7289,7 @@ Lo genera `npm run preparar`. No lo edites a mano.
   "js/racha.js",
   "js/repaso.js",
   "js/sesion.js",
+  "js/siguiente-paso.js",
   "js/simulacro.js",
   "js/subir-varios.js",
   "js/supuestos.js",

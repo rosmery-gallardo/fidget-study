@@ -50,8 +50,12 @@ export function cuerpoSubir() {
 
     ${propias.length ? `<h2 class="seccion">${T.subir.tusTemas}</h2><div class="lista-unidades">${propias.map((u) => `
       <div class="fila-unidad"><span>${esc(u.meta.nombre)} · ${u.preguntas.length ? T.subir.preguntas(u.preguntas.length) : T.supuestos.subirEncontrados((u.supuestos || []).length)}</span>
-      <button data-accion="quitar-unidad" data-valor="${esc(u.id)}">${vista.confirmarQuitar === u.id ? T.subir.confirmarQuitar : T.subir.quitar}</button></div>`).join('')}</div>` : ''}
+      <button data-accion="quitar-unidad" data-valor="${esc(u.id)}">${vista.confirmarQuitar === u.id ? T.subir.confirmarQuitar : T.subir.quitar}</button></div>`).join('')}</div>` : ''}`;
+}
 
+export function copiaSeguridad() {
+  const { vista } = ctx;
+  return `
     <h2 class="seccion">${T.subir.copia}</h2>
     <p class="nota">${T.subir.copiaNota}</p>
     <div class="fila-botones">
@@ -63,4 +67,4 @@ export function cuerpoSubir() {
     ${espacioFinal}`;
 }
 
-export const subir = () => `<div class="pantalla">${cabecera(T.subir.titulo)}${cuerpoSubir()}</div>${nav('subir')}`;
+export const subir = () => `<div class="pantalla">${cabecera(T.subir.titulo, 'ajustes', T.volverAjustes)}${cuerpoSubir()}${espacioFinal}</div>${nav('')}`;

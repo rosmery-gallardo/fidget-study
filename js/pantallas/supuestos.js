@@ -3,7 +3,7 @@ import { ICONO } from '../dibujos.js';
 import { NIVELES, nivelSiguiente, pendientesSupuestos, progresoDe, recomendado } from '../supuestos.js';
 import { T } from '../textos.js';
 import { esc } from '../utilidades.js';
-import { botonAccion, cabecera, espacioFinal, nav } from './componentes.js';
+import { botonAccion, cabecera, espacioFinal, nav, reglasExamen } from './componentes.js';
 
 const S = T.supuestos;
 
@@ -39,7 +39,7 @@ function supuesto(sup, s) {
 export function supuestos() {
   const casos = ctx.supuestos;
   if (!casos.length) {
-    return `<div class="pantalla">${cabecera(S.titulo)}<p class="nota">${S.sinSupuestos}</p></div>${nav('inicio')}`;
+    return `<div class="pantalla">${cabecera(S.titulo)}<p class="nota">${S.sinSupuestos}</p></div>${nav('practicar')}`;
   }
   const rec = recomendado();
   const pendientes = pendientesSupuestos().length;
@@ -48,6 +48,7 @@ export function supuestos() {
     <p class="nota">${S.intro}</p>
     ${rec ? botonAccion('caso-recomendado', 'accion-una', 'rayo', S.recomendado, `${recSub}${pendientes ? ` · ${S.pendientes(pendientes)}` : ''}`) : ''}
     ${casos.map(supuesto).join('')}
+    ${reglasExamen()}
     ${espacioFinal}
-  </div>${nav('inicio')}`;
+  </div>${nav('practicar')}`;
 }

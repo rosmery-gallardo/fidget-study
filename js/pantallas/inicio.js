@@ -4,11 +4,12 @@ import { calcularRacha, esDiaDificil, metaHoy } from '../racha.js';
 import { planSemana } from '../plan.js';
 import { mapa } from './mapa.js';
 import { esTemario } from '../organizacion.js';
-import { aprendido, leccionActual, leccionesDe, leccionesHechas, pendientesDeRepaso, preguntasConError, unidadActiva } from '../temas.js';
+import { siguientePaso } from '../siguiente-paso.js';
+import { aprendido, leccionActual, leccionesDe, leccionesHechas, unidadActiva } from '../temas.js';
 import { T } from '../textos.js';
 import { esc } from '../utilidades.js';
 import { botonAccion, espacioFinal, nav } from './componentes.js';
-import { cuerpoSubir } from './subir.js';
+import { copiaSeguridad, cuerpoSubir } from './subir.js';
 
 function tarjetaPlan() {
   const plan = planSemana();
@@ -25,7 +26,7 @@ function tarjetaPlan() {
 export function inicio() {
   const { estado, unidades } = ctx;
   const unidad = unidadActiva();
-  if (!unidad) return `<div class="pantalla">${cuerpoSubir()}</div>`;
+  if (!unidad) return `<div class="pantalla">${cuerpoSubir()}${copiaSeguridad()}</div>`;
   const racha = calcularRacha();
   const dia = diaDeHoy();
   const lecciones = leccionesDe(unidad);
@@ -33,8 +34,7 @@ export function inicio() {
   const actual = leccionActual(unidad);
   const meta = metaHoy();
   const hechoHoy = Math.min(dia.xp, meta);
-  const errores = preguntasConError().length;
-  const repaso = pendientesDeRepaso().length;
+  const paso = siguientePaso();
 
   return `<div class="pantalla inicio">
     <section class="zona-estado" aria-label="${T.inicio.zonaProgreso}">
@@ -43,13 +43,18 @@ export function inicio() {
           <span class="chip chip-racha">${ICONO.llama}${T.inicio.racha(racha.dias)}</span>
           <span class="chip chip-protector" title="${T.inicio.protector}"><span class="oculto-visual">${T.inicio.protector}:</span>${ICONO.escudo}${racha.protector ? 1 : 0}</span>
         </div>
-        <span class="chip chip-xp">${ICONO.estrella}${estado.xp} XP</span>
+        <div class="chips">
+          <span class="chip chip-xp">${ICONO.estrella}${estado.xp} XP</span>
+          <button class="boton-icono boton-ajustes" data-accion="ir" data-valor="ajustes" aria-label="${T.inicio.abrirAjustes}">${ICONO.engranaje}</button>
+        </div>
       </div>
 
       <div class="saludo">${fidget(52)}<div>
         <h1>${esc(T.inicio.saludo(estado.ajustes.nombre))}</h1>
         <p>${racha.hoyCumplido ? T.inicio.hoyCuenta : T.inicio.teEspera}</p>
       </div></div>
+
+      ${botonAccion('siguiente-paso', 'accion-siguiente', 'play', T.inicio.siguientePaso, esc(paso.texto))}
 
       <div class="tarjeta" style="margin-top:10px">
         <div class="meta-fila"><span>${esDiaDificil() ? T.inicio.metaDificil : T.inicio.meta}</span><span>${hechoHoy} / ${meta} XP</span></div>
@@ -70,15 +75,6 @@ export function inicio() {
       <button class="boton boton-secundario boton-pequeno" data-accion="ir" data-valor="temas">${T.mapa.verTodo}</button>
     </section>
 
-    <section class="zona-acciones" aria-label="${T.inicio.zonaAtajos}">
-      ${botonAccion('una', 'accion-una', 'rayo', T.inicio.una, T.inicio.unaSub)}
-      ${botonAccion('abrir-ventanilla', 'accion-ventanilla', 'sello', T.ventanilla.accion, T.ventanilla.accionSub)}
-      ${ctx.supuestos.length ? botonAccion('prueba-escrita', 'accion-escrita', 'lapiz', T.supuestos.accion, T.supuestos.accionSub) : ''}
-      ${botonAccion('abrir-simulacro', 'accion-simulacro', 'reloj', T.simulacro.accion, T.simulacro.accionSub)}
-      ${botonAccion('abrir-progreso', 'accion-progreso', 'grafica', T.progreso.accion, T.progreso.accionSub)}
-      ${repaso ? botonAccion('repaso', 'accion-repaso', 'repetir', T.inicio.repaso, T.inicio.repasoSub(repaso)) : ''}
-      ${errores ? botonAccion('errores', 'accion-errores', 'repetir', T.inicio.errores, T.inicio.erroresSub(errores)) : ''}
-    </section>
     ${espacioFinal}
   </div>${nav('inicio')}`;
 }

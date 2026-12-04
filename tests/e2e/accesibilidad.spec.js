@@ -29,12 +29,18 @@ for (const [nombre, ajustes] of Object.entries(COMBINACIONES)) {
   test.describe(`WCAG 2.2 AA · ${nombre}`, () => {
     test.beforeEach(async ({ page }) => { await page.goto('/'); await ajustar(page, ajustes); });
 
-    test('inicio, subir, ajustes y escuchar', async ({ page }) => {
+    test('inicio, practicar, ajustes, subir y escuchar', async ({ page }) => {
       await revisar(page, 'inicio');
-      for (const p of ['subir', 'ajustes', 'escuchar']) {
-        await page.click(`nav [data-valor=${p}]`);
-        await revisar(page, p);
-      }
+      await page.click('nav [data-valor=practicar]');
+      await revisar(page, 'practicar');
+      await page.click('nav [data-valor=inicio]');
+      await page.click('[data-accion=ir][data-valor=ajustes]');
+      await revisar(page, 'ajustes');
+      await page.click('[data-accion=abrir-subir]');
+      await revisar(page, 'subir');
+      await page.click('nav [data-valor=practicar]');
+      await page.click('[data-accion=abrir-escuchar]');
+      await revisar(page, 'escuchar');
     });
 
     test('lección antes y después de responder, acierto y fallo, y celebración', async ({ page }) => {
@@ -53,12 +59,11 @@ for (const [nombre, ajustes] of Object.entries(COMBINACIONES)) {
     });
 
     test('temas, progreso y simulacro', async ({ page }) => {
-      await page.click('[data-accion=ir][data-valor=temas]');
+      await page.click('nav [data-valor=temas]');
       await revisar(page, 'lista de temas');
-      await page.click('nav [data-valor=inicio]');
-      await page.click('[data-accion=abrir-progreso]');
+      await page.click('nav [data-valor=progreso]');
       await revisar(page, 'progreso');
-      await page.click('nav [data-valor=inicio]');
+      await page.click('nav [data-valor=practicar]');
       await page.click('[data-accion=abrir-simulacro]');
       await revisar(page, 'elegir simulacro');
       await page.click('[data-accion=simulacro-corto]');
@@ -70,6 +75,7 @@ for (const [nombre, ajustes] of Object.entries(COMBINACIONES)) {
     });
 
     test('prueba escrita: lista y los 4 niveles', async ({ page }) => {
+      await page.click('nav [data-valor=practicar]');
       await page.click('[data-accion=prueba-escrita]');
       await revisar(page, 'lista de supuestos');
       await page.click('[data-accion=caso-recomendado]');
@@ -161,8 +167,9 @@ test.describe('Movilidad, visión y movimiento', () => {
     await page.setViewportSize({ width: 320, height: 640 });
     await page.goto('/');
     await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
-    for (const p of ['inicio', 'ajustes']) {
-      if (p !== 'inicio') await page.click(`nav [data-valor=${p}]`);
+    for (const p of ['inicio', 'ajustes', 'practicar']) {
+      if (p === 'ajustes') await page.click('[data-accion=ir][data-valor=ajustes]');
+      if (p === 'practicar') await page.click('nav [data-valor=practicar]');
       await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), p).toBeLessThanOrEqual(0);
     }
@@ -181,13 +188,13 @@ test.describe('Movilidad, visión y movimiento', () => {
   test('con el modo de alto contraste del sistema (forced-colors) los botones tienen borde', async ({ page }) => {
     await page.emulateMedia({ forcedColors: 'active' });
     await page.goto('/');
-    const borde = await page.locator('.accion-una').evaluate((el) => getComputedStyle(el).borderTopStyle);
+    const borde = await page.locator('.accion-siguiente').evaluate((el) => getComputedStyle(el).borderTopStyle);
     expect(borde).toBe('solid');
   });
 
   test('los ajustes se aplican y se recuerdan al volver', async ({ page }) => {
     await page.goto('/');
-    await page.click('nav [data-valor=ajustes]');
+    await page.click('[data-accion=ir][data-valor=ajustes]');
     await page.check('input[value=muy-grande]');
     await page.check('[data-ajuste=contraste]');
     await page.fill('#nombre', 'Ana');
@@ -199,7 +206,7 @@ test.describe('Movilidad, visión y movimiento', () => {
 
   test('el día difícil baja la meta sin pedir explicaciones', async ({ page }) => {
     await page.goto('/');
-    await page.click('nav [data-valor=ajustes]');
+    await page.click('[data-accion=ir][data-valor=ajustes]');
     await page.click('[data-accion=dia-dificil]');
     await expect(page.locator('[data-accion=dia-dificil]')).toHaveAttribute('aria-pressed', 'true');
     await page.click('nav [data-valor=inicio]');

@@ -125,12 +125,12 @@ function html() {
 const ORDEN = [
   ['Configuración y textos', ['js/config.js', 'js/textos.js', 'js/textos-supuestos.js', 'js/textos-estudio.js', 'js/textos-ventanilla.js']],
   ['Datos', ['js/estado.js']],
-  ['Lógica (sin pantalla)', ['js/utilidades.js', 'js/racha.js', 'js/temas.js', 'js/repaso.js', 'js/sesion.js', 'js/importar.js', 'js/importar-supuestos.js', 'js/supuestos.js', 'js/organizacion.js', 'js/simulacro.js', 'js/progreso.js', 'js/subir-varios.js', 'js/plan.js', 'js/juego.js', 'js/ventanilla.js', 'js/lectura.js']],
-  ['Pantallas', ['js/dibujos.js', 'js/pantallas/index.js', 'js/pantallas/componentes.js', 'js/pantallas/inicio.js', 'js/pantallas/mapa.js', 'js/pantallas/leccion.js', 'js/pantallas/fin.js', 'js/pantallas/subir.js', 'js/pantallas/ajustes.js', 'js/pantallas/escuchar.js', 'js/pantallas/supuestos.js', 'js/pantallas/caso.js', 'js/pantallas/caso-niveles.js', 'js/pantallas/temas.js', 'js/pantallas/simulacro.js', 'js/pantallas/simulacro-resultado.js', 'js/pantallas/progreso.js', 'js/pantallas/ventanilla.js']],
+  ['Lógica (sin pantalla)', ['js/utilidades.js', 'js/racha.js', 'js/temas.js', 'js/repaso.js', 'js/sesion.js', 'js/importar.js', 'js/importar-supuestos.js', 'js/supuestos.js', 'js/organizacion.js', 'js/simulacro.js', 'js/progreso.js', 'js/siguiente-paso.js', 'js/subir-varios.js', 'js/plan.js', 'js/juego.js', 'js/ventanilla.js', 'js/lectura.js']],
+  ['Pantallas', ['js/dibujos.js', 'js/pantallas/index.js', 'js/pantallas/componentes.js', 'js/pantallas/inicio.js', 'js/pantallas/mapa.js', 'js/pantallas/practicar.js', 'js/pantallas/leccion.js', 'js/pantallas/fin.js', 'js/pantallas/subir.js', 'js/pantallas/ajustes.js', 'js/pantallas/escuchar.js', 'js/pantallas/supuestos.js', 'js/pantallas/caso.js', 'js/pantallas/caso-niveles.js', 'js/pantallas/temas.js', 'js/pantallas/simulacro.js', 'js/pantallas/simulacro-resultado.js', 'js/pantallas/progreso.js', 'js/pantallas/ventanilla.js']],
   ['Conexión', ['js/navegacion.js', 'js/acciones.js', 'js/acciones-supuestos.js', 'js/acciones-estudio.js', 'js/accesibilidad.js', 'js/temporizador.js', 'js/voz.js', 'js/app.js']],
   ['Sin internet', ['sw.js', 'scripts/lista-offline.js']],
 ];
-const PRUEBAS = ['tests/entorno.js', 'tests/unitarios.test.js', 'tests/seguridad.test.js', 'tests/lenguaje.test.js', 'tests/arquitectura.test.js', 'tests/supuestos.test.js', 'tests/estudio.test.js', 'tests/e2e/accesibilidad.spec.js', 'tests/e2e/app.spec.js', 'tests/servidor.js', 'playwright.config.js'];
+const PRUEBAS = ['tests/entorno.js', 'tests/unitarios.test.js', 'tests/seguridad.test.js', 'tests/lenguaje.test.js', 'tests/arquitectura.test.js', 'tests/supuestos.test.js', 'tests/estudio.test.js', 'tests/estructura.test.js', 'tests/e2e/accesibilidad.spec.js', 'tests/e2e/app.spec.js', 'tests/servidor.js', 'playwright.config.js'];
 
 const h = html();
 const c = mdCSS();

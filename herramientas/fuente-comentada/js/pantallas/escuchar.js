@@ -23,5 +23,5 @@ export function escuchar() {
       ? `<div class="fila-botones" style="width:100%"><button class="boton boton-secundario" data-accion="escucha-parar">${t.parar}</button><button class="boton" data-accion="escucha-saltar">${t.siguiente}</button></div>`
       : `<button class="boton" data-accion="escucha-empezar">${q ? t.seguir : t.empezar}</button>`}
     ${espacioFinal}
-  </div>${nav('escuchar')}`;
+  </div>${nav('practicar')}`;
 }

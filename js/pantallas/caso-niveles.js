@@ -2,6 +2,7 @@ import { icono } from '../dibujos.js';
 import { CRITERIOS, NOTA, notaEstimada, pasosAEvaluar, pasosEvaluados, todoEvaluado } from '../supuestos.js';
 import { T } from '../textos.js';
 import { esc } from '../utilidades.js';
+import { reglasExamen } from './componentes.js';
 
 const S = T.supuestos;
 
@@ -104,7 +105,7 @@ export function nivelCompletar(c) {
 
 export function nivelResolver(c) {
   if (!c.comparando) {
-    return `<label class="campo" for="escrito-todo">${S.tuSolucion}</label>
+    return `${reglasExamen()}<label class="campo" for="escrito-todo">${S.tuSolucion}</label>
       <p class="nota-pequena" id="ayuda-todo">${S.resolverAyuda}</p>
       <textarea class="texto" id="escrito-todo" data-escrito="todo" rows="10" aria-describedby="ayuda-todo">${esc(c.escrito.todo || '')}</textarea>
       <div class="espaciador"></div>${panelComparar(c)}`;
