@@ -1,4 +1,4 @@
-import { fidget } from '../dibujos.js';
+import { logoCarga } from '../dibujos.js';
 import { T } from '../textos.js';
 import { ajustes } from './ajustes.js';
 import { caso } from './caso.js';
@@ -18,7 +18,7 @@ import { ventanilla } from './ventanilla.js';
 // partir de ctx. Para añadir una pantalla nueva: crea su archivo en esta
 // carpeta, impórtala aquí y añádela a la lista. render() la encontrará sola.
 export const pantallas = {
-  cargando: () => `<div class="pantalla celebracion">${fidget(120, 'dormida')}<p>${T.cargando}</p></div>`,
+  cargando: () => `<div class="pantalla celebracion">${logoCarga()}<p>${T.cargando}</p></div>`,
   inicio,
   leccion,
   fin,
