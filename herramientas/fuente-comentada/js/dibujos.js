@@ -2,6 +2,22 @@
 // con código: pesa casi nada, se ve nítido a cualquier tamaño y toma los
 // colores del tema (claro, oscuro, alto contraste).
 
+// El logo de Fidget: el dibujo de la gata asomada en su círculo lavanda.
+// Es una imagen (webp, ligera) porque es un dibujo detallado; el SVG de abajo
+// sigue sirviendo para las escenas con movimiento (mapa, fin de lección…).
+// width y height reservan el hueco antes de que cargue: así nada salta.
+export function logo(tamano = 52) {
+  const alto = Math.round(tamano * 131 / 120);
+  return `<img class="logo-fidget" src="iconos/fidget-despierta.webp" width="${tamano}" height="${alto}" alt="Fidget, la gata">`;
+}
+
+// Pantalla de carga: Fidget dormida. Cuando la app termina de cargar,
+// app.js cambia la imagen por la despierta (despertar) antes de entrar.
+export function logoCarga(tamano = 206) {
+  const alto = Math.round(tamano * 309 / 412);
+  return `<img class="logo-carga" id="logo-carga" src="iconos/fidget-carga-dormida.webp" width="${tamano}" height="${alto}" alt="Fidget, la gata, dormida">`;
+}
+
 // Fidget está dibujada en SVG (dibujo hecho con código), no en imagen PNG:
 // pesa casi nada, se ve nítida a cualquier tamaño y podemos cambiarle la
 // expresión (normal, feliz, dormida) cambiando solo los ojos y la boca.

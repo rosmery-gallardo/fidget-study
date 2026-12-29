@@ -1,5 +1,5 @@
 import { acciones, cambiarAjuste, cambios } from './acciones.js';
-import { aplicarAjustes, vigilarTemaDelMovil } from './accesibilidad.js';
+import { aplicarAjustes, movimientoReducido, vigilarTemaDelMovil } from './accesibilidad.js';
 import { ctx, iniciarEstado } from './estado.js';
 import { procesar } from './importar.js';
 import { CON_TEMPORIZADOR, alSalir, ir, render } from './navegacion.js';
@@ -43,6 +43,17 @@ async function cargarTemasIncluidos() {
   }
 }
 
+// Al terminar de cargar, Fidget abre los ojos un momento antes de entrar.
+// Si las animaciones están desactivadas, se entra directamente.
+async function despertar() {
+  const img = document.getElementById('logo-carga');
+  if (!img || movimientoReducido()) return;
+  img.src = 'iconos/fidget-carga-despierta.webp';
+  img.alt = 'Fidget, la gata, despierta';
+  img.classList.add('logo-despierta');
+  await new Promise((listo) => setTimeout(listo, 700));
+}
+
 export async function arrancar() {
   iniciarEstado(globalThis.localStorage);
   aplicarAjustes();
@@ -52,6 +63,7 @@ export async function arrancar() {
   alSalir((destino) => { if (destino !== 'escuchar') pararEscucha(); });
   render();
   await cargarTemasIncluidos();
+  await despertar();
   montarUnidades();
   // También se juntan los supuestos de todos los temas.
   montarSupuestos();
