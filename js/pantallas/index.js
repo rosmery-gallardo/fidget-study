@@ -1,4 +1,4 @@
-import { fidget } from '../dibujos.js';
+import { logoCarga } from '../dibujos.js';
 import { T } from '../textos.js';
 import { ajustes } from './ajustes.js';
 import { caso } from './caso.js';
@@ -15,7 +15,7 @@ import { temas } from './temas.js';
 import { ventanilla } from './ventanilla.js';
 
 export const pantallas = {
-  cargando: () => `<div class="pantalla celebracion">${fidget(120, 'dormida')}<p>${T.cargando}</p></div>`,
+  cargando: () => `<div class="pantalla celebracion">${logoCarga()}<p>${T.cargando}</p></div>`,
   inicio,
   leccion,
   fin,

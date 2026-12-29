@@ -1,5 +1,5 @@
 import { ctx, diaDeHoy } from '../estado.js';
-import { ICONO, fidget } from '../dibujos.js';
+import { ICONO, logo } from '../dibujos.js';
 import { calcularRacha, esDiaDificil, metaHoy } from '../racha.js';
 import { planSemana } from '../plan.js';
 import { mapa } from './mapa.js';
@@ -49,7 +49,7 @@ export function inicio() {
         </div>
       </div>
 
-      <div class="saludo">${fidget(52)}<div>
+      <div class="saludo">${logo(52)}<div>
         <h1>${esc(T.inicio.saludo(estado.ajustes.nombre))}</h1>
         <p>${racha.hoyCumplido ? T.inicio.hoyCuenta : T.inicio.teEspera}</p>
       </div></div>
