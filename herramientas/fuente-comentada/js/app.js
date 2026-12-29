@@ -30,8 +30,11 @@ function conectarEventos() {
 async function cargarTemasIncluidos() {
   try {
     const indice = await fetch('preguntas/indice.json').then((r) => r.json());
-    for (const archivo of indice.unidades) {
-      const r = procesar(await fetch(`preguntas/${archivo}`).then((x) => x.text()), archivo);
+    // Se piden todos a la vez: uno detrás de otro, el arranque tardaba varios segundos.
+    // Promise.all respeta el orden del índice.
+    const textos = await Promise.all(indice.unidades.map((a) => fetch(`preguntas/${a}`).then((x) => x.text()).catch(() => '')));
+    for (const [i, archivo] of indice.unidades.entries()) {
+      const r = procesar(textos[i], archivo);
       if (r.unidad) ctx.incluidas.push(r.unidad);
       else console.warn(`Errores en ${archivo}:`, r.errores);
     }

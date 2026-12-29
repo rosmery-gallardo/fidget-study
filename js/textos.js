@@ -151,7 +151,7 @@ export const T = {
     velocidad: 'Velocidad',
     probarVoz: 'Probar la voz',
     frasePrueba: 'Hola, soy Fidget. Así sonará el modo escuchar.',
-    nota: 'Los ajustes se guardan solo en este móvil.',
+    nota: 'Los ajustes se guardan solo en este dispositivo.',
     contenido: 'Tu contenido',
   },
 
