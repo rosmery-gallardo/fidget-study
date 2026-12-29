@@ -1,3 +1,13 @@
+export function logo(tamano = 52) {
+  const alto = Math.round(tamano * 131 / 120);
+  return `<img class="logo-fidget" src="iconos/fidget-despierta.webp" width="${tamano}" height="${alto}" alt="Fidget, la gata">`;
+}
+
+export function logoCarga(tamano = 206) {
+  const alto = Math.round(tamano * 309 / 412);
+  return `<img class="logo-carga" id="logo-carga" src="iconos/fidget-carga-dormida.webp" width="${tamano}" height="${alto}" alt="Fidget, la gata, dormida">`;
+}
+
 export function fidget(tamano = 52, expresion = 'normal') {
   const ojos = {
     normal: '<circle cx="68" cy="62" r="5.5" fill="#2E2870"/><circle cx="92" cy="62" r="5.5" fill="#2E2870"/><circle cx="70" cy="60" r="1.8" fill="#fff"/><circle cx="94" cy="60" r="1.8" fill="#fff"/>',
