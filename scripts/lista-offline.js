@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 const RAIZ = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CARPETAS = ['js', 'fuentes', 'iconos', 'vendor'];
-const EXTENSIONES = /\.(js|json|css|html|png|svg|woff2)$/;
+const EXTENSIONES = /\.(js|json|css|html|png|svg|webp|woff2)$/;
 
 function recorrer(dir) {
   return fs.readdirSync(path.join(RAIZ, dir), { withFileTypes: true }).flatMap((e) => {
