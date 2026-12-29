@@ -20,7 +20,7 @@ self.addEventListener('install', (e) => {
 // ACTIVATE: borra las cachés de versiones antiguas de la app.
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys()
-    .then((claves) => Promise.all(claves.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+    .then((claves) => Promise.all(claves.filter((k) => k.startsWith('fidget-') && k !== CACHE).map((k) => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 
