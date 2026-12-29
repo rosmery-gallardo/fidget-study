@@ -1986,7 +1986,7 @@ const PUERTO = Number(process.env.PUERTO || 4173);
 ```js
 const TIPOS = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
-  '.json': 'application/json; charset=utf-8', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2',
+  '.json': 'application/json; charset=utf-8', '.png': 'image/png', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.woff2': 'font/woff2',
 };
 ```
 
@@ -2126,6 +2126,7 @@ La única página de la app. Está casi vacía a propósito: solo tiene un conte
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="iconos/icono-192.png" type="image/png">
   <link rel="apple-touch-icon" href="iconos/icono-192.png">
+  <link rel="preload" as="image" href="iconos/fidget-carga-dormida.webp">
   <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
@@ -2606,6 +2607,15 @@ a.boton { text-decoration: none; }
 
 ```css
 .celebracion { align-items: center; text-align: center; padding-top: 48px; }
+```
+
+Logo de Fidget: dormida en la carga y despierta en el inicio.
+
+```css
+.logo-fidget { flex: none; height: auto; }
+.logo-carga { max-width: 70%; height: auto; }
+.logo-despierta { animation: despertar 0.5s ease-out; }
+@keyframes despertar { 0% { transform: scale(0.94); } 60% { transform: scale(1.05); } 100% { transform: scale(1); } }
 .celebracion h1 { margin: 16px 0 0; font-size: 1.75rem; font-weight: 800; color: var(--lavanda-texto); }
 .celebracion > p { margin: 6px 0 0; font-size: 1rem; color: var(--texto-suave); }
 .estadisticas { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 24px; }
@@ -4895,7 +4905,25 @@ export function textoRespuesta(q) {
 
 #### `js/dibujos.js`
 
-Los dibujos de la app: Fidget, los iconos y la espiral. Todo es SVG hecho con código: pesa casi nada, se ve nítido a cualquier tamaño y toma los colores del tema (claro, oscuro, alto contraste). Fidget está dibujada en SVG (dibujo hecho con código), no en imagen PNG: pesa casi nada, se ve nítida a cualquier tamaño y podemos cambiarle la expresión (normal, feliz, dormida) cambiando solo los ojos y la boca. Todas las expresiones comparten el mismo cuerpo para que sea reconocible.
+Los dibujos de la app: Fidget, los iconos y la espiral. Todo es SVG hecho con código: pesa casi nada, se ve nítido a cualquier tamaño y toma los colores del tema (claro, oscuro, alto contraste). El logo de Fidget: el dibujo de la gata asomada en su círculo lavanda. Es una imagen (webp, ligera) porque es un dibujo detallado; el SVG de abajo sigue sirviendo para las escenas con movimiento (mapa, fin de lección…). width y height reservan el hueco antes de que cargue: así nada salta.
+
+```js
+export function logo(tamano = 52) {
+  const alto = Math.round(tamano * 131 / 120);
+  return `<img class="logo-fidget" src="iconos/fidget-despierta.webp" width="${tamano}" height="${alto}" alt="Fidget, la gata">`;
+}
+```
+
+Pantalla de carga: Fidget dormida. Cuando la app termina de cargar, app.js cambia la imagen por la despierta (despertar) antes de entrar.
+
+```js
+export function logoCarga(tamano = 206) {
+  const alto = Math.round(tamano * 309 / 412);
+  return `<img class="logo-carga" id="logo-carga" src="iconos/fidget-carga-dormida.webp" width="${tamano}" height="${alto}" alt="Fidget, la gata, dormida">`;
+}
+```
+
+Fidget está dibujada en SVG (dibujo hecho con código), no en imagen PNG: pesa casi nada, se ve nítida a cualquier tamaño y podemos cambiarle la expresión (normal, feliz, dormida) cambiando solo los ojos y la boca. Todas las expresiones comparten el mismo cuerpo para que sea reconocible.
 
 ```js
 export function fidget(tamano = 52, expresion = 'normal') {
@@ -5002,7 +5030,7 @@ export const icono = (nombre, tam) => ICONO[nombre].replace('<svg', `<svg width=
 #### `js/pantallas/index.js`
 
 ```js
-import { fidget } from '../dibujos.js';
+import { logoCarga } from '../dibujos.js';
 import { T } from '../textos.js';
 import { ajustes } from './ajustes.js';
 import { caso } from './caso.js';
@@ -5023,7 +5051,7 @@ El registro de pantallas. Cada una es una función que devuelve HTML a partir de
 
 ```js
 export const pantallas = {
-  cargando: () => `<div class="pantalla celebracion">${fidget(120, 'dormida')}<p>${T.cargando}</p></div>`,
+  cargando: () => `<div class="pantalla celebracion">${logoCarga()}<p>${T.cargando}</p></div>`,
   inicio,
   leccion,
   fin,
@@ -5091,7 +5119,7 @@ export const espacioFinal = '<div style="height:16px"></div>';
 
 ```js
 import { ctx, diaDeHoy } from '../estado.js';
-import { ICONO, fidget } from '../dibujos.js';
+import { ICONO, logo } from '../dibujos.js';
 import { calcularRacha, esDiaDificil, metaHoy } from '../racha.js';
 import { planSemana } from '../plan.js';
 import { mapa } from './mapa.js';
@@ -5148,7 +5176,7 @@ export function inicio() {
         </div>
       </div>
 
-      <div class="saludo">${fidget(52)}<div>
+      <div class="saludo">${logo(52)}<div>
         <h1>${esc(T.inicio.saludo(estado.ajustes.nombre))}</h1>
         <p>${racha.hoyCumplido ? T.inicio.hoyCuenta : T.inicio.teEspera}</p>
       </div></div>
@@ -6976,7 +7004,7 @@ El punto de entrada. Conecta los eventos con `acciones.js`, carga los temas y ar
 
 ```js
 import { acciones, cambiarAjuste, cambios } from './acciones.js';
-import { aplicarAjustes, vigilarTemaDelMovil } from './accesibilidad.js';
+import { aplicarAjustes, movimientoReducido, vigilarTemaDelMovil } from './accesibilidad.js';
 import { ctx, iniciarEstado } from './estado.js';
 import { procesar } from './importar.js';
 import { CON_TEMPORIZADOR, alSalir, ir, render } from './navegacion.js';
@@ -7021,6 +7049,19 @@ async function cargarTemasIncluidos() {
 }
 ```
 
+Al terminar de cargar, Fidget abre los ojos un momento antes de entrar. Si las animaciones están desactivadas, se entra directamente.
+
+```js
+async function despertar() {
+  const img = document.getElementById('logo-carga');
+  if (!img || movimientoReducido()) return;
+  img.src = 'iconos/fidget-carga-despierta.webp';
+  img.alt = 'Fidget, la gata, despierta';
+  img.classList.add('logo-despierta');
+  await new Promise((listo) => setTimeout(listo, 700));
+}
+```
+
 ```js
 export async function arrancar() {
   iniciarEstado(globalThis.localStorage);
@@ -7031,6 +7072,7 @@ export async function arrancar() {
   alSalir((destino) => { if (destino !== 'escuchar') pararEscucha(); });
   render();
   await cargarTemasIncluidos();
+  await despertar();
   montarUnidades();
   // También se juntan los supuestos de todos los temas.
   montarSupuestos();
@@ -7123,7 +7165,7 @@ Genera archivos-offline.json: la lista de archivos de la app que el service work
 ```js
 const RAIZ = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CARPETAS = ['js', 'fuentes', 'iconos', 'vendor'];
-const EXTENSIONES = /\.(js|json|css|html|png|svg|woff2)$/;
+const EXTENSIONES = /\.(js|json|css|html|png|svg|webp|woff2)$/;
 ```
 
 ```js
@@ -7251,6 +7293,9 @@ Lo genera `npm run preparar`. No lo edites a mano.
   "fuentes/nunito-latin-600-normal.woff2",
   "fuentes/nunito-latin-700-normal.woff2",
   "fuentes/nunito-latin-800-normal.woff2",
+  "iconos/fidget-carga-despierta.webp",
+  "iconos/fidget-carga-dormida.webp",
+  "iconos/fidget-despierta.webp",
   "iconos/icono-192.png",
   "iconos/icono-512.png",
   "iconos/icono.svg",

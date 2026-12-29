@@ -322,6 +322,10 @@ a.boton { text-decoration: none; }
 }
 
 .celebracion { align-items: center; text-align: center; padding-top: 48px; }
+.logo-fidget { flex: none; height: auto; }
+.logo-carga { max-width: 70%; height: auto; }
+.logo-despierta { animation: despertar 0.5s ease-out; }
+@keyframes despertar { 0% { transform: scale(0.94); } 60% { transform: scale(1.05); } 100% { transform: scale(1); } }
 .celebracion h1 { margin: 16px 0 0; font-size: 1.75rem; font-weight: 800; color: var(--lavanda-texto); }
 .celebracion > p { margin: 6px 0 0; font-size: 1rem; color: var(--texto-suave); }
 .estadisticas { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 24px; }
