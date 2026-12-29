@@ -4,7 +4,7 @@
 
 ### [▶ Pruébala en el móvil](https://rosmery-gallardo.github.io/fidget-study/)
 
-<img src="docs/captura-inicio.png" alt="Pantalla de inicio de Fidget Study: racha, meta de hoy, cuenta atrás hasta el examen y temas de la semana" width="300" align="right">
+<img src="docs/captura-inicio.png" alt="Pantalla de inicio de Fidget Study: racha, meta de hoy, siguiente paso y camino de lecciones" width="300" align="right">
 
 > **In English:** a free, offline, accessible (WCAG 2.2 AA) study app for Spanish civil-service exams, designed for people with ADHD: 4-minute lessons, spaced repetition (FSRS), exam simulations with penalties and step-by-step practice for written case studies. Vanilla JavaScript PWA, no backend, 200+ automated tests.
 
@@ -17,6 +17,8 @@ La primera versión viene preparada para la oposición **GSI (Gestión de Sistem
 - Tu progreso se guarda solo en tu móvil: no hay servidor ni base de datos, y la app no hace ninguna petición a otras webs.
 - Se adapta al móvil, a la tablet y al ordenador, y cumple las pautas de accesibilidad WCAG 2.2 AA (letra grande, modo oscuro, alto contraste, teclado, lector de pantalla).
 - Habla de tú, sin masculino genérico y sin culpa. Lee [LINEAMIENTOS.md](LINEAMIENTOS.md).
+
+¿Te ha servido? Deja una ⭐, ayuda a que otras personas la encuentren.
 
 ---
 
@@ -34,35 +36,6 @@ La primera versión viene preparada para la oposición **GSI (Gestión de Sistem
 
 ## 1. Cómo instalarla
 
-Lo haces una sola vez. Son 4 partes y tardas unos 15 minutos.
-
-### Parte A · Crear el repositorio en GitHub (desde el ordenador)
-
-1. Entra en **https://github.com/new** con tu cuenta `rosmery-gallardo`.
-2. En **Repository name** escribe: `fidget-study`
-3. Marca **Public**. Tiene que ser público para que GitHub Pages sea gratis.
-4. No marques nada más. Pulsa el botón verde **Create repository**.
-
-### Parte B · Subir los archivos
-
-1. En la página del repositorio recién creado, haz clic en el enlace **uploading an existing file**. Si no lo ves, pulsa **Add file** → **Upload files**.
-2. Abre en tu ordenador la carpeta `fidget-study` (la que descomprimiste del .zip).
-3. Selecciona **todo lo que hay dentro**, incluidas las carpetas `iconos`, `preguntas` y `vendor`, y arrástralo a la página de GitHub.
-4. Espera a que aparezcan todos los archivos en la lista.
-5. Abajo, en **Commit changes**, escribe: `Primera versión de Fidget Study`
-6. Pulsa **Commit changes**.
-
-### Parte C · Activar GitHub Pages (publicar la web)
-
-1. En el repositorio, pulsa **Settings** (la rueda dentada de arriba).
-2. En el menú de la izquierda, pulsa **Pages**.
-3. En **Source**, elige **Deploy from a branch**.
-4. En **Branch**, elige `main`, deja la carpeta en `/ (root)` y pulsa **Save**.
-5. Espera 1-2 minutos y recarga la página. Arriba aparecerá:
-   **Your site is live at** `https://rosmery-gallardo.github.io/fidget-study/`
-
-### Parte D · Instalarla en el móvil
-
 1. En tu móvil, abre la dirección `https://rosmery-gallardo.github.io/fidget-study/` en **Edge** o en **Chrome**.
 2. Abre el menú del navegador:
    - **Edge**: el botón **···** de abajo → **Añadir al teléfono** (o **Instalar aplicación**).
@@ -70,6 +43,15 @@ Lo haces una sola vez. Son 4 partes y tardas unos 15 minutos.
 3. Ya tienes el icono de Fidget en la pantalla de inicio. Ábrela desde ahí: se ve a pantalla completa y funciona sin internet.
 
 > Si el menú no muestra la opción de instalar, recarga la página una vez y espera unos segundos: el navegador necesita cargarla completa la primera vez.
+
+### ¿Quieres tu propia copia?
+
+Solo hace falta si vas a cambiar las preguntas o el código para todo el mundo.
+
+1. En la [página del repositorio](https://github.com/rosmery-gallardo/fidget-study), pulsa **Fork** y después **Create fork**.
+2. En tu copia, abre **Settings** → **Pages**.
+3. En **Source**, elige **Deploy from a branch**. En **Branch**, elige `main` y `/ (root)`, y pulsa **Save**.
+4. Espera 1-2 minutos y recarga. Tu app estará en `https://TU-USUARIO.github.io/fidget-study/`
 
 ---
 
