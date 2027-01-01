@@ -6,3 +6,6 @@ fidget-study-copia-*.json
 .env.*
 .DS_Store
 Thumbs.db
+
+# Lecciones y copias de Idiomas: privadas, solo en el móvil
+fidget-idiomas-*.json

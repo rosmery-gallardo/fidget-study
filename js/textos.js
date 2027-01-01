@@ -9,6 +9,7 @@ export const T = {
   cargando: 'Despertando a Fidget…',
 
   nav: { inicio: 'Inicio', temas: 'Temas', practicar: 'Practicar', progreso: 'Progreso', etiqueta: 'Navegación' },
+  espacios: { etiqueta: 'Espacios de Fidget', oposicion: 'Oposición', idiomas: 'Idiomas' },
   volver: 'Volver al inicio',
   volverAjustes: 'Volver a Ajustes',
 

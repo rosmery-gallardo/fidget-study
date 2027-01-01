@@ -8,7 +8,7 @@ import { siguientePaso } from '../siguiente-paso.js';
 import { aprendido, leccionActual, leccionesDe, leccionesHechas, unidadActiva } from '../temas.js';
 import { T } from '../textos.js';
 import { esc } from '../utilidades.js';
-import { botonAccion, espacioFinal, nav } from './componentes.js';
+import { botonAccion, espacioFinal, espacios, nav } from './componentes.js';
 import { copiaSeguridad, cuerpoSubir } from './subir.js';
 
 function tarjetaPlan() {
@@ -37,6 +37,7 @@ export function inicio() {
   const paso = siguientePaso();
 
   return `<div class="pantalla inicio">
+    ${espacios()}
     <section class="zona-estado" aria-label="${T.inicio.zonaProgreso}">
       <div class="barra-superior">
         <div class="chips">

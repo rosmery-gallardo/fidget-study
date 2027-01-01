@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const RAIZ = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-const CARPETAS = ['js', 'fuentes', 'iconos', 'vendor'];
+const CARPETAS = ['js', 'fuentes', 'iconos', 'vendor', 'idiomas'];
 const EXTENSIONES = /\.(js|json|css|html|png|svg|webp|woff2)$/;
 
 function recorrer(dir) {

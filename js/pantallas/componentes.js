@@ -11,6 +11,13 @@ export function nav(actual) {
   return `<nav class="nav" aria-label="${T.nav.etiqueta}">${botones}</nav>`;
 }
 
+// Solo aparece si has abierto el espacio de idiomas en este móvil.
+export function espacios() {
+  let activo = false;
+  try { activo = Boolean(globalThis.localStorage?.getItem('fidget-idiomas-v1')); } catch { }
+  return activo ? `<nav class="espacios" aria-label="${T.espacios.etiqueta}"><a href="index.html" aria-current="page">${T.espacios.oposicion}</a><a href="idiomas/index.html">${T.espacios.idiomas}</a></nav>` : '';
+}
+
 export const cabecera = (titulo, destino = 'inicio', etiqueta = T.volver) =>
   `<div class="titulo-pantalla"><button class="boton-icono" data-accion="ir" data-valor="${destino}" aria-label="${etiqueta}">${ICONO.atras}</button><h1>${titulo}</h1></div>`;
 

@@ -592,3 +592,7 @@ fieldset.grupo { min-width: 0; }
 .fin-gata { display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%; }
 .bocadillo-fin { position: relative; max-width: 180px; margin: 0; padding: 10px 12px; border-radius: 16px; background: var(--blanco); border: 2px solid var(--lavanda-borde); color: var(--texto); font-size: 0.9375rem; font-weight: 700; text-align: left; }
 .bocadillo-fin::before { content: ''; position: absolute; left: -9px; top: 50%; width: 14px; height: 14px; background: var(--blanco); border-left: 2px solid var(--lavanda-borde); border-bottom: 2px solid var(--lavanda-borde); transform: translateY(-50%) rotate(45deg); }
+
+.espacios { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px; margin-bottom: 12px; background: var(--lavanda); border-radius: 16px; grid-column: 1 / -1; }
+.espacios a { display: grid; place-items: center; min-height: 44px; border-radius: 12px; color: var(--lavanda-texto); text-decoration: none; font-weight: 700; }
+.espacios [aria-current] { background: var(--blanco); color: var(--texto); }

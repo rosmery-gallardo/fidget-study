@@ -52,3 +52,9 @@ La estructura del archivo de preguntas (bloque de datos del tema + lista de preg
 
 El código de la app, el diseño y la mascota Fidget son originales de este proyecto.
 © 2026 Rosmery Gallardo Cedeño.
+
+## PDF.js · Apache 2.0
+
+Archivos: `vendor-pdf/pdf.min.mjs` y `vendor-pdf/pdf.worker.min.mjs` (versión 6.5.438)
+Proyecto: https://github.com/mozilla/pdf.js
+Licencia completa: `vendor-pdf/LICENSE`
