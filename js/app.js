@@ -1,6 +1,7 @@
 import { acciones, cambiarAjuste, cambios } from './acciones.js';
 import { aplicarAjustes, movimientoReducido, vigilarTemaDelMovil } from './accesibilidad.js';
 import { ctx, iniciarEstado } from './estado.js';
+import { estaInstalada, vigilarInstalacion } from './instalar.js';
 import { procesar } from './importar.js';
 import { CON_TEMPORIZADOR, alSalir, ir, render } from './navegacion.js';
 import { montarSupuestos } from './supuestos.js';
@@ -47,6 +48,7 @@ export async function arrancar() {
   aplicarAjustes();
   vigilarTemaDelMovil();
   conectarEventos();
+  vigilarInstalacion(() => { if (!estaInstalada() && ['inicio', 'ajustes'].includes(ctx.vista.pantalla)) render(); });
   alSalir((destino) => { if (!CON_TEMPORIZADOR.includes(destino)) pararTemporizador(); });
   alSalir((destino) => { if (destino !== 'escuchar') pararEscucha(); });
   render();

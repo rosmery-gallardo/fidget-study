@@ -1,8 +1,9 @@
 import { ctx } from '../estado.js';
+import { ofrecerEnAjustes } from '../instalar.js';
 import { esDiaDificil } from '../racha.js';
 import { T } from '../textos.js';
 import { esc } from '../utilidades.js';
-import { botonAccion, cabecera, nav } from './componentes.js';
+import { botonAccion, botonInstalar, cabecera, nav } from './componentes.js';
 import { copiaSeguridad } from './subir.js';
 
 const radio = (grupo, valor, texto, actual) =>
@@ -22,6 +23,7 @@ export function ajustes() {
   const dificil = esDiaDificil();
   return `<div class="pantalla">
     ${cabecera(t.titulo)}
+    ${ofrecerEnAjustes() ? botonInstalar() : ''}
 
     <div class="dia-dificil">
       <strong>${dificil ? t.dificilActivo : t.dificilTitulo}</strong>

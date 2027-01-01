@@ -1,5 +1,6 @@
 import { ctx, diaDeHoy } from '../estado.js';
 import { ICONO, logo } from '../dibujos.js';
+import { ofrecerEnInicio } from '../instalar.js';
 import { calcularRacha, esDiaDificil, metaHoy } from '../racha.js';
 import { planSemana } from '../plan.js';
 import { mapa } from './mapa.js';
@@ -8,7 +9,7 @@ import { siguientePaso } from '../siguiente-paso.js';
 import { aprendido, leccionActual, leccionesDe, leccionesHechas, unidadActiva } from '../temas.js';
 import { T } from '../textos.js';
 import { esc } from '../utilidades.js';
-import { botonAccion, espacioFinal, espacios, nav } from './componentes.js';
+import { botonAccion, botonInstalar, espacioFinal, espacios, nav } from './componentes.js';
 import { copiaSeguridad, cuerpoSubir } from './subir.js';
 
 function tarjetaPlan() {
@@ -56,6 +57,7 @@ export function inicio() {
       </div></div>
 
       ${botonAccion('siguiente-paso', 'accion-siguiente', 'play', T.inicio.siguientePaso, esc(paso.texto))}
+      ${ofrecerEnInicio() ? botonInstalar() : ''}
 
       <div class="tarjeta" style="margin-top:10px">
         <div class="meta-fila"><span>${esDiaDificil() ? T.inicio.metaDificil : T.inicio.meta}</span><span>${hechoHoy} / ${meta} XP</span></div>

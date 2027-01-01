@@ -1,6 +1,7 @@
 import { empezar } from './acciones.js';
 import { anunciar, enfocarDespues } from './accesibilidad.js';
 import { ctx, guardar } from './estado.js';
+import { pedirInstalacion } from './instalar.js';
 import { ir, render } from './navegacion.js';
 import { corregir, crearSimulacro, irA, marcar } from './simulacro.js';
 import { siguientePaso } from './siguiente-paso.js';
@@ -17,6 +18,12 @@ function empezarSimulacro(tipo) {
 }
 
 export const accionesEstudio = {
+  instalar: async () => {
+    if (await pedirInstalacion()) return;
+    ctx.vista.pasosInstalar = true;
+    enfocarDespues('.pasos-instalar strong');
+    render();
+  },
   'siguiente-paso': () => {
     const paso = siguientePaso();
     if (!paso) return;

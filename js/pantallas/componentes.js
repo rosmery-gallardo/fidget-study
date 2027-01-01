@@ -1,3 +1,4 @@
+import { ctx } from '../estado.js';
 import { ICONO } from '../dibujos.js';
 import { T } from '../textos.js';
 
@@ -17,6 +18,9 @@ export function espacios() {
   try { activo = Boolean(globalThis.localStorage?.getItem('fidget-idiomas-v1')); } catch { }
   return activo ? `<nav class="espacios" aria-label="${T.espacios.etiqueta}"><a href="index.html" aria-current="page">${T.espacios.oposicion}</a><a href="idiomas/index.html">${T.espacios.idiomas}</a></nav>` : '';
 }
+
+export const botonInstalar = () => botonAccion('instalar', 'accion-instalar', 'subir', T.instalar.titulo, T.instalar.sub)
+  + (ctx.vista.pasosInstalar ? `<div class="consejo pasos-instalar"><strong tabindex="-1">${T.instalar.desdeMenu}</strong><ul>${T.instalar.pasos.map(([n, p]) => `<li><b>${n}:</b> ${p}</li>`).join('')}</ul></div>` : '');
 
 export const cabecera = (titulo, destino = 'inicio', etiqueta = T.volver) =>
   `<div class="titulo-pantalla"><button class="boton-icono" data-accion="ir" data-valor="${destino}" aria-label="${etiqueta}">${ICONO.atras}</button><h1>${titulo}</h1></div>`;

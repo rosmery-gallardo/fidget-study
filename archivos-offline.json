@@ -36,6 +36,7 @@
   "js/estado.js",
   "js/importar-supuestos.js",
   "js/importar.js",
+  "js/instalar.js",
   "js/juego.js",
   "js/lectura.js",
   "js/navegacion.js",

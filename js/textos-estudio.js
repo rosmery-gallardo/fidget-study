@@ -2,6 +2,18 @@ import { CONFIG } from './config.js';
 import { plural } from './utilidades.js';
 
 export const TE = {
+  instalar: {
+    titulo: 'Instalar en el móvil',
+    sub: 'Con su icono y sin internet',
+    desdeMenu: 'Tu navegador la instala desde su menú:',
+    pasos: [
+      ['Edge', 'toca ··· abajo y elige «Añadir al teléfono».'],
+      ['Chrome', 'toca ⋮ arriba, «Añadir a pantalla de inicio» e «Instalar».'],
+      ['Safari', 'toca Compartir y elige «Añadir a pantalla de inicio».'],
+    ],
+
+  },
+
   plan: {
     titulo: 'Tu examen',
     faltan: (n) => (n === 0 ? '¡El examen es hoy! Confía en lo que has trabajado.' : `Faltan ${plural(n, 'día', 'días')} para el examen`),
